@@ -8581,7 +8581,7 @@ function vTPrint(){if(!PQ.tp)PQ.tp=TOPICS[0].id;if(PQ.view)return wsView();
  `<div class="card">${L.length?L.map(q=>`<div class="arow" style="align-items:flex-start;gap:10px;margin-top:8px"><input type="checkbox" ${PQ.sel.includes(q.id)?'checked':''} onchange="pqTgl('${q.id}')" style="width:20px;height:20px;margin-top:4px"><div style="flex:1;min-width:200px"><span class="tag tg2">${esc(q.lv||'')}</span> <span class="tag">${q.m||1} mark${(q.m||1)>1?'s':''}</span> <span class="muted" style="font-size:13px">${esc((q.t||'').toUpperCase())}</span><div>${esc(pqStem(q)).slice(0,220)}</div></div></div>`).join(''):'<p class="muted">No questions match.</p>'}</div>`;}
 function pqAns(q,n){let a='';try{a=answerHTML({q,ord:(q.o||[]).map((_,i)=>i),resp:null});}catch(e){a=q.ans||'';}return `<div class="pqq"><b>${n}.</b> ${a||''}</div>`;}
 /* ---------- check the children's printed work (teacher taps right or wrong) ---------- */
-let CK={wid:'',ph:[],mk:{},n:0};
+let CK={wid:'',ph:[],mk:{},n:0,ai:{},rd:{}};
 function ckWs(){return wsMine().find(w=>w.id===CK.wid)||null;}
 function ckPageQs(ws){const pcs=wsPieces(ws);return ws.pg.map(idx=>idx.map(i=>pcs[i]).filter(p=>p.q).map(p=>({q:p.q,n:p.n})));}
 function ckKey(ws,q){const P=(ws.perm||{})[q.id];const L=WSL;
@@ -8590,10 +8590,44 @@ function ckKey(ws,q){const P=(ws.perm||{})[q.id];const L=WSL;
  if(q.t==='cl')return q.i.map(x=>`${esc(x[0])} → <b>${esc(q.c[x[1]])}</b>`).join('<br>');
  return answerHTML({q,ord:(q.o||[]).map((_,i)=>i),resp:null})||'';}catch(e){return esc(q.ans||'');}}
 function ckOpts(m){const a=[0];if(m<=1)a.push(.5);else for(let i=1;i<m;i++)a.push(i);a.push(m);return a;}
-function ckMark(stu,qid,v){const k=stu+'|'+qid;if(CK.mk[k]===v)delete CK.mk[k];else CK.mk[k]=v;const y=window.scrollY;render();window.scrollTo(0,y);}
+function ckMark(stu,qid,v){const k=stu+'|'+qid;delete CK.ai[k];if(CK.mk[k]===v)delete CK.mk[k];else CK.mk[k]=v;const y=window.scrollY;render();window.scrollTo(0,y);}
 function ckAdd(files){const ws=ckWs();if(!ws)return;[...files].forEach(f=>{CK.ph.push({id:'p'+Date.now().toString(36)+CK.ph.length,url:URL.createObjectURL(f),stu:'',pg:(CK.ph.length%ws.pg.length)+1});});render();}
 function ckSet(i,k,v){const p=CK.ph[i];p[k]=k==='pg'?+v:v;if(k==='stu'&&v){for(let j=i+1;j<CK.ph.length;j++){if(CK.ph[j].stu||CK.ph[j].pg<=1)break;CK.ph[j].stu=v;}}render();}
 function ckDel(i){URL.revokeObjectURL(CK.ph[i].url);CK.ph.splice(i,1);render();}
+/* ---------- read the handwriting with Gemini (through Supabase), the teacher still confirms ---------- */
+function ckImg(url){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',0.8).split(',')[1]);};im.onerror=()=>no(new Error('Could not open the photo.'));im.src=url;});}
+function ckQInfo(ws,q,n){const P=(ws.perm||{})[q.id];let kind='written answer',parts=1,t=pqStem(q).slice(0,200);
+ switch(q.t){case 'mc':kind='multiple choice, one letter';break;case 'ms':kind='multiple choice, letters chosen';break;
+ case 'tf':kind='true or false for each statement, labels: '+(q.tfl||['True','False']).join(' / ');parts=q.s.length;break;
+ case 'ma':kind='matching, a letter after each item number';parts=q.l.length;t+=' Items: '+q.l.map(esc2).join('; ');break;
+ case 'cl':kind='classification, a word after each item, in this printed order';parts=q.i.length;t+=' Items: '+P.map(k=>q.i[k][0]).join('; ')+'. Columns: '+q.c.join(', ');break;
+ case 'or':kind='letters written in the correct order';break;case 'fb':kind='fill in the blanks';parts=q.s.length;break;case 'nu':kind='number answers';parts=(q.p||[]).length||1;break;}
+ return {n,kind,parts,text:t};}
+function esc2(s){return String(s).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();}
+function ckSuggest(ws,q,parts){const P=(ws.perm||{})[q.id];parts=(parts||[]).map(x=>String(x==null?'':x).trim());const LT=s=>(String(s).toUpperCase().match(/[A-J]/g)||[]).map(c=>'ABCDEFGHIJ'.indexOf(c));const txt=parts.join(' | ');let resp;
+ try{switch(q.t){
+ case 'mc':{const l=LT(parts[0]);resp=l.length?l[0]:-1;break;}
+ case 'ms':resp=[...new Set(LT(parts.join(' ')))];break;
+ case 'tf':{const TL=q.tfl||['True','False'],t0=norm(TL[0]),t1=norm(TL[1]);resp=q.s.map((_,j)=>{const p=norm(parts[j]||'');if(!p)return undefined;if(p==='true'||p==='t'||t0.startsWith(p)||p.startsWith(t0))return true;if(p==='false'||p==='f'||t1.startsWith(p)||p.startsWith(t1))return false;return undefined;});break;}
+ case 'ma':resp=q.l.map((_,j)=>{const c=LT(parts[j])[0];return c==null||c>=P.length?-1:P[c];});break;
+ case 'cl':{resp=q.i.map(()=>-1);P.forEach((k,p)=>{const s=norm(parts[p]||'');let ci=-1;if(s)q.c.forEach((c,x)=>{const n2=norm(c);if(n2===s||n2.startsWith(s)||s.startsWith(n2))ci=x;});resp[k]=ci;});break;}
+ case 'or':resp=LT(parts.join(' ')).map(c=>c<P.length?P[c]:-1);break;
+ case 'fb':resp=q.s.map((_,j)=>parts[j]||'');break;
+ case 'nu':resp=(q.p||[]).map((_,j)=>parts[j]||'');break;
+ case 'op':resp=parts.join(' ');break;
+ default:return null;}
+ let g=grade({q,resp,hinted:false});if(!(g>=0))g=0;return {got:Math.min(q.m,g),txt};}catch(e){return {got:null,txt};}}
+function ckErr(e){if(e&&e.name==='AbortError')return 'It took too long. Please try again.';if(e&&e.status===404)return 'The reading service was not found in Supabase.';if(e&&(e.status===401||e.nosess))return 'Please log in again, then try again.';if(typeof isNetErr==='function'&&isNetErr(e))return 'No internet connection. Reading answers needs internet.';return (e&&e.message)||'Something went wrong.';}
+async function ckAI(i){const ws=ckWs(),p=CK.ph[i];if(!p||!p.stu){toast('Choose the student for this photo first.',3500);return false;}
+ if(!tCloudReady()){toast('Please log in online first. Reading answers needs internet.',4500);return false;}
+ const L=(ckPageQs(ws)[p.pg-1]||[]).filter(x=>x.q.t!=='dr'&&x.q.t!=='wr');if(!L.length){toast('Nothing to read on this page. Mark it by hand.',3500);return false;}
+ busy(true,'Reading photo '+(i+1)+'...');
+ try{const image=await ckImg(p.url);let r=null;
+  for(let tr=0;tr<3;tr++){try{r=await cfetch('/functions/v1/read-answers',{method:'POST',body:{image,questions:L.map(x=>ckQInfo(ws,x.q,x.n))},timeout:60000},true);break;}catch(e){if(e.status===429&&tr<2){busy(true,'Waiting a moment for Google...');await new Promise(z=>setTimeout(z,20000));continue;}throw e;}}
+  (r.answers||[]).forEach(a=>{const it=L.find(x=>x.n===+a.n);if(!it)return;const s=ckSuggest(ws,it.q,a.parts);const k=p.stu+'|'+it.q.id;CK.rd[k]=s?s.txt:'';if(s&&s.got!=null&&(CK.mk[k]==null||CK.ai[k])){CK.mk[k]=s.got;CK.ai[k]=1;}});
+  busy(false);render();return true;}catch(e){busy(false);toast(ckErr(e),7000);return false;}}
+async function ckAll(){let done=0;for(let i=0;i<CK.ph.length;i++){if(!CK.ph[i].stu)continue;const ok=await ckAI(i);if(!ok)break;done++;await new Promise(z=>setTimeout(z,1500));}if(done)toast('Read '+done+' photo'+(done>1?'s':'')+'. Please check the marks.',4500);}
+
 /* everything worked out from the taps */
 function ckCompute(ws){const pq=ckPageQs(ws),qs=wsQs(ws),res={};
  CK.ph.forEach(p=>{if(!p.stu)return;const r=res[p.stu]||(res[p.stu]={id:p.stu,pages:{},items:[]});r.pages[p.pg]=1;});
@@ -8608,13 +8642,13 @@ function vTCheck(){const W=wsMine();
  if(!W.length)return `<div class="card"><h2 style="margin-top:0">📷 Check student work</h2><p>You have no saved worksheets yet. Go to <b>Print exercises</b>, choose questions and save a worksheet first.</p><button class="btn gold" onclick="TTAB='print';render()">🖨️ Go to Print exercises</button></div>`;
  if(!CK.wid||!ckWs())CK.wid=W[0].id;const ws=ckWs(),np=ws.pg.length,recs=classRecs(),pq=ckPageQs(ws);
  const head=`<div class="card"><h2 style="margin-top:0">📷 Check student work</h2><p class="muted" style="font-size:15px">1. Choose the worksheet. 2. Add a photo of each page the children wrote on. 3. For each photo choose the student, then tap the marks. The app adds everything up.</p>
- <label>Worksheet <select onchange="CK.wid=this.value;CK.ph=[];CK.mk={};render()" style="padding:8px;border-radius:10px;border:2px solid #cfd8ea;max-width:100%">${W.map(w=>`<option value="${w.id}" ${w.id===CK.wid?'selected':''}>${esc(w.title)} (${w.qids.length} questions, ${w.pg.length} page${w.pg.length>1?'s':''})</option>`).join('')}</select></label>
- <div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><label class="btn gold" style="cursor:pointer">📷 Take or add photos<input type="file" accept="image/*" multiple style="display:none" onchange="ckAdd(this.files);this.value=''"></label></div></div>`;
+ <label>Worksheet <select onchange="CK.wid=this.value;CK.ph=[];CK.mk={};CK.ai={};CK.rd={};render()" style="padding:8px;border-radius:10px;border:2px solid #cfd8ea;max-width:100%">${W.map(w=>`<option value="${w.id}" ${w.id===CK.wid?'selected':''}>${esc(w.title)} (${w.qids.length} questions, ${w.pg.length} page${w.pg.length>1?'s':''})</option>`).join('')}</select></label>
+ <div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><label class="btn gold" style="cursor:pointer">📷 Take or add photos<input type="file" accept="image/*" multiple style="display:none" onchange="ckAdd(this.files);this.value=''"></label>${CK.ph.length?'<button class="btn gold" onclick="ckAll()">✨ Read all answers</button>':''}</div>${CK.ph.length?'<p class="muted" style="font-size:13px;margin-bottom:0">Reading answers sends the photos to Google Gemini. It needs internet and you must still check the marks.</p>':''}</div>`;
  const cards=CK.ph.map((p,i)=>{const L=pq[p.pg-1]||[];return `<div class="card"><div class="row" style="align-items:center;gap:8px;flex-wrap:wrap"><b>Photo ${i+1}</b>
   <select onchange="ckSet(${i},'stu',this.value)" style="padding:8px;border-radius:10px;border:2px solid ${p.stu?'#cfd8ea':'#d97706'}"><option value="">Choose the student</option>${recs.map(r=>`<option value="${r.id}" ${p.stu===r.id?'selected':''}>${esc(r.name)}</option>`).join('')}</select>
-  <label>Page <select onchange="ckSet(${i},'pg',this.value)" style="padding:8px;border-radius:10px;border:2px solid #cfd8ea">${Array.from({length:np},(_,k)=>`<option value="${k+1}" ${p.pg===k+1?'selected':''}>${k+1} of ${np}</option>`).join('')}</select></label><span class="spacer"></span><button class="btn small ghost" onclick="ckDel(${i})">🗑️ Remove</button></div>
+  <label>Page <select onchange="ckSet(${i},'pg',this.value)" style="padding:8px;border-radius:10px;border:2px solid #cfd8ea">${Array.from({length:np},(_,k)=>`<option value="${k+1}" ${p.pg===k+1?'selected':''}>${k+1} of ${np}</option>`).join('')}</select></label><span class="spacer"></span><button class="btn small gold" onclick="ckAI(${i})">✨ Read answers</button><button class="btn small ghost" onclick="ckDel(${i})">🗑️ Remove</button></div>
   <a href="${p.url}" target="_blank"><img src="${p.url}" alt="Photo ${i+1}" style="width:100%;max-height:70vh;object-fit:contain;background:#f3f4f6;border-radius:10px;margin-top:8px"></a><div class="muted" style="font-size:13px">Tap the photo to open it bigger.</div>
-  ${p.stu?L.map(({q,n})=>{const cur=CK.mk[p.stu+'|'+q.id];return `<div class="arow" style="align-items:flex-start;gap:8px;flex-wrap:wrap;margin-top:8px"><div style="flex:1;min-width:220px"><b>${n}.</b> <span style="font-size:14px">${esc(pqStem(q)).slice(0,110)}</span><div style="font-size:14px;background:#eef6ee;border-radius:8px;padding:6px 8px;margin-top:4px"><b>Answer:</b> ${ckKey(ws,q)}</div></div><div class="row" style="gap:5px;flex-wrap:wrap">${ckOpts(q.m).map(v=>`<button class="btn small ${cur===v?'gold':'ghost'}" onclick="ckMark('${p.stu}','${q.id}',${v})">${v===0?'✗':v===q.m?'✓ '+v:v}</button>`).join('')}</div></div>`;}).join(''):'<p class="muted">Choose the student to see the questions on this page.</p>'}</div>`;}).join('');
+  ${p.stu?L.map(({q,n})=>{const kk=p.stu+'|'+q.id,cur=CK.mk[kk],rdv=CK.rd[kk];return `<div class="arow" style="align-items:flex-start;gap:8px;flex-wrap:wrap;margin-top:8px"><div style="flex:1;min-width:220px"><b>${n}.</b> <span style="font-size:14px">${esc(pqStem(q)).slice(0,110)}</span><div style="font-size:14px;background:#eef6ee;border-radius:8px;padding:6px 8px;margin-top:4px"><b>Answer:</b> ${ckKey(ws,q)}</div>${rdv!=null?`<div class="muted" style="font-size:13px;margin-top:3px">The photo says: <b>${esc(rdv||'(blank)')}</b>${CK.ai[kk]?' · suggested mark, please check':''}</div>`:''}</div><div class="row" style="gap:5px;flex-wrap:wrap">${(cur!=null&&!ckOpts(q.m).includes(cur)?[cur]:[]).concat(ckOpts(q.m)).map(v=>`<button class="btn small ${cur===v?'gold':'ghost'}" onclick="ckMark('${p.stu}','${q.id}',${v})">${v===0?'✗':v===q.m?'✓ '+v:v}</button>`).join('')}</div></div>`;}).join(''):'<p class="muted">Choose the student to see the questions on this page.</p>'}</div>`;}).join('');
  const R=CK.ph.some(p=>p.stu)?ckResults(ws):'';
  return head+cards+R;}
 function ckResults(ws){const C=ckCompute(ws),qs=wsQs(ws);const tot=qs.reduce((s,q)=>s+q.m,0);
