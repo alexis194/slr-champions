@@ -6435,45 +6435,37 @@ function lgShell(inner){return `<div style="max-width:560px;margin:10px auto"><d
 function fld(id,label,type,ph,extra){return `<label class="lf"><span>${label}</span><input type="${type||'text'}" id="${id}" placeholder="${ph||''}" ${extra||''}></label>`;}
 function pwfld(id,label,extra){return `<label class="lf"><span>${label}</span><span class="pwrap"><input type="password" class="pw" id="${id}" ${extra||''}><button type="button" class="eye" title="Show or hide" onclick="const i=$('${id}');i.type=i.type==='password'?'text':'password'">👁️</button></span></label>`;}
 const QS=['What is the name of your first school?','What is your mother\'s first name?','In which village or sector were you born?','What is the name of your best childhood friend?','What is your favourite food?'];
-function regCommon(){return `${fld('ru','Username (no spaces)','text','For example: mukamana','maxlength="30" autocomplete="off"')}
- ${pwfld('rp1','Password (at least 6 characters)','autocomplete="new-password"')}${pwfld('rp2','Repeat password','autocomplete="new-password"')}
- <label class="lf"><span>Secret question (to reset a forgotten password)</span><select id="rq">${QS.map(q=>`<option>${esc(q)}</option>`).join('')}</select></label>
- ${fld('ra','Answer to the secret question','text','','maxlength="60" autocomplete="off"')}`;}
+function regCommon(){return `${fld('ru','Email','email','you@example.com','maxlength="80" autocomplete="email"')}
+ ${pwfld('rp1','Password (at least 6 characters)','autocomplete="new-password" onkeydown="if(event.key===\'Enter\')doRegister()"')}`;}
 function vTLogin(){const first=!localAccts().length&&!cloudOn();
  if(LGV==='register'){
   if(SCHOOL_CODE_REQUIRED&&!first&&!TD().code)return lgShell(`<h1 class="center" style="margin-top:0">Register as a teacher</h1><p class="notice">A teacher is already registered on this computer, but no school code has been created yet. Ask that teacher to log in and create a school code in <b>My account</b>. Then come back to register.</p><p class="center"><a href="#" onclick="LGV='login';render();return false">Back to log in</a></p>`);
   return lgShell(`<h1 class="center" style="margin-top:0">Register as a teacher or parent</h1>
-  <p class="center muted">Each teacher or parent has one class of up to ${MAXC} students.</p>
-  ${fld('rn','Full name','text','For example: Teacher Mukamana','maxlength="50" autocomplete="off"')}
-  ${fld('rs','School (optional for parents)','text','School name','maxlength="60"')}
-  ${fld('rc','Name of your class (letters and numbers, no spaces)','text','For example: P62026','maxlength="20" autocomplete="off" style="text-transform:uppercase"')}
-  <label class="lf"><span>Level of your class</span><select id="rl"><option value="P6">Primary 6 (P6)</option><option value="P5">Primary 5 (P5)</option><option value="P4">Primary 4 (P4)</option><option value="S3">Senior 3 (S3): shows Chemistry and Biology</option></select></label>
+  <p class="center muted">Only an email and a password. You can add your name, school and class name later in <b>My account</b>.</p>
   ${regCommon()}
   ${!SCHOOL_CODE_REQUIRED?'':first?`${pwfld('rk1','Create a school code (at least 4 characters). Other teachers will need it to register.')}${pwfld('rk2','Repeat the school code')}`:pwfld('rk','School code (ask a registered teacher)')}
-  <p><button class="btn gold" style="width:100%" onclick="doRegister()">✅ Register, create my class and log in</button></p>
+  <p><button class="btn gold" style="width:100%" onclick="doRegister()">✅ Register and log in</button></p>
   ${first?'':`<p class="center"><a href="#" onclick="LGV='login';render();return false">I already have an account</a></p>`}`);}
- if(LGV==='forgot1')return lgShell(`<h1 class="center" style="margin-top:0">Forgot password</h1><p class="center muted">Write your username to see your secret question.</p>
-  ${fld('fu','Username','text','','autocomplete="off" onkeydown="if(event.key===\'Enter\')forgot1()"')}
-  <p><button class="btn" style="width:100%" onclick="forgot1()">Next ▶</button></p><p class="center"><a href="#" onclick="LGV='login';render();return false">Back to log in</a></p>`);
+ if(LGV==='forgot1')return lgShell(`<h1 class="center" style="margin-top:0">Forgot password</h1><p class="center muted">Write your email. We send you a link to choose a new password.</p>
+  ${fld('fu','Email','text','','autocomplete="off" onkeydown="if(event.key===\'Enter\')forgot1()"')}
+  <p><button class="btn" style="width:100%" onclick="forgot1()">Send me the link ▶</button></p><p class="center"><a href="#" onclick="LGV='login';render();return false">Back to log in</a></p>`);
  if(LGV==='forgot2'){const a=localAccts().find(x=>nuser(x.user)===nuser(LGU))||(FGQ&&FGQ.user===nuser(LGU)?{user:FGQ.user,q:FGQ.q}:null);if(!a){LGV='login';return vTLogin();}
   return lgShell(`<h1 class="center" style="margin-top:0">Reset password</h1><p class="center">Username: <b>${esc(a.user)}</b></p>
   <p class="notice"><b>Secret question:</b> ${esc(a.q)}</p>${fld('fa','Your answer','text','','autocomplete="off"')}
   ${pwfld('fp1','New password (at least 6 characters)')}${pwfld('fp2','Repeat new password','onkeydown="if(event.key===\'Enter\')forgot2()"')}
   <p><button class="btn gold" style="width:100%" onclick="forgot2()">Save new password and log in</button></p><p class="center"><a href="#" onclick="LGV='login';render();return false">Back to log in</a></p>`);}
  return lgShell(`<h1 class="center" style="margin-top:0">Teacher log in</h1><p class="center muted">Log in to admit students and see their results.</p>
-  ${fld('lu','Username','text','','autocomplete="username" value="'+esc(LGU)+'"')}
+  ${fld('lu','Email','text','','autocomplete="username" value="'+esc(LGU)+'"')}
   ${pwfld('lp','Password','autocomplete="current-password" onkeydown="if(event.key===\'Enter\')doLogin()"')}
   <p id="lgerr" class="no" style="min-height:1.4em;margin:6px 0"></p>
   <p><button class="btn gold" style="width:100%" onclick="doLogin()">🔓 Log in</button></p>
   <p class="center"><a href="#" onclick="LGU=$('lu').value;LGV='forgot1';render();return false">Forgot password?</a> &nbsp;·&nbsp; <a href="#" onclick="LGV='register';render();return false">New teacher or parent? Register</a></p>`);}
 function clsOk(c,selfId){c=String(c||'').trim().toUpperCase();if(!/^[A-Z0-9]{2,20}$/.test(c))return 'Class name: 2 to 20 letters or numbers, no spaces (for example P62026).';
  if(accts().some(a=>a.id!==selfId&&a.cls&&a.cls.toUpperCase()===c))return 'This class name is already used by another teacher. Choose another one.';return '';}
-function valReg(){const v=id=>($(id)?$(id).value:'').trim();const d={name:v('rn'),school:v('rs'),cls:v('rc').toUpperCase(),user:v('ru'),p1:$('rp1').value,p2:$('rp2').value,q:$('rq').value,ans:v('ra'),lv:($('rl')?$('rl').value:'P6')};
- if(!d.name)return 'Write the full name.';const ce=clsOk(d.cls);if(ce)return ce;
- if(!/^[A-Za-z0-9._-]{3,30}$/.test(d.user))return 'Username: 3 to 30 letters or numbers, no spaces.';
- if(accts().some(a=>nuser(a.user)===nuser(d.user)))return 'This username is already used. Choose another one.';
- if(d.p1.length<6)return 'The password must have at least 6 characters.';if(d.p1!==d.p2)return 'The two passwords are not the same.';
- if(!d.ans)return 'Write the answer to the secret question.';
+function valReg(){const em=nuser($('ru').value),pw=$('rp1').value;const d={name:nameFromEmail(em),school:'',cls:autoCls(),user:em,p1:pw,q:'',ans:'',lv:'P6'};
+ if(!EMRX.test(em))return 'Write a correct email address.';
+ if(accts().some(a=>nuser(a.user)===em))return 'This email is already registered. Log in instead.';
+ if(pw.length<6)return 'The password must have at least 6 characters.';
  if(!SCHOOL_CODE_REQUIRED){}
  else if(!accts().length){const k1=$('rk1').value,k2=$('rk2').value;if(k1.length<4)return 'The school code must have at least 4 characters.';if(k1!==k2)return 'The two school codes are not the same.';d.code=k1;}
  else{const c=TD().code;if(!c||hpw(c.salt,$('rk').value)!==c.hash)return 'The school code is not correct. Ask a registered teacher.';}
@@ -6481,27 +6473,42 @@ function valReg(){const v=id=>($(id)?$(id).value:'').trim();const d={name:v('rn'
 async function doRegister(){const d=valReg();if(typeof d==='string'){toast(d,3500);return;}const first=!localAccts().length;
  if(first&&d.code){const s=rsalt();TD().code={salt:s,hash:hpw(s,d.code),upd:Date.now()};}
  const salt=rsalt(),asalt=rsalt();
- const a={id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:d.name,school:d.school,cls:d.cls,user:d.user,salt,hash:hpw(salt,d.p1),q:d.q,asalt,ahash:hpw(asalt,norm(d.ans)),role:first?'admin':'teacher',created:today(),last:'',upd:Date.now(),pwd:Date.now(),lv:{d:d.lv||'P6',s:{}}};
+ const a={id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:d.name,school:d.school,cls:d.cls,user:d.user,salt,hash:hpw(salt,d.p1),q:'',asalt:'',ahash:'',role:first?'admin':'teacher',created:today(),last:'',upd:Date.now(),pwd:Date.now(),lv:{d:d.lv||'P6',s:{}}};
  if(cloudOn()){busy(true,'Creating your account online...');
-  try{await cDir(true);if(accts().some(x=>x.remote&&x.cls===a.cls)){busy(false);toast('This class name is already used by another teacher. Choose another one.',3800);return;}
+  try{await cDir(true);while(accts().some(x=>x.remote&&x.cls===a.cls))a.cls=autoCls();
    await cSignUp(a.user,d.p1);CS.sess.tid=a.id;csave();await tCreateRow(a);a.cloud=1;a.appr='pending';}
   catch(e){busy(false);if(CS.sess&&CS.sess.tid===a.id){CS.sess=null;csave();}toast(cloudMsg(e),5000);return;}busy(false);}
- TD().accounts=accts().filter(x=>!(x.remote&&x.id===a.id));accts().push(a);save();loginAs(a);toast(cloudOn()?'🎉 Account created. The owner of Champions will approve it soon.':'🎉 Welcome, '+esc(a.name)+'! Class '+esc(a.cls)+' is ready.',4000);if(cloudOn())tSync();}
+ TD().accounts=accts().filter(x=>!(x.remote&&x.id===a.id));accts().push(a);save();loginAs(a);toast(cloudOn()?'🎉 Account created. Add your name, school and class name in My account.':'🎉 Welcome! Add your name, school and class name in My account.',4500);if(cloudOn())tSync();}
 function loginAs(a){if(typeof TCO!=='undefined'&&TUN!==a.id){TCO.me=undefined;CO.me=null;}TUN=a.id;a.last=new Date().toISOString().slice(0,16).replace('T',' ');save();TTAB='menu';TDET=null;LGU='';go('teacher');}
 async function doLogin(){const u=$('lu').value,p=$('lp').value;const a=localAccts().find(x=>nuser(x.user)===nuser(u));
  if(a&&hpw(a.salt,p)===a.hash){loginAs(a);if(cloudOn())tGoOnline(a,p).catch(e=>{CERR=isNetErr(e)?'offline':'login';updCloudTag();});return;}
- if(!cloudOn()){$('lgerr').textContent='Wrong username or password. Try again.';$('lp').value='';$('lp').focus();return;}
+ if(!cloudOn()){$('lgerr').textContent='Wrong email or password. Try again.';$('lp').value='';$('lp').focus();return;}
  busy(true,'Logging in...');
  try{await cSignIn(u,p);const rows=await cfetch('/rest/v1/teachers?select=id,username,cls,name,school,acct,data,data_upd,status',{},true);const t=rows&&rows[0];busy(false);
   if(!t){CS.sess=null;csave();$('lgerr').textContent='This account has no class online. Register again.';return;}
   const ac=t.acct||{};const salt=rsalt();let b=accts().find(x=>x.id===t.id);if(!b){b={id:t.id};accts().push(b);}
   Object.assign(b,{name:t.name,school:t.school,cls:t.cls,user:t.username,salt,hash:hpw(salt,p),q:ac.q||QS[0],asalt:ac.asalt||'',ahash:ac.ahash||'',role:ac.role||'teacher',created:ac.created||today(),gset:ac.gset||b.gset,mset:ac.mset||b.mset,last:'',upd:0,cupd:0,pwd:Date.now(),cloud:1,cdu:0,csig:''});delete b.remote;
   CS.sess.tid=t.id;csave();try{const st=await rpc('my_status',{},true);if(st){b.appr=st.status;b.owner=!!st.owner;}}catch(e){}save();loginAs(b);if(b.owner)ownLoad(true).then(()=>{if(ownWaiting()&&TU()===b){TTAB='owner';render();}});if(t.data)applyClassData(t,t.data);b.cdu=t.data_upd||0;b.csig=sigOf(classData(b));save();tSync();}
- catch(e){busy(false);$('lgerr').textContent=isNetErr(e)?'No internet connection. Teachers who have used this computer before can log in offline.':(e.status===400?'Wrong username or password. Try again.':cloudMsg(e));$('lp').value='';$('lp').focus();}}
-async function forgot1(){const u=$('fu').value;if(!localAccts().some(x=>nuser(x.user)===nuser(u))){
-  if(!cloudOn()){toast('No teacher with this username on this computer.');return;}
+ catch(e){busy(false);$('lgerr').textContent=isNetErr(e)?'No internet connection. Teachers who have used this computer before can log in offline.':(e.status===400?'Wrong email or password. Try again.':cloudMsg(e));$('lp').value='';$('lp').focus();}}
+async function sendReset(em){em=nuser(em);if(!EMRX.test(em)){toast('Write the email you registered with.');return false;}if(!cloudOn()){toast('Password reset by email needs internet.');return false;}
+ busy(true,'Sending...');try{await cfetch('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:{email:em}});busy(false);
+  modal('<div class="center"><div style="font-size:50px">📧</div><h2 style="margin:4px 0">Check your email</h2><p>If <b>'+esc(em)+'</b> has an account, we sent a link to choose a new password. Open the link on this phone or computer. Look in Spam if you do not see it.</p><button class="btn" onclick="closeModal()">OK</button></div>');return true;}
+ catch(e){busy(false);toast(cloudMsg(e),4500);return false;}}
+async function forgot1(){const u=$('fu').value;const a=localAccts().find(x=>nuser(x.user)===nuser(u));
+ if(a&&a.q){FGQ=null;LGU=u;LGV='forgot2';render();return;}
+ if(EMRX.test(nuser(u))){await sendReset(u);return;}
+ if(!a){if(!cloudOn()){toast('No teacher with this username on this computer.');return;}
   busy(true);let r;try{r=await rpc('t_question',{p_user:u});}catch(e){busy(false);toast('No internet connection.');return;}busy(false);
-  if(!r||r.error){toast('No teacher with this username.');return;}FGQ={user:nuser(u),q:r.q,asalt:r.asalt};}else FGQ=null;LGU=u;LGV='forgot2';render();}
+  if(!r||r.error||!r.q){toast('No teacher with this username.');return;}FGQ={user:nuser(u),q:r.q,asalt:r.asalt};}else FGQ=null;LGU=u;LGV='forgot2';render();}
+/* password link from the email */
+function recoveryCheck(){const h=location.hash||'';if(!/type=recovery/.test(h))return;const m=h.replace(/^#/,'').split('&').reduce((o,x)=>{const k=x.split('=');o[k[0]]=decodeURIComponent(k[1]||'');return o;},{});history.replaceState(null,'',location.pathname+location.search);
+ if(!m.access_token)return;window.RECOV=m.access_token;
+ setTimeout(()=>modal(`<h2 style="margin-top:0">🔑 Choose a new password</h2><p class="muted">Write your new password (at least 6 characters).</p>${pwfld('np1','New password','onkeydown="if(event.key===\'Enter\')recoveryGo()"')}<div class="row" style="justify-content:flex-end"><button class="btn gold" onclick="recoveryGo()">Save new password</button></div>`),300);}
+async function recoveryGo(){const pw=$('np1').value;if(pw.length<6){toast('The password must have at least 6 characters.');return;}
+ busy(true,'Saving...');try{const j=await cfetch('/auth/v1/user',{method:'PUT',headers:{Authorization:'Bearer '+window.RECOV},body:{password:pw}});busy(false);closeModal();
+  const em=nuser(j&&j.email);const a=localAccts().find(x=>nuser(x.user)===em);if(a){a.salt=rsalt();a.hash=hpw(a.salt,pw);a.pwd=Date.now();save();}
+  LGU=em;LGV='login';window.RECOV=null;toast('🔑 Password changed. Log in with your new password.',4500);go('tlogin');}
+ catch(e){busy(false);toast(cloudMsg(e),4500);}}
 let FGQ=null;
 async function forgot2(){const a=localAccts().find(x=>nuser(x.user)===nuser(LGU));const p1=$('fp1').value,p2=$('fp2').value;
  if(p1.length<6){toast('The password must have at least 6 characters.');return;}if(p1!==p2){toast('The two passwords are not the same.');return;}
@@ -6578,10 +6585,10 @@ function assignMissed(){const mm=missedByClass(classRecs()).slice(0,10);if(!mm.l
  mkAsg({title:'Questions the class often gets wrong',topics:[...new Set(mm.map(m=>m.q.tp))],qids:ids,n:ids.length,to:'all'});toast('📌 '+ids.length+' questions assigned to the whole class.',3200);render();}
 /* ============== TEACHER: ACCOUNT ============== */
 function vTAccount(){const me=TU();const A=localAccts();const admin=me.role==='admin';
- return `<div class="card"><h2 style="margin-top:0">My details</h2>
+ return `<div class="card"><h2 style="margin-top:0">My details</h2><p class="muted" style="font-size:14px;margin-top:0">Your email: <b>${esc(me.user)}</b>. Write your name, school and class name here.</p>
  <label class="lf"><span>Full name</span><input type="text" id="mn" value="${esc(me.name)}" maxlength="50"></label>
  <div class="frm" style="margin:0"><label class="lf"><span>School</span><input type="text" id="ms" value="${esc(me.school||'')}" maxlength="60"></label>
- <label class="lf"><span>Class name</span><input type="text" id="mc" value="${esc(me.cls||'')}" maxlength="20" style="text-transform:uppercase"></label></div>
+ <label class="lf"><span>Class name (students pick it to join)</span><input type="text" id="mc" value="${esc(me.cls||'')}" maxlength="20" style="text-transform:uppercase"></label></div>
  <p><button class="btn small" onclick="saveMe()">Save my details</button></p>
  <h3>Change my password</h3><div class="frm" style="margin:0">${pwfld('cp0','Current password')}${pwfld('cp1','New password')}${pwfld('cp2','Repeat new password')}</div>
  <p><button class="btn small" onclick="changePw()">Change password</button></p></div>
@@ -6589,7 +6596,7 @@ function vTAccount(){const me=TU();const A=localAccts();const admin=me.role==='a
  ${!SCHOOL_CODE_REQUIRED?'':`<div class="card"><h2 style="margin-top:0">🔐 School code</h2><p class="muted" style="font-size:15px">New teachers need the school code to register. Keep it away from students.${TD().code?'':' <b class="no">No school code yet. Create one now.</b>'}</p>
  ${admin||!TD().code?`<div class="frm" style="margin:0">${pwfld('sk1','New school code (at least 4 characters)')}${pwfld('sk2','Repeat the school code')}</div><p><button class="btn small" onclick="setCode()">Save school code</button></p>`:'<p class="muted">Only the first teacher can change the school code.</p>'}</div>`}
  <div class="card"><h2 style="margin-top:0">Teachers and classes on this computer (${A.length})</h2>
- <table class="tt"><tr><th>Teacher</th><th>Class</th><th>Students</th><th>Username</th><th>Last log in</th><th></th></tr>${A.map(a=>`<tr><td>${esc(a.name)}${a.role==='admin'?' <span class="tag tg3">first teacher</span>':''}${a.id===me.id?' <span class="tag tg0">you</span>':''}</td><td><b>${esc(a.cls||'-')}</b></td><td>${seatCount(a.id)} / ${MAXC}</td><td>${esc(a.user)}</td><td>${a.last||'-'}</td><td>${admin&&a.id!==me.id?`<button class="btn small ghost" onclick="delAcct('${a.id}')">Remove</button>`:''}</td></tr>`).join('')}</table>
+ <table class="tt"><tr><th>Teacher</th><th>Class</th><th>Students</th><th>Email</th><th>Last log in</th><th></th></tr>${A.map(a=>`<tr><td>${esc(a.name)}${a.role==='admin'?' <span class="tag tg3">first teacher</span>':''}${a.id===me.id?' <span class="tag tg0">you</span>':''}</td><td><b>${esc(a.cls||'-')}</b></td><td>${seatCount(a.id)} / ${MAXC}</td><td>${esc(a.user)}</td><td>${a.last||'-'}</td><td>${admin&&a.id!==me.id?`<button class="btn small ghost" onclick="delAcct('${a.id}')">Remove</button>`:''}</td></tr>`).join('')}</table>
  <p class="muted" style="font-size:14px">${cloudOn()?'Your account and class are saved online, so you can log in with the same username and password on any computer or phone.':'Teacher accounts and classes are copied to student computers inside the class file, so you can log in with the same username and password on every computer.'}</p></div>`;}
 function saveMe(){const me=TU();const c=$('mc').value.trim().toUpperCase();const ce=clsOk(c,me.id);if(ce){toast(ce,3500);return;}
  me.name=$('mn').value.trim()||me.name;me.school=$('ms').value.trim();me.cls=c;me.upd=Date.now();save();toast('Details saved.');render();}
@@ -6647,7 +6654,8 @@ function vTeacher(){const me=TU();
  const pend=S.profiles.filter(p=>p.cls===me.id&&p.status==='pending').length;
  const flagCount=(()=>{const R=classRecs();let n=0;R.forEach(r=>{n+=Object.keys(r.flags||{}).length;});return n;})();
  const tabs=[...(me.owner&&cloudOn()?[['owner','👑 Owner'+(ownWaiting()?' ('+ownWaiting()+' waiting)':'')]]:[]),['class','🏫 My class'+(pend?' ('+pend+' waiting)':'')],...(tCloudReady()&&me.appr==='approved'?[['coach','🎥 Coaching'+(tcWaiting()?' ('+tcWaiting()+')':'')],['becoach',TCO.me?'🎥 My coach portal':'🎥 Become a coach']]:[]),['cover','🧭 Mastery and challenges'],['groups','👥 Student groups'],['results','📋 All results'],['marks','📊 Marks summary'],['reports','📊 Reports'],['asg','📌 Assign questions'],['asgl','📋 Assignments given'],['flags','🚩 Flagged'+(flagCount?' ('+flagCount+')':'')],['tq','❓ My questions'+(()=>{const n=tqs().filter(q=>q.cls===me.id).length;return n?' ('+n+')':'';})()],['print','🖨️ Print exercises'],['chk','📷 Check student work'],['wall','🏅 Medal wall'+(()=>{const n=wallD().subs.filter(s=>s.cls===me.id&&s.status==='pending').length;return n?' ('+n+')':'';})()],['rem','🔔 Reminders'],['words','🔤 Key words'],['share','🔄 Collect and share'],['acct','👤 My account']];
- return head+vTQuickDash(me)+teacherNav(tabs)
+ const setup=(!me.school||/^C[A-Z0-9]{5}$/.test(me.cls||''))&&TTAB!=='acct'?`<div class="notice noprint" style="margin-bottom:12px"><b>✏️ Finish your setup.</b> Add your name, school and class name so students find your class. <button class="btn small gold" onclick="TTAB='acct';render()">Open My account</button></div>`:'';
+ return head+setup+vTQuickDash(me)+teacherNav(tabs)
  +((TTAB==='menu'&&!TDET)?'':TDET?vTDetail():TTAB==='print'?vTPrint():TTAB==='chk'?vTCheck():TTAB==='asgl'?vTAsgList():TTAB==='flags'?vTFlags():TTAB==='reports'?vTReports():TTAB==='owner'&&me.owner?vTOwner():TTAB==='coach'?vTCoach():TTAB==='becoach'?vTBecomeCoach():TTAB==='class'?vTClass():TTAB==='results'?vTResults():TTAB==='marks'?vTMarks():TTAB==='cover'?vTCover():TTAB==='groups'?vTGroups():TTAB==='asg'?vTAsg():TTAB==='tq'?vTQ():TTAB==='acct'?vTAccount():TTAB==='rem'?vTRem():TTAB==='wall'?vTWall():TTAB==='words'?vTWords():vTShare());}
 function noLearners(){return `<div class="card"><h2 style="margin-top:0">No students in your class yet</h2><p>Students ask to join your class from the student page. Admit them in <b>My class</b>. Results from other computers arrive through <b>Collect and share</b>.</p><button class="btn small" onclick="TTAB='class';render()">🏫 My class</button></div>`;}
 function vTMarks(){const R=classRecs();if(!R.length)return noLearners();const A=asgs().filter(a=>a.cls===TU().id);
@@ -7679,7 +7687,10 @@ async function cfetch(path,opt,auth){opt=opt||{};const h={apikey:CLOUD.key,'Cont
   return j;}finally{if(tm)clearTimeout(tm);}}
 function rpc(fn,args,auth){return cfetch('/rest/v1/rpc/'+fn,{method:'POST',body:args||{}},auth);}
 /* teacher sign in */
-function cEmail(u){return nuser(u)+'@'+CLOUD.domain;}
+function cEmail(u){u=nuser(u);return u.includes('@')?u:u+'@'+CLOUD.domain;}
+const EMRX=/^[a-z0-9._+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/;
+function autoCls(){let c;do{c='C'+Math.random().toString(36).slice(2,7).toUpperCase();}while(clsOk(c));return c;}
+function nameFromEmail(e){const l=String(e).split('@')[0].replace(/[._+-]+/g,' ').trim();return l?l.replace(/\b\w/g,x=>x.toUpperCase()).slice(0,50):'Teacher';}
 function cSetSess(j,tid){CS.sess={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:j.user&&j.user.id,tid:tid||(CS.sess&&CS.sess.tid)||null};csave();}
 async function cToken(){const s=CS.sess;if(!s)return null;if(Date.now()<s.exp-60000)return s.at;
  try{const j=await cfetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.rt}});cSetSess(j,s.tid);return j.access_token;}
@@ -7818,7 +7829,7 @@ function cloudMsg(e){if(isNetErr(e))return 'No internet connection. Try again wh
  if(/already registered|already exists/i.test(m))return 'This username is already used. Choose another one.';
  if(/teachers_cls|cls_key|duplicate key.*cls/i.test(m)||(e.body&&/cls/.test(JSON.stringify(e.body))&&e.status===409))return 'This class name is already used by another teacher. Choose another one.';
  if(e.confirm)return 'Online accounts are waiting for email confirmation. Ask the app owner to turn off "Confirm email" in Supabase.';
- if(/invalid login/i.test(m))return 'Wrong username or password.';
+ if(/invalid login/i.test(m))return 'Wrong email or password.';
  if(/password/i.test(m)&&/6/.test(m))return 'The password must have at least 6 characters.';
  return 'Could not connect: '+esc(m);}
 /* regular saving while the app is open */
@@ -7941,37 +7952,27 @@ function demoPrompt(){const me=CO.me;if(!me)return;const v=!!me.video_path,cv=!!
 function vCLogin(){const reg=CO.view==='register';if(!PRICES)priceLoad();
  return lgShell(reg?`<h1 class="center" style="margin-top:0">🎥 Become a Champions coach</h1>
   <p class="center muted">Coach P6 students live on Google Meet. The Sheer Love Rwanda team reviews every coach before students can choose them.</p>
-  ${fld('kn','Full name','text','Your full name','maxlength="50" autocomplete="off"')}
-  ${fld('kph','Phone number (for SLR to contact you)','tel','07...','maxlength="20"')}
-  <p style="margin-bottom:6px"><b>Subjects you can coach</b></p>${subjChecks([])}
-  ${priceNote()}
-  <label class="lf"><span>About you (your experience as a teacher)</span><textarea class="lfa" id="kbio" rows="3" maxlength="600" placeholder="Short introduction"></textarea></label>
-  ${demoFields()}
-  ${fld('ku','Username (no spaces)','text','For example: coach.keza','maxlength="30" autocomplete="off"')}
-  ${pwfld('kp1','Password (at least 6 characters)','autocomplete="new-password"')}${pwfld('kp2','Repeat password','autocomplete="new-password"')}
-  <p class="muted" style="font-size:13px">After registering you must upload <b>your demo video and your CV</b>. SLR approves coaches only after receiving both.</p>
+  ${fld('ku','Email','email','you@example.com','maxlength="80" autocomplete="email"')}
+  ${pwfld('kp1','Password (at least 6 characters)','autocomplete="new-password" onkeydown="if(event.key===\'Enter\')coachRegister()"')}
+  <p class="muted" style="font-size:13px">That is all for now. After you log in, add your name, phone, subjects, demo lesson, video and CV in <b>My profile</b>. SLR approves coaches only after receiving them.</p>
   <p><button class="btn gold" style="width:100%" onclick="coachRegister()">✅ Register as a coach</button></p>
   <p class="center"><a href="#" onclick="CO.view='login';render();return false">I already have a coach account</a></p>`
  :`<h1 class="center" style="margin-top:0">🎥 Coach log in</h1><p class="center muted">Log in to manage your coaching sessions.</p>
-  ${fld('klu','Username','text','','autocomplete="username"')}
+  ${fld('klu','Email','text','','autocomplete="username"')}
   ${pwfld('klp','Password','autocomplete="current-password" onkeydown="if(event.key===\'Enter\')coachLogin()"')}
   <p id="klerr" class="no" style="min-height:1.4em;margin:6px 0"></p>
   <p><button class="btn gold" style="width:100%" onclick="coachLogin()">🔓 Log in</button></p>
-  <p class="center"><a href="#" onclick="CO.view='register';render();return false">New coach? Register</a></p>`);}
-async function coachRegister(){const v=id=>($(id)?$(id).value:'').trim();const subj=[...document.querySelectorAll('.csj:checked')].map(x=>x.value);
- const d={name:v('kn'),phone:v('kph'),bio:v('kbio'),user:v('ku'),p1:$('kp1').value,p2:$('kp2').value};
- if(d.name.length<3){toast('Write your full name.');return;}if(d.phone.replace(/\D/g,'').length<9){toast('Write a correct phone number.');return;}
- if(!subj.length){toast('Choose at least one subject.');return;}const dm=demoRead();if(dm.demo_topic.length<3){toast('Write the lesson or topic of your demo video.');$('dtp').focus();return;}
- if(!/^[A-Za-z0-9._-]{3,30}$/.test(d.user)){toast('Username: 3 to 30 letters or numbers, no spaces.');return;}
- if(d.p1.length<6){toast('The password must have at least 6 characters.');return;}if(d.p1!==d.p2){toast('The two passwords are not the same.');return;}
+  <p class="center"><a href="#" onclick="sendReset($('klu').value);return false">Forgot password?</a> &nbsp;·&nbsp; <a href="#" onclick="CO.view='register';render();return false">New coach? Register</a></p>`);}
+async function coachRegister(){const em=nuser($('ku').value),pw=$('kp1').value;
+ if(!EMRX.test(em)){toast('Write a correct email address.');return;}if(pw.length<6){toast('The password must have at least 6 characters.');return;}
  busy(true,'Creating your coach account...');
- try{await cSignUp(d.user,d.p1);const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-  await cfetch('/rest/v1/coaches',{method:'POST',headers:{Prefer:'return=minimal'},body:Object.assign({id,username:nuser(d.user),name:d.name,phone:d.phone,bio:d.bio,subjects:subj},dm)},true);
-  await coachAfterLogin();busy(false);toast('🎉 Coach account created.',3000);demoPrompt();}
+ try{await cSignUp(em,pw);const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  await cfetch('/rest/v1/coaches',{method:'POST',headers:{Prefer:'return=minimal'},body:{id,username:em,name:nameFromEmail(em),phone:'',bio:'',subjects:[],demo_subject:'',demo_topic:''}},true);
+  await coachAfterLogin();busy(false);toast('🎉 Coach account created. Complete My profile.',3500);}
  catch(e){busy(false);CS.sess=null;csave();toast(cloudMsg(e),5000);}}
 async function coachLogin(){const u=$('klu').value,p=$('klp').value;busy(true,'Logging in...');
  try{await cSignIn(u,p);const ok=await coachAfterLogin();busy(false);if(!ok){cSignOut();$('klerr').textContent='This is not a coach account. Teachers log in on the teacher page.';}}
- catch(e){busy(false);$('klerr').textContent=isNetErr(e)?'No internet connection.':(e.status===400?'Wrong username or password.':cloudMsg(e));}}
+ catch(e){busy(false);$('klerr').textContent=isNetErr(e)?'No internet connection.':(e.status===400?'Wrong email or password.':cloudMsg(e));}}
 async function coachAfterLogin(){const me=await rpc('coach_me',{},true);if(!me||me.error)return false;
  if(!(CS.sess&&TU()&&CS.sess.tid===TU().id))TUN=false;CO.me=me;CS.sess.coach=me.id;csave();CO.tab='profile';go('coach');coachLoad(true);return true;}
 async function coachLoad(force){if(!coachReady()||CO.busy||(!force&&Date.now()-CO.at<15000))return;CO.busy=true;
@@ -7986,6 +7987,7 @@ function vCoach(){const me=CO.me;if(!coachReady())return vCLogin();coachLoad();
  <div style="font-size:40px">🎥</div><div style="flex:1;min-width:200px"><div style="font-size:21px;font-weight:800">${esc(me.name)}</div><div style="color:#d1fae5;font-size:14px">Champions coach · ${me.subjects.map(csubjName).join(', ')} · ${st==='approved'?'✅ Approved by SLR':st==='rejected'?'✖ Not approved':'⏳ Waiting for SLR approval'}</div></div>
  ${TU()?`<button class="btn small" style="background:#fff;color:#14532d" onclick="TCO.me=undefined;go('teacher')">👩‍🏫 Teacher portal</button> `:''}<button class="btn small gold" onclick="coachLogout()">🚪 Log out</button></div>`;
  let note='';if(st==='pending')note=`<div class="notice" style="margin-bottom:14px"><b>⏳ Waiting for approval.</b> The Sheer Love Rwanda team reviews every coach. You must upload <b>both</b> your <b>demo lesson video</b> and your <b>CV</b> below. The team can approve you only after receiving both. You will see your sessions here once you are approved.</div>`;
+ if(st==='pending'&&(!me.phone||!me.subjects.length))note=`<div class="notice" style="margin-bottom:14px;border-color:#f59e0b"><b>✏️ Complete your profile.</b> Add your name, phone number, subjects and demo lesson topic below, then upload your video and CV.</div>`+note;
  if(st==='rejected')note=`<div class="notice" style="margin-bottom:14px;border-color:#f3b4ac;background:#fdecea"><b>Your coach account was not approved.</b> If you think this is a mistake, contact Sheer Love Rwanda.</div>`;
  return head+note+`<div class="tabs noprint">${tabs.map(t=>`<button class="${CO.tab===t[0]?'on':''}" onclick="CO.tab='${t[0]}';render()">${t[1]}</button>`).join('')}</div>`
   +(CO.tab==='sessions'?vCoachSessions():CO.tab==='requests'?vCoachRequests():vCoachProfile());}
@@ -8900,6 +8902,7 @@ S.cur=null;SCREEN='subjects';
 S.profiles.forEach(p=>{if(p.photo&&!p.photoStatus)p.photoStatus='pending';});cleanWall();
 render();
 if(cloudOn())cDir(true);
+recoveryCheck();
 </script>
 </body>
 </html>
