@@ -7728,7 +7728,7 @@ function rowToProfile(r,p,forceData,tmode){p=p||{};const ad=r.admin||{};
 /* class data (assignments, reminders, wall, word edits, games and music settings) */
 function subjOf(id,k){if(id===S.subj)return k==='assigns'?asgs():k==='tqs'?tqs():k==='wordEdits'?wordEdits():customWords();const d=(S.sdata||{})[id]||{};return d[k]||(k==='wordEdits'?{}:[]);}
 function classData(me){const subj={};Object.keys(SUBCFG).forEach(id=>{subj[id]={assigns:subjOf(id,'assigns').filter(a=>a.cls===me.id),tqs:subjOf(id,'tqs').filter(q=>q.cls===me.id),wordEdits:subjOf(id,'wordEdits'),customWords:subjOf(id,'customWords')};});
- return{subj,lv:me.lv||null,reminders:rems().filter(m=>m.cls===me.id),wallPosts:wallD().posts.filter(x=>x.cls===me.id),
+ return{subj,wsheets:(S.wsheets||[]).filter(w=>w.cls===me.id),lv:me.lv||null,reminders:rems().filter(m=>m.cls===me.id),wallPosts:wallD().posts.filter(x=>x.cls===me.id),
   wallStatus:Object.fromEntries(wallD().subs.filter(s=>s.cls===me.id&&s.status!=='pending').map(s=>[s.id,s.status])),
   deleted:Object.fromEntries(Object.entries(deletedList()).filter(([k,v])=>v.cls===me.id).map(([k,v])=>[k,{cls:v.cls,name:v.name,at:v.at}])),
   gset:me.gset||null,mset:me.mset||null};}
@@ -7739,6 +7739,7 @@ function applyClassData(c,d){if(!c||!d)return;const cls=c.id;let a=accts().find(
  Object.keys(d.subj||{}).forEach(id=>{if(!SUBCFG[id])return;const x=d.subj[id]||{};
   withSubj(id,()=>{S.assigns=asgs().filter(q=>q.cls!==cls).concat(x.assigns||[]);S.tqs=tqs().filter(q=>q.cls!==cls).concat(x.tqs||[]);TQV++;mergeWords(x);});});
  S.reminders=rems().filter(m=>m.cls!==cls).concat(d.reminders||[]);
+ if(d.wsheets)S.wsheets=(S.wsheets||[]).filter(w=>w.cls!==cls).concat(d.wsheets);
  wallD().posts=wallD().posts.filter(x=>x.cls!==cls).concat(d.wallPosts||[]);
  if(d.wallStatus)wallD().subs.forEach(s=>{if(d.wallStatus[s.id])s.status=d.wallStatus[s.id];});
  if(d.deleted)applyDeleted(d.deleted);
