@@ -367,7 +367,7 @@ ol.steps li{margin:6px 0}
   <div class="hspace"></div>
   <button class="hbtn" id="langBtn" onclick="toggleLang()" title="Kinyarwanda help">EN | RW</button>
   <button class="hbtn" id="sndBtn" onclick="toggleSound()" title="Sound effects">🔊</button>
-  <button class="hbtn" id="musBtn" onclick="musClick()" title="Background music" style="display:none">🎵</button>
+  
   <button class="hbtn" id="bellBtn" onclick="openBell()" title="Notifications">🔔<span id="bellN" class="bn" style="display:none"></span></button>
   <button class="hbtn" onclick="openBg()" title="Background picture">🎨</button>
   <button class="hbtn" onclick="openSettings()" title="Settings">⚙️</button>
@@ -7478,7 +7478,7 @@ function musStop(){if(!MUS.playing)return;MUS.playing=false;clearInterval(MUS.ti
 function mset(cid){const a=accts().find(x=>x.id===cid);return Object.assign({on:true,lock:false},a&&a.mset||{});}
 function musicAccess(p){const m=mset(p.cls);if(!m.on)return{ok:false,why:'off'};if(m.lock){const pa=pendingAsg(p);if(pa.length)return{ok:false,why:'lock',pa};}return{ok:true};}
 const MUSIC_SCREENS=['home','start','topics','progress','session','results','words','wgame','lesson','games','game','light'];
-function musicSync(){const p=P();const b=$('musBtn');
+function musicSync(){try{if(typeof musStop==='function')musStop();}catch(e){}return;const p=P();const b=$('musBtn');
  if(!p){if(b)b.style.display='none';MUS.last=null;musStop();return;}
  const acc=musicAccess(p);
  if(b){b.style.display='';b.textContent=!acc.ok?'🎵🔒':p.musicOff?'🔇':'🎵';b.className='hbtn'+(acc.ok&&!p.musicOff?' on':'');b.title=!acc.ok?(acc.why==='off'?'Music is turned off by your teacher':'Finish your assignments to turn on the music'):p.musicOff?'Music is off. Click to play it.':'Music is on. Click to stop it.';}
@@ -7486,11 +7486,11 @@ function musicSync(){const p=P();const b=$('musBtn');
  if(MUS.last&&MUS.last.startsWith(p.id+':')&&MUS.last.endsWith(':lock')&&acc.ok&&!p.musicOff)toast('🎵 You finished your assignments. Your music is on!',3500);
  MUS.last=key;
  if(acc.ok&&!p.musicOff&&MUSIC_SCREENS.includes(SCREEN))musStart();else musStop();}
-function musClick(){const p=P();if(!p)return;const acc=musicAccess(p);
+function musClick(){return;const p=P();if(!p)return;const acc=musicAccess(p);
  if(!acc.ok){toast(acc.why==='off'?'🎵 Your teacher has turned the music off.':'🔒 Finish your assignments and the music will turn on by itself.',3500);return;}
  p.musicOff=!p.musicOff;p.upd=Date.now();save();toast(p.musicOff?'🔇 Music off':'🎵 Music on. Enjoy your practice!',1800);musicSync();}
 /* teacher control */
-function vTMusic(){const me=TU();const m=mset(me.id);const R=classRecs();
+function vTMusic(){return '';const me=TU();const m=mset(me.id);const R=classRecs();
  return `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">🎵 Background music</h2><span class="tag ${m.on?'tg3':'tg1'}" style="font-size:15px">${m.on?'Music ON':'Music OFF'}</span></div>
  <p class="muted" style="font-size:15px">Calm, soft music plays while students learn and practise, to help them concentrate. Each student can also mute it with the 🎵 button at the top.</p>
  <div class="row"><button class="btn small ${m.on?'ghost':'green'}" onclick="setM({on:${!m.on}})">${m.on?'⛔ Turn music off for my class':'✅ Turn music on'}</button>
