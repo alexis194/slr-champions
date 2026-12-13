@@ -5861,7 +5861,7 @@ function render(){if(P()&&SCREEN!=='subjects'&&S.subj&&!subjAllowed(S.subj)&&!(S
  if(typeof bankCheck==='function')bankCheck();refreshHeader();const a=$('app');if(SCREEN!=='game')stopGameTimer();
  if(!P()&&!OPEN_SCREENS.includes(SCREEN))SCREEN='gate';
  if(SCREEN==='teacher'&&!TU())SCREEN='tlogin';
- const V={subjects:vSubjects,gate:vGate,slogin:vSLogin,senroll:vSEnroll,swait:vSWait,tlogin:vTLogin,teacher:vTeacher,coach:vCoach,clogin:vCLogin,coaching:vCoaching,home:vHome,start:vStart,topics:vTopics,progress:vProgress,results:vResults,words:vWords,wgame:vWGame,lesson:vLesson,games:vGames,game:vGame,wall:vWall,notes:vStudyNotes};
+ const V={subjects:vSubjects,gate:vGate,slogin:vSLogin,senroll:vSEnroll,swait:vSWait,tlogin:vTLogin,teacher:vTeacher,coach:vCoach,clogin:vCLogin,coaching:vCoaching,home:vHome,start:vStart,topics:vTopics,progress:vProgress,results:vResults,words:vWords,wgame:vWGame,lesson:vLesson,games:vGames,game:vGame,wall:vWall,notes:vStudyNotes,learn:vLearnAsk};
  if(SCREEN==='session')renderSession();else if(SCREEN==='light')renderLight();else a.innerHTML=V[SCREEN]();
  musicSync();try{navRec();refreshBell();applyBg();}catch(e){console.error(e);}}
 /* ============== STUDENT ACCESS (classes, join requests, PIN login) ============== */
@@ -5963,6 +5963,7 @@ function vHome(){const p=P();const li=level(p.stars),L=LEVELS[li],nx=LEVELS[li+1
  <button class="tool" onclick="go('games')"><span class="ic">🎮</span><span>${B('My games','Imikino yanjye')}<small>${(()=>{const g=gset(p.cls),ac=gameAccess(p);return !g.on?'Turned off by the teacher':ac.why==='lock'?'🔒 Finish your assignments to unlock':(p.play||0)+' game(s) to play';})()}</small></span></button>
  ${cloudOn()?`<button class="tool" onclick="SC.tab='sessions';go('coaching')"><span class="ic">🎥</span><span>${B('Live coaching','Amasomo n\'abatoza')}<small>Learn live with a coach on Google Meet</small></span></button>`:''}
  <button class="tool" onclick="go('progress')"><span class="ic">📈</span><span>${B('My progress and badges','Aho ngeze n\'imidari')}<small>${p.badges.length} of ${BADGES.length} badges</small></span></button>
+ <button class="tool" onclick="go('learn')"><span class="ic">🧠</span><span>Learn and understand<small>${(p.nb||[]).length} saved in your notebook</small></span></button>
  <button class="tool" onclick="go('notes')"><span class="ic">📓</span><span>${B('My study notes','Amanotisi yanjye')}<small>${(p.notes||[]).length} note${(p.notes||[]).length===1?'':'s'} saved</small></span></button>
  </div>
  <div style="margin-top:20px">${vWotd()}</div>
@@ -6387,6 +6388,37 @@ function vTRevise(){const R=classRecs();if(!R.length)return '';
  return `<div class="card" style="border-left:6px solid var(--ok)"><h2 style="margin-top:0">🔁 Revise skills already mastered</h2><p class="muted" style="margin-top:0;font-size:15px">Students forget what they learned. One tap sends each student 10 questions from the topics they have already mastered (70% or more), due in 3 days.</p>
  <div class="row" style="margin-bottom:8px"><button class="btn gold" onclick="revAll()">🔁 Assign revision to every student</button></div>
  ${R.map(r=>{const t=revTopics(r);return `<div class="arow"><div style="flex:1;min-width:180px"><b>${esc(r.name)}</b><div class="muted" style="font-size:13px">${t.length?'Mastered: '+t.map(x=>TP[x].ic+' '+SHORT[x]).join(', '):'No topic mastered yet'}</div></div><button class="btn small ${t.length?'':'ghost'}" ${t.length?'':'disabled'} onclick="revAssign('${r.id}')">🔁 Revise</button></div>`;}).join('')}</div>`;}
+
+/* ===== LEARN AND UNDERSTAND: ask, get a simple explanation or example, keep it in a notebook ===== */
+let LRN={q:'',a:'',mode:'',kin:false,find:'',open:{},sh:false};
+function lrnNorm(q){let t=String(q||'').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();t=t.replace(/^(please |can you |could you |i want to |i would like to )+/,'').replace(/^(explain|what is|what are|what s|tell me about|give me an example of|give me examples of|example of|examples of|how does|how do)\s+/,'').replace(/^(the|a|an)\s+/,'');return t.trim();}
+function lrnLv(p){const m=String((lvInfo(p)||{}).l||'').match(/[PS][1-6]/);return m?m[0]:'P6';}
+function lrnNB(p){return p.nb||(p.nb=[]);}
+function lrnFind(p,q,mode,kin){const k=lrnNorm(q);return lrnNB(p).find(x=>x.k===k&&x.mode===mode&&!!x.kin===!!kin);}
+async function lrnAsk(mode){const p=P();const q=(LRN.q||'').trim();if(q.length<2){toast('Write what you want to understand.',2500);return;}
+ const hit=lrnFind(p,q,mode,LRN.kin);if(hit){LRN.a=hit.a;LRN.mode=mode;LRN.shown=hit.id;hit.at=Date.now();p.upd=Date.now();save();render();return;}
+ if(!cloudOn()||!SPIN){toast('You need internet and to be signed in with your PIN to ask. Your notebook still works offline.',4500);return;}
+ busy(true,'Thinking...');let r=null;
+ try{r=await cfetch('/functions/v1/explain',{method:'POST',body:{sid:p.id,pin:SPIN,q,mode,lvl:lrnLv(p),lang:LRN.kin?'kin':'en'},timeout:60000});}
+ catch(e){busy(false);const m=e.body&&e.body.message;toast(e.status===401?'Your PIN was not accepted. Sign in again.':m||('Could not get an answer: '+(e.message||'no internet')),5000);return;}
+ busy(false);if(!r||!r.answer){toast('No answer came back. Try again.',3500);return;}
+ const e={id:'n'+Date.now().toString(36),k:lrnNorm(q),q,mode,kin:LRN.kin?1:0,a:r.answer,at:Date.now()};lrnNB(p).unshift(e);if(p.nb.length>150)p.nb.length=150;p.upd=Date.now();save();
+ LRN.a=r.answer;LRN.mode=mode;LRN.shown=e.id;render();try{stuSync(p);}catch(x){}}
+function lrnDel(id){if(!confirm('Remove this from your notebook?'))return;const p=P();p.nb=lrnNB(p).filter(x=>x.id!==id);p.upd=Date.now();save();render();}
+function lrnStar(id){const p=P();const e=lrnNB(p).find(x=>x.id===id);if(e){e.star=e.star?0:1;p.upd=Date.now();save();render();}}
+function lrnText(t){return esc(t).replace(/\n/g,'<br>');}
+const LRN_MODE={explain:'💡 Explanation',example:'🌍 Real-life example',simpler:'🔁 Simpler'};
+function vLearnAsk(){const p=P();if(!p)return '';const nb=lrnNB(p);const f=lrnNorm(LRN.find);const list=nb.filter(x=>!f||x.k.includes(f)||lrnNorm(x.q).includes(f)).sort((a,b)=>(b.star||0)-(a.star||0)||b.at-a.at);
+ const chips=TOPICS.slice(0,10).map(t=>`<button class="ochip" onclick="LRN.q='${SHORT[t.id].replace(/'/g,'')}';render()">${t.ic} ${esc(SHORT[t.id])}</button>`).join('');
+ return `<div class="card" style="margin-top:0"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">🧠 Learn and understand</h2><button class="btn small ghost" onclick="go('home')">← Home</button></div>
+ <p class="muted" style="margin:6px 0 10px">Ask about any idea from school. You get a simple explanation or a real-life example. Everything you ask is saved in your notebook, so you can read it again later.</p>
+ <textarea rows="2" maxlength="200" placeholder="Example: fractions, photosynthesis, why do we need a budget" style="width:100%;padding:10px;border-radius:10px;border:2px solid #cfd8ea;font:inherit" oninput="LRN.q=this.value">${esc(LRN.q)}</textarea>
+ <div class="chips" style="margin:8px 0">${chips}</div>
+ <label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" ${LRN.kin?'checked':''} onchange="LRN.kin=this.checked"> Add a short Kinyarwanda summary</label>
+ <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn gold" onclick="lrnAsk('explain')">💡 Explain it</button><button class="btn" onclick="lrnAsk('example')">🌍 Show me an example</button></div></div>
+ ${LRN.a?`<div class="card" style="border-left:6px solid var(--gold)"><div class="muted" style="font-size:13px">${LRN_MODE[LRN.mode]||''} · saved in your notebook ✅</div><div style="font-size:17px;line-height:1.6;margin:6px 0">${lrnText(LRN.a)}</div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn small" onclick="lrnAsk('simpler')">🔁 Explain it more simply</button><button class="btn small ghost" onclick="lrnAsk('example')">🌍 Example</button></div></div>`:''}
+ <div class="card"><div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h3 style="margin:0">📒 My learning notebook (${nb.length})</h3><input placeholder="Search my notebook" value="${esc(LRN.find)}" oninput="LRN.find=this.value;LRN.sh=1;render()" style="padding:8px;border-radius:10px;border:2px solid #cfd8ea;max-width:220px"></div>
+ ${list.length?list.map(e=>`<div style="border-top:1px solid #e3e8f2;padding:8px 0"><div class="row" style="justify-content:space-between;gap:6px;align-items:flex-start"><div style="flex:1;cursor:pointer" onclick="LRN.open['${e.id}']=!LRN.open['${e.id}'];render()"><b>${e.star?'⭐ ':''}${esc(e.q)}</b><div class="muted" style="font-size:12px">${LRN_MODE[e.mode]||''} · ${new Date(e.at).toLocaleDateString('en-GB')}</div></div><div class="row" style="gap:4px"><button class="btn small ghost" onclick="lrnStar('${e.id}')">${e.star?'★':'☆'}</button><button class="btn small ghost" onclick="lrnDel('${e.id}')">🗑️</button></div></div>${LRN.open[e.id]?`<div style="background:#fffde7;border-radius:10px;padding:10px;margin-top:6px;line-height:1.6">${lrnText(e.a)}</div>`:''}</div>`).join(''):'<p class="muted" style="margin:8px 0 0">Nothing here yet. Ask your first question above.</p>'}</div>`;}
 
 /* ============== LEARNER SIDE: ASSIGNMENTS AND QUESTION TYPES ============== */
 function vMyAsg(p){let my=asgs().filter(a=>asgFor(a,p));if(!my.length)return '';
