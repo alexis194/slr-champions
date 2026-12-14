@@ -7992,6 +7992,7 @@ async function stuCloudGo(cid){const nm=$('cln').value.trim().replace(/\s+/g,' '
 function cq(id,f){const q=TD().cq||(TD().cq={});q[id]=f===null?null:Object.assign(q[id]||{},f);save();setTimeout(()=>tSync(),50);}
 function tCloudReady(){const me=TU();return !!(me&&cloudOn()&&CS.sess&&CS.sess.tid===me.id);}
 async function tSync(){const me=TU();if(!tCloudReady()||tSync.busy)return;tSync.busy=true;let changed=false;
+ if(Date.now()-(tSync.fl||0)>60000){tSync.fl=Date.now();featLoad();}
  try{
   const st=await rpc('my_status',{},true);if(st&&st.status){if(me.appr!==st.status||!!me.owner!==!!st.owner){me.appr=st.status;me.owner=!!st.owner;changed=true;save();}}
   const rows=await cfetch('/rest/v1/teachers?select=id,cls,name,school,acct,data,data_upd&id=eq.'+encodeURIComponent(me.id),{},true);const t=rows&&rows[0];
