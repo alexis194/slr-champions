@@ -6724,8 +6724,8 @@ function assignMissed(){const mm=missedByClass(classRecs()).slice(0,10);if(!mm.l
  mkAsg({title:'Questions the class often gets wrong',topics:[...new Set(mm.map(m=>m.q.tp))],qids:ids,n:ids.length,to:'all'});toast('📌 '+ids.length+' questions assigned to the whole class.',3200);render();}
 /* ============== TEACHER: ACCOUNT ============== */
 function vTAccount(){const me=TU();const A=localAccts();const admin=me.role==='admin';
- return `<div class="card"><h2 style="margin-top:0">My details</h2><p class="muted" style="font-size:14px;margin-top:0">Your email: <b>${esc(me.user)}</b>. Write your name, school and class name here.</p>
- <label class="lf"><span>Full name</span><input type="text" id="mn" value="${esc(me.name)}" maxlength="50"></label>
+ return `<div class="card"><h2 style="margin-top:0">My details</h2><p class="muted" style="font-size:14px;margin-top:0">Your email: <b>${esc(me.user)}</b>. Choose the nickname your students will see, then your school and class name.</p>
+ <label class="lf"><span>Nickname (students see this when they join)</span><input type="text" id="mn" value="${esc(me.name)}" maxlength="50"></label>
  <div class="frm" style="margin:0"><label class="lf"><span>School</span><input type="text" id="ms" value="${esc(me.school||'')}" maxlength="60"></label>
  <label class="lf"><span>Class name (students pick it to join)</span><input type="text" id="mc" value="${esc(me.cls||'')}" maxlength="20" style="text-transform:uppercase"></label></div>
  <p><button class="btn small" onclick="saveMe()">Save my details</button></p>
