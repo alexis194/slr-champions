@@ -225,7 +225,8 @@ table.tt td,table.tt th{padding:7px 8px;border-bottom:1px solid var(--line);text
 .avs button{font-size:30px;width:56px;height:56px;border-radius:14px;border:3px solid var(--line);background:#fff}
 .avs button.sel{border-color:var(--gold);background:#fff8dc}
 input[type=text],input[type=date],input[type=email],input[type=time],input[type=tel],input[type=number],input[type=url],textarea.lfa{font-family:inherit;font-size:17px;padding:9px 12px;border:2px solid var(--line);border-radius:10px}
-.modal{position:fixed;inset:0;background:rgba(10,18,40,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
+.modal{position:fixed;inset:0;background:rgba(10,18,40,.55);display:flex;align-items:safe center;justify-content:center;z-index:60;padding:16px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.modal .card{max-height:none}
 .modal .card{max-width:520px;width:100%;margin:0}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 22px;border-radius:14px;z-index:70;box-shadow:0 4px 16px rgba(0,0,0,.3);font-weight:600;border:2px solid var(--gold)}
 .starpop{position:fixed;font-size:30px;font-weight:900;color:var(--gold);z-index:80;pointer-events:none;animation:pop 1.1s ease-out forwards;text-shadow:0 2px 4px rgba(0,0,0,.25)}
