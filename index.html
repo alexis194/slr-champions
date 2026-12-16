@@ -5874,7 +5874,7 @@ function render(){if(P()&&SCREEN!=='subjects'&&S.subj&&!subjAllowed(S.subj)&&!(S
  if(typeof bankCheck==='function')bankCheck();refreshHeader();const a=$('app');if(SCREEN!=='game')stopGameTimer();
  if(!P()&&!OPEN_SCREENS.includes(SCREEN))SCREEN='gate';
  if(SCREEN==='teacher'&&!TU())SCREEN='tlogin';
- const V={subjects:vSubjects,gate:vGate,slogin:vSLogin,senroll:vSEnroll,swait:vSWait,tlogin:vTLogin,teacher:vTeacher,coach:vCoach,clogin:vCLogin,coaching:vCoaching,home:vHome,start:vStart,topics:vTopics,progress:vProgress,results:vResults,words:vWords,wgame:vWGame,lesson:vLesson,games:vGames,game:vGame,wall:vWall,notes:vStudyNotes,learn:vLearnAsk,check:vCheckMine};
+ const V={subjects:vSubjects,gate:vGate,slogin:vSLogin,senroll:vSEnroll,swait:vSWait,tlogin:vTLogin,teacher:vTeacher,coach:vCoach,clogin:vCLogin,coaching:vCoaching,home:vHome,start:vStart,topics:vTopics,progress:vProgress,results:vResults,words:vWords,wgame:vWGame,lesson:vLesson,games:vGames,game:vGame,wall:vWall,notes:vStudyNotes,learn:vLearnAsk};
  if(SCREEN==='session')renderSession();else if(SCREEN==='light')renderLight();else a.innerHTML=V[SCREEN]();
  musicSync();try{navRec();refreshBell();applyBg();}catch(e){console.error(e);}}
 /* ============== STUDENT ACCESS (classes, join requests, PIN login) ============== */
@@ -6829,11 +6829,11 @@ function vTeacher(){const me=TU();
  if(!me.cls)return head+`<div class="card" style="max-width:560px"><h2 style="margin-top:0">Create your class</h2><p>Each teacher has one class of up to ${MAXC} students. Give your class a name.</p>${fld('nc','Class name (letters and numbers, no spaces)','text','For example: P62026','maxlength="20" style="text-transform:uppercase"')}<button class="btn gold" onclick="const c=$('nc').value.trim().toUpperCase();const e=clsOk(c,TU().id);if(e){toast(e,3500);return;}TU().cls=c;TU().upd=Date.now();save();render()">Create class</button></div>`;
  const pend=S.profiles.filter(p=>p.cls===me.id&&p.status==='pending').length;
  const flagCount=(()=>{const R=classRecs();let n=0;R.forEach(r=>{n+=Object.keys(r.flags||{}).length;});return n;})();
- let tabs=[...(me.owner&&cloudOn()?[['owner','👑 Owner'+(ownWaiting()?' ('+ownWaiting()+' waiting)':'')],['adm','⚙️ Admin settings']]:[]),['class','🏫 My class'+(pend?' ('+pend+' waiting)':'')],...(tCloudReady()&&me.appr==='approved'?[['coach','🎥 Coaching'+(tcWaiting()?' ('+tcWaiting()+')':'')],['becoach',TCO.me?'🎥 My coach portal':'🎥 Become a coach']]:[]),['cover','🧭 Mastery and challenges'],['groups','👥 Student groups'],['results','📋 All results'],['marks','📊 Marks summary'],['reports','📊 Reports'],['asg','📌 Assign questions'],['asgl','📋 Assignments given'],['papers','📁 Submitted papers'+(PAPS.list&&PAPS.list.some(x=>x.status==='new')?' ('+PAPS.list.filter(x=>x.status==='new').length+')':'')],['flags','🚩 Flagged'+(flagCount?' ('+flagCount+')':'')],['learn','📘 Learning'+(lrnBadge()?' ('+lrnBadge()+')':'')],['tq','❓ My questions'+(()=>{const n=tqs().filter(q=>q.cls===me.id).length;return n?' ('+n+')':'';})()],['print','🖨️ Print exercises'],['chk','📷 Check student work'],['wall','🏅 Medal wall'+(()=>{const n=wallD().subs.filter(s=>s.cls===me.id&&s.status==='pending').length;return n?' ('+n+')':'';})()],['rem','🔔 Reminders'],['words','🔤 Key words'],['share','🔄 Collect and share'],['acct','👤 My account']];
- const TABF={asg:'t_assign',asgl:'t_assign',print:'t_print',chk:'t_print',papers:'t_papers',reports:'t_reports',marks:'t_reports',tq:'t_tq',groups:'t_groups',coach:'t_coach',becoach:'t_coach'};tabs=tabs.filter(t=>!TABF[t[0]]||feat(TABF[t[0]]));
+ let tabs=[...(me.owner&&cloudOn()?[['owner','👑 Owner'+(ownWaiting()?' ('+ownWaiting()+' waiting)':'')],['adm','⚙️ Admin settings']]:[]),['class','🏫 My class'+(pend?' ('+pend+' waiting)':'')],...(tCloudReady()&&me.appr==='approved'?[['coach','🎥 Coaching'+(tcWaiting()?' ('+tcWaiting()+')':'')],['becoach',TCO.me?'🎥 My coach portal':'🎥 Become a coach']]:[]),['cover','🧭 Mastery and challenges'],['groups','👥 Student groups'],['results','📋 All results'],['marks','📊 Marks summary'],['reports','📊 Reports'],['asg','📌 Assign questions'],['asgl','📋 Assignments given'],['papers','📁 Submitted papers'+(PAPS.list&&PAPS.list.some(x=>x.status==='new')?' ('+PAPS.list.filter(x=>x.status==='new').length+')':'')],['flags','🚩 Flagged'+(flagCount?' ('+flagCount+')':'')],['learn','📘 Learning'+(lrnBadge()?' ('+lrnBadge()+')':'')],['tq','❓ My questions'+(()=>{const n=tqs().filter(q=>q.cls===me.id).length;return n?' ('+n+')':'';})()],['print','🖨️ Print exercises'],['chk','📷 Check student work'],['chkans','✅ Check an answer'],['wall','🏅 Medal wall'+(()=>{const n=wallD().subs.filter(s=>s.cls===me.id&&s.status==='pending').length;return n?' ('+n+')':'';})()],['rem','🔔 Reminders'],['words','🔤 Key words'],['share','🔄 Collect and share'],['acct','👤 My account']];
+ const TABF={asg:'t_assign',asgl:'t_assign',print:'t_print',chk:'t_print',chkans:'t_print',papers:'t_papers',reports:'t_reports',marks:'t_reports',tq:'t_tq',groups:'t_groups',coach:'t_coach',becoach:'t_coach'};tabs=tabs.filter(t=>!TABF[t[0]]||feat(TABF[t[0]]));
  const setup=(!me.school||/^C[A-Z0-9]{5}$/.test(me.cls||''))&&TTAB!=='acct'?`<div class="notice noprint" style="margin-bottom:12px"><b>✏️ Finish your setup.</b> Add your name, school and class name so students find your class. <button class="btn small gold" onclick="TTAB='acct';render()">Open My account</button></div>`:'';
  return head+setup+vTQuickDash(me)+teacherNav(tabs)
- +((TTAB==='menu'&&!TDET)?'':TDET?vTDetail():TTAB==='learn'?vTLearn():TTAB==='print'?vTPrint():TTAB==='chk'?vTCheck():TTAB==='asgl'?vTAsgList():TTAB==='papers'?vTPapers():TTAB==='flags'?vTFlags():TTAB==='reports'?vTReports():TTAB==='owner'&&me.owner?vTOwner():TTAB==='adm'&&me.owner?vTAdmin():TTAB==='coach'?vTCoach():TTAB==='becoach'?vTBecomeCoach():TTAB==='class'?vTClass():TTAB==='results'?vTResults():TTAB==='marks'?vTMarks():TTAB==='cover'?vTCover():TTAB==='groups'?vTGroups():TTAB==='asg'?vTAsg():TTAB==='tq'?vTQ():TTAB==='acct'?vTAccount():TTAB==='rem'?vTRem():TTAB==='wall'?vTWall():TTAB==='words'?vTWords():vTShare());}
+ +((TTAB==='menu'&&!TDET)?'':TDET?vTDetail():TTAB==='learn'?vTLearn():TTAB==='print'?vTPrint():TTAB==='chk'?vTCheck():TTAB==='chkans'?vTAns():TTAB==='asgl'?vTAsgList():TTAB==='papers'?vTPapers():TTAB==='flags'?vTFlags():TTAB==='reports'?vTReports():TTAB==='owner'&&me.owner?vTOwner():TTAB==='adm'&&me.owner?vTAdmin():TTAB==='coach'?vTCoach():TTAB==='becoach'?vTBecomeCoach():TTAB==='class'?vTClass():TTAB==='results'?vTResults():TTAB==='marks'?vTMarks():TTAB==='cover'?vTCover():TTAB==='groups'?vTGroups():TTAB==='asg'?vTAsg():TTAB==='tq'?vTQ():TTAB==='acct'?vTAccount():TTAB==='rem'?vTRem():TTAB==='wall'?vTWall():TTAB==='words'?vTWords():vTShare());}
 function noLearners(){return `<div class="card"><h2 style="margin-top:0">No students in your class yet</h2><p>Students ask to join your class from the student page. Admit them in <b>My class</b>. Results from other computers arrive through <b>Collect and share</b>.</p><button class="btn small" onclick="TTAB='class';render()">🏫 My class</button></div>`;}
 function vTMarks(){const R=classRecs();if(!R.length)return noLearners();const A=asgs().filter(a=>a.cls===TU().id);
  const full=R.map(r=>rstats(r).lastFull).filter(v=>v!=null);const avgFull=full.length?Math.round(full.reduce((a,b)=>a+b,0)/full.length):null;
@@ -8690,41 +8690,38 @@ function homeMenu(p){const wn=workCount(p),wl=livePosts(p.cls).length,wrongN=Obj
  ${st>0?`<div class="muted" style="margin:8px 0 0;text-align:center">🔥 ${st} day${st>1?'s':''} in a row. ${st>=7?'Amazing!':st>=3?'Keep it going!':'Come back tomorrow to grow it.'}</div>`:`<div class="muted" style="margin:8px 0 0;text-align:center">🔥 ${B('Practise today to start your streak!','Witoze uyu munsi utangire!')}</div>`}
  <h2 style="margin-top:14px">${B('What do you want to do?','Urashaka gukora iki?')}</h2><div class="tiles">
  ${tile('📝',B('Practise','Witoze'),'Topics, exams, quick rounds',"hSet('practice')")}
- ${tile('✅',B('Check my answers','Reba ibisubizo byanjye'),'Write your answer, get it marked',"go('check')")}
  ${feat('s_learn')?tile('🧠',B('Learn','Iga'),'Lessons and ask "why?"',"hSet('learn')"):tile('📚',B('Learn','Iga'),'Lessons by topic',"go('topics')")}
  ${tile('📈',B('My progress','Aho ngeze'),(p.badges||[]).length+' of '+BADGES.length+' badges',"go('progress')")}
  ${g.on?tile('🎮',B('My games','Imikino yanjye'),(p.play||0)+' game(s) played',"go('games')"):tile('🏅',B('Class wall','Urukuta rw\'ishuri'),wl?wl+' new':'Best medals every Monday',"go('wall')",wl)}
  ${tile('📌',B('My work','Imirimo yanjye'),wn?wn+' to do':'Nothing waiting',"hSet('work')",wn)}
  ${tile('➕',B('More','Ibindi'),'Wall, key words, notes, coaching',"hSet('more')")}
  </div>`;}
-/* ===== Check my answers (student) ===== */
-let CA={q:'',a:'',res:null,wait:false};
-function caPick(){const p=P();if(!p)return;const lv=lrnLv(p);let L=BANK.filter(q=>q.t==='op'&&(!q.lv||q.lv===lv));if(!L.length)L=BANK.filter(q=>q.t==='op');if(!L.length){toast('No written questions yet. Type your own question.',3500);return;}
- const q=L[Math.floor(Math.random()*L.length)];CA.q=String(q.q||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();CA.a='';CA.res=null;render();}
-async function caCheck(){const p=P();if(!p)return;CA.q=(($('ca_q')||{}).value||CA.q).trim();CA.a=(($('ca_a')||{}).value||CA.a).trim();
- if(CA.q.length<3){toast('Write the question first.',3000);return;}if(!CA.a){toast('Write your answer first.',3000);return;}
- if(!cloudOn()||!SPIN){toast('You need internet and to be logged in to check your answer.',4500);return;}
- CA.wait=true;CA.res=null;render();let r=null;
- try{r=await cfetch('/functions/v1/check-answer',{method:'POST',body:{sid:p.id,pin:SPIN,q:CA.q,a:CA.a,lvl:lrnLv(p)},timeout:60000});}
- catch(e){CA.wait=false;render();const m=e.body&&e.body.message;toast(e.status===401?'Your PIN was not accepted. Sign in again.':m||('Could not check: '+(e.message||'no internet')),5000);return;}
- CA.wait=false;if(!r||!r.verdict){render();toast('No answer came back. Try again.',3500);return;}
- CA.res=r;const h=p.ck||(p.ck=[]);h.unshift({q:CA.q,a:CA.a,v:r.verdict,at:Date.now()});if(h.length>30)h.length=30;p.upd=Date.now();save();render();}
-function vCheckMine(){const p=P();if(!p)return '';const R=CA.res;const h=p.ck||[];
- const VD={correct:['🌟','Correct!','#157a3c'],partly:['👍','Nearly there','#a35a07'],not_yet:['📖','Not yet','#b42318']};
- return `<div class="card" style="margin-top:0"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">✅ ${B('Check my answers','Reba ibisubizo byanjye')}</h2><button class="btn small ghost" onclick="go('home')">← Home</button></div>
- <p class="muted" style="margin:6px 0 10px">Write a question from school and your answer. The app checks the meaning, so you can use your own words. It tells you what is right and what to add.</p>
- <label class="lf"><span><b>Question</b></span><textarea id="ca_q" rows="2" maxlength="600" style="width:100%;padding:10px;border-radius:10px;border:2px solid #cfd8ea;font:inherit" oninput="CA.q=this.value">${esc(CA.q)}</textarea></label>
- <div style="margin:6px 0"><button class="btn small ghost" onclick="caPick()">🎲 Give me a question</button></div>
- <label class="lf"><span><b>My answer</b></span><textarea id="ca_a" rows="4" maxlength="1200" style="width:100%;padding:10px;border-radius:10px;border:2px solid #cfd8ea;font:inherit" oninput="CA.a=this.value">${esc(CA.a)}</textarea></label>
- <div class="row" style="margin-top:10px"><button class="btn gold" onclick="caCheck()" ${CA.wait?'disabled':''}>${CA.wait?'Checking...':'✔ Check my answer'}</button></div></div>
- ${R?`<div class="card" style="border-left:6px solid ${VD[R.verdict][2]}"><h3 style="margin:0;color:${VD[R.verdict][2]}">${VD[R.verdict][0]} ${VD[R.verdict][1]}</h3>
-  ${R.right?`<div style="margin-top:8px">✅ ${esc(R.right)}</div>`:''}${R.missing?`<div style="margin-top:8px">➕ ${esc(R.missing)}</div>`:''}
-  ${R.len==='short'?'<div style="margin-top:8px">✏️ This question needs a longer answer. Add a reason or an example.</div>':R.len==='long'?'<div style="margin-top:8px">✂️ A shorter answer is enough here.</div>':''}
-  <div class="ansbox" style="margin-top:10px"><div class="lab">${R.guide?'Answer from the marking guide':'A good answer'}</div>${esc(R.correct)}</div>
-  ${R.tip?`<div class="why" style="margin-top:8px">💡 ${esc(R.tip)}</div>`:''}
-  ${R.sure===false?'<div class="muted" style="margin-top:8px">The app is not fully sure about this one. Please ask your parent/teacher to check.</div>':''}
-  <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn small" onclick="CA.a='';CA.res=null;render()">🔁 Try again</button><button class="btn small ghost" onclick="CA.q='';CA.a='';CA.res=null;render()">➕ New question</button></div></div>`:''}
- ${h.length?`<div class="card"><h3 style="margin-top:0">🕘 My last checks</h3>${h.slice(0,6).map(x=>`<div class="arow" style="gap:8px"><span>${x.v==='correct'?'🌟':x.v==='partly'?'👍':'📖'}</span><span style="flex:1;font-size:15px">${esc(x.q.slice(0,90))}</span></div>`).join('')}</div>`:''}`;}
+/* ===== Check an answer (teacher). Uses only what the app was fed. ===== */
+let CA={q:'',a:'',stu:'',res:null,wait:false,sent:false};
+function caBank(q){const w=norm(q).split(' ').filter(x=>x.length>3);if(!w.length)return '';const sc=BANK.map(b=>{const t=norm(String(b.q||'').replace(/<[^>]+>/g,' '));let n=0;w.forEach(x=>{if(t.includes(x))n++;});return {b,n};}).filter(o=>o.n>=Math.min(2,w.length)).sort((x,y)=>y.n-x.n).slice(0,5);
+ let out='';sc.forEach(({b})=>{let ans='';if(b.t==='op')ans=String(b.ans||'');else if(b.t==='mc'&&Array.isArray(b.o))ans=String(b.o[b.a]||'');else if(b.t==='fb'&&b.s)ans=b.s.map(x=>x[1]).join(', ');if(!ans)return;out+='Q: '+String(b.q||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,300)+'\nA: '+ans.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,400)+'\n\n';});return out;}
+async function caCheck(){const me=TU();CA.q=(($('ca_q')||{}).value||CA.q).trim();CA.a=(($('ca_a')||{}).value||CA.a).trim();CA.stu=($('ca_s')||{}).value||CA.stu;
+ if(CA.q.length<3){toast('Write the question first.',3000);return;}if(!CA.a){toast("Write the student's answer first.",3000);return;}
+ if(!cloudOn()||!tCloudReady()){toast('You need internet and to be logged in to check an answer.',4500);return;}
+ CA.wait=true;CA.res=null;CA.sent=false;render();await lrnLoad(false);const ref=lrnRefs('');let r=null;
+ try{r=await cfetch('/functions/v1/check-answer',{method:'POST',body:{q:CA.q,a:CA.a,guides:ref.guides,notes:ref.context,bank:caBank(CA.q),lvl:(($('ca_l')||{}).value||'')},timeout:60000},true);}
+ catch(e){CA.wait=false;render();toast('Could not check: '+((e.body&&e.body.error)||e.message||'no internet'),5000);return;}
+ CA.wait=false;CA.res=r;render();if(r&&r.verdict==='unknown')caFlag(true);}
+async function caFlag(auto){const me=TU();if(CA.sent)return;const r=CA.res||{};const stu=CA.stu&&(classRecs().find(x=>x.id===CA.stu)||{}).name;
+ try{await cfetch('/rest/v1/answer_reviews',{method:'POST',headers:{Prefer:'return=minimal'},body:{subj:S.subj,qid:'chk'+Date.now().toString(36),owner:me.id,owner_name:tnick(me),question:CA.q.slice(0,500),qtype:'check',teacher_answer:('Student'+(stu?' '+stu:'')+' wrote: '+CA.a).slice(0,600),app_answer:'Not in the app content. '+(r.reason||'The app has nothing to compare with.'),status:'flagged'}},true);CA.sent=true;LIB.stale=true;render();if(!auto)toast('Sent to the admin for review.',3000);}
+ catch(e){if(!auto)toast('Could not send for review.',3500);}}
+function vTAns(){const me=TU();const R=CA.res;const recs=classRecs();
+ const VD={correct:['🌟','Correct','#157a3c'],partly:['👍','Partly correct','#a35a07'],not_yet:['📖','Not correct yet','#b42318'],unknown:['❓','Not in the app','#6b4eff']};
+ return `<div class="card"><h2 style="margin-top:0">✅ Check an answer</h2><p class="muted" style="margin-top:0">Check a student's homework answer. The app compares it only with what you and the admin gave it: marking guides, skills, materials and its own questions. Different words with the same meaning are accepted. If the app has nothing to compare with, it asks the admin for a review.</p>
+ <label class="lf"><span><b>Student (optional)</b></span><select id="ca_s" style="padding:10px;border-radius:10px;border:2px solid #cfd8ea;max-width:100%"><option value="">Choose the student</option>${recs.map(r=>`<option value="${r.id}" ${CA.stu===r.id?'selected':''}>${esc(r.name)}</option>`).join('')}</select></label>
+ <label class="lf"><span><b>Question</b></span><textarea id="ca_q" rows="2" maxlength="700" style="width:100%;padding:10px;border-radius:10px;border:2px solid #cfd8ea;font:inherit" oninput="CA.q=this.value">${esc(CA.q)}</textarea></label>
+ <label class="lf"><span><b>Student's answer</b></span><textarea id="ca_a" rows="4" maxlength="1500" style="width:100%;padding:10px;border-radius:10px;border:2px solid #cfd8ea;font:inherit" oninput="CA.a=this.value">${esc(CA.a)}</textarea></label>
+ <div class="row" style="margin-top:10px;gap:8px"><button class="btn gold" onclick="caCheck()" ${CA.wait?'disabled':''}>${CA.wait?'Checking...':'✔ Check the answer'}</button><button class="btn small ghost" onclick="CA.q='';CA.a='';CA.res=null;render()">New</button></div></div>
+ ${R&&VD[R.verdict]?`<div class="card" style="border-left:6px solid ${VD[R.verdict][2]}"><h3 style="margin:0;color:${VD[R.verdict][2]}">${VD[R.verdict][0]} ${VD[R.verdict][1]}</h3>
+  ${R.verdict==='unknown'?`<div style="margin-top:8px">${esc(R.reason||'The app has nothing to compare this with.')}</div><div class="muted" style="margin-top:6px">${CA.sent?'✅ Sent to the admin for review.':'Not sent yet.'}</div>${CA.sent?'':'<div style="margin-top:8px"><button class="btn small gold" onclick="caFlag()">📨 Ask the admin to review</button></div>'}`
+  :`${R.right?`<div style="margin-top:8px">✅ ${esc(R.right)}</div>`:''}${R.missing?`<div style="margin-top:8px">➕ ${esc(R.missing)}</div>`:''}
+  ${R.len==='short'?'<div style="margin-top:8px">✏️ The answer is too short for this question.</div>':R.len==='long'?'<div style="margin-top:8px">✂️ The answer is longer than needed.</div>':''}
+  <div class="ansbox" style="margin-top:10px"><div class="lab">${R.source==='guide'?'From the marking guide':R.source==='notes'?'From the notes':'From the app questions'}${R.source_title?': '+esc(R.source_title):''}</div>${esc(R.correct)}</div>`}</div>`:''}`;}
 function homeMore(p){const wl=livePosts(p.cls).length,wrongN=Object.keys(p.wrong||{}).length;
  return `${homeBack(B('More','Ibindi'))}<div class="tiles">
  ${tile('🛠️',B('Fix my mistakes','Kosora amakosa'),wrongN?wrongN+' to fix':'No mistakes saved',"startMistakes()")}
@@ -9031,10 +9028,10 @@ function ckHardPrint(){const ws=ckWs(),C=ckCompute(ws);PQ.sel=C.hard.filter(h=>h
 
 
 /* teacher menu */
-const TH={owner:'Approve teachers and coaches',class:'Admit students and see your class',coach:'Coaching requests',becoach:'Your coach profile',cover:'Who is strong and who needs help',groups:'Make groups of students',results:'Every result in one place',marks:'Marks summary and downloads',asg:'Assign lessons and questions',asgl:'See assignments, marks and the marking guide',learn:'Skills, materials, examples, past papers and marking guides',tq:'Type or upload your own questions',print:'Choose questions and print a worksheet',chk:'Photograph the work and get marks',wall:'Medals and posts for the class',rem:'Send messages to students',words:'Key words for each topic',share:'Collect and share offline work',acct:'Your account'};
+const TH={chkans:'Check one answer against the app content',owner:'Approve teachers and coaches',class:'Admit students and see your class',coach:'Coaching requests',becoach:'Your coach profile',cover:'Who is strong and who needs help',groups:'Make groups of students',results:'Every result in one place',marks:'Marks summary and downloads',asg:'Assign lessons and questions',asgl:'See assignments, marks and the marking guide',learn:'Skills, materials, examples, past papers and marking guides',tq:'Type or upload your own questions',print:'Choose questions and print a worksheet',chk:'Photograph the work and get marks',wall:'Medals and posts for the class',rem:'Send messages to students',words:'Key words for each topic',share:'Collect and share offline work',acct:'Your account'};
 const TGROUPS=[['class','🏫','Class','Admit students, groups, flagged work, medal wall',['class','groups','flags','wall']],
  ['assign','📌','Assign','Give work, see assignments, send reminders',['asg','asgl','rem']],
- ['check','🖨️','Print and check','Print worksheets, photograph and mark work, papers',['print','chk','papers']],
+ ['check','🖨️','Print and check','Print worksheets, photograph and mark work, papers',['print','chk','chkans','papers']],
  ['results','📊','Results','Marks, progress, mastery and reports',['cover','results','marks','reports']],
  ['content','❓','Content','My questions, key words, share offline work',['learn','tq','words','share']],
  ['settings','⚙️','Settings','My account, coaching, admin',['acct','coach','becoach','owner','adm']]];
@@ -9083,8 +9080,8 @@ const LSEC=[['skill','🧩','Skills to master','Skills students must master, for
 function lrnAdmin(){const me=TU();return !!(me&&me.owner);}
 function lrnSecs(){return LSEC.filter(x=>lrnAdmin()||!['past_paper','marking_guide'].includes(x[0])||LIB.items.some(i=>i.kind===x[0]));}
 async function lrnLoad(force){if(!cloudOn()||!tCloudReady()){LIB.loaded=S.subj;return;}if(!force&&LIB.loaded===S.subj&&!LIB.stale)return;LIB.loaded=S.subj;LIB.stale=false;
- try{const it=await cfetch('/rest/v1/learn_items?subj=eq.'+encodeURIComponent(S.subj)+'&select=*&order=created_at.desc',{timeout:20000},true);LIB.items=it||[];
-  const rv=await cfetch('/rest/v1/answer_reviews?select=*&order=created_at.desc',{timeout:20000},true);LIB.reviews=rv||[];
+ try{const it=await cfetch('/rest/v1/learn_items?subj=eq.'+encodeURIComponent(S.subj)+'&select=*&order=created_at.desc',{timeout:20000},true);LIB.items=Array.isArray(it)?it:[];
+  const rv=await cfetch('/rest/v1/answer_reviews?select=*&order=created_at.desc',{timeout:20000},true);LIB.reviews=Array.isArray(rv)?rv:[];
   if(lrnAdmin()){const t=await cfetch('/rest/v1/teachers?select=id,name,cls,gset:data&status=eq.approved',{timeout:15000},true).catch(()=>[]);LIB.teachers=(t||[]).map(x=>({id:x.id,name:x.name,cls:x.cls}));}
   lrnApplyApproved();}catch(e){LIB.err=ckErr?ckErr(e):'Could not load.';}
  if(SCREEN==='teacher')render();}
