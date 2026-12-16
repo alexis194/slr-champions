@@ -5874,7 +5874,7 @@ function render(){if(P()&&SCREEN!=='subjects'&&S.subj&&!subjAllowed(S.subj)&&!(S
  if(typeof bankCheck==='function')bankCheck();refreshHeader();const a=$('app');if(SCREEN!=='game')stopGameTimer();
  if(!P()&&!OPEN_SCREENS.includes(SCREEN))SCREEN='gate';
  if(SCREEN==='teacher'&&!TU())SCREEN='tlogin';
- const V={subjects:vSubjects,gate:vGate,slogin:vSLogin,senroll:vSEnroll,swait:vSWait,tlogin:vTLogin,teacher:vTeacher,coach:vCoach,clogin:vCLogin,coaching:vCoaching,home:vHome,start:vStart,topics:vTopics,progress:vProgress,results:vResults,words:vWords,wgame:vWGame,lesson:vLesson,games:vGames,game:vGame,wall:vWall,notes:vStudyNotes,learn:vLearnAsk};
+ const V={subjects:vSubjects,gate:vGate,slogin:vSLogin,senroll:vSEnroll,swait:vSWait,tlogin:vTLogin,teacher:vTeacher,coach:vCoach,clogin:vCLogin,coaching:vCoaching,home:vHome,start:vStart,topics:vTopics,progress:vProgress,results:vResults,words:vWords,wgame:vWGame,lesson:vLesson,games:vGames,game:vGame,wall:vWall,notes:vStudyNotes,learn:vLearnAsk,check:vCheckMine};
  if(SCREEN==='session')renderSession();else if(SCREEN==='light')renderLight();else a.innerHTML=V[SCREEN]();
  musicSync();try{navRec();refreshBell();applyBg();}catch(e){console.error(e);}}
 /* ============== STUDENT ACCESS (classes, join requests, PIN login) ============== */
@@ -8690,12 +8690,41 @@ function homeMenu(p){const wn=workCount(p),wl=livePosts(p.cls).length,wrongN=Obj
  ${st>0?`<div class="muted" style="margin:8px 0 0;text-align:center">🔥 ${st} day${st>1?'s':''} in a row. ${st>=7?'Amazing!':st>=3?'Keep it going!':'Come back tomorrow to grow it.'}</div>`:`<div class="muted" style="margin:8px 0 0;text-align:center">🔥 ${B('Practise today to start your streak!','Witoze uyu munsi utangire!')}</div>`}
  <h2 style="margin-top:14px">${B('What do you want to do?','Urashaka gukora iki?')}</h2><div class="tiles">
  ${tile('📝',B('Practise','Witoze'),'Topics, exams, quick rounds',"hSet('practice')")}
+ ${tile('✅',B('Check my answers','Reba ibisubizo byanjye'),'Write your answer, get it marked',"go('check')")}
  ${feat('s_learn')?tile('🧠',B('Learn','Iga'),'Lessons and ask "why?"',"hSet('learn')"):tile('📚',B('Learn','Iga'),'Lessons by topic',"go('topics')")}
  ${tile('📈',B('My progress','Aho ngeze'),(p.badges||[]).length+' of '+BADGES.length+' badges',"go('progress')")}
  ${g.on?tile('🎮',B('My games','Imikino yanjye'),(p.play||0)+' game(s) played',"go('games')"):tile('🏅',B('Class wall','Urukuta rw\'ishuri'),wl?wl+' new':'Best medals every Monday',"go('wall')",wl)}
  ${tile('📌',B('My work','Imirimo yanjye'),wn?wn+' to do':'Nothing waiting',"hSet('work')",wn)}
  ${tile('➕',B('More','Ibindi'),'Wall, key words, notes, coaching',"hSet('more')")}
  </div>`;}
+/* ===== Check my answers (student) ===== */
+let CA={q:'',a:'',res:null,wait:false};
+function caPick(){const p=P();if(!p)return;const lv=lrnLv(p);let L=BANK.filter(q=>q.t==='op'&&(!q.lv||q.lv===lv));if(!L.length)L=BANK.filter(q=>q.t==='op');if(!L.length){toast('No written questions yet. Type your own question.',3500);return;}
+ const q=L[Math.floor(Math.random()*L.length)];CA.q=String(q.q||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();CA.a='';CA.res=null;render();}
+async function caCheck(){const p=P();if(!p)return;CA.q=(($('ca_q')||{}).value||CA.q).trim();CA.a=(($('ca_a')||{}).value||CA.a).trim();
+ if(CA.q.length<3){toast('Write the question first.',3000);return;}if(!CA.a){toast('Write your answer first.',3000);return;}
+ if(!cloudOn()||!SPIN){toast('You need internet and to be logged in to check your answer.',4500);return;}
+ CA.wait=true;CA.res=null;render();let r=null;
+ try{r=await cfetch('/functions/v1/check-answer',{method:'POST',body:{sid:p.id,pin:SPIN,q:CA.q,a:CA.a,lvl:lrnLv(p)},timeout:60000});}
+ catch(e){CA.wait=false;render();const m=e.body&&e.body.message;toast(e.status===401?'Your PIN was not accepted. Sign in again.':m||('Could not check: '+(e.message||'no internet')),5000);return;}
+ CA.wait=false;if(!r||!r.verdict){render();toast('No answer came back. Try again.',3500);return;}
+ CA.res=r;const h=p.ck||(p.ck=[]);h.unshift({q:CA.q,a:CA.a,v:r.verdict,at:Date.now()});if(h.length>30)h.length=30;p.upd=Date.now();save();render();}
+function vCheckMine(){const p=P();if(!p)return '';const R=CA.res;const h=p.ck||[];
+ const VD={correct:['🌟','Correct!','#157a3c'],partly:['👍','Nearly there','#a35a07'],not_yet:['📖','Not yet','#b42318']};
+ return `<div class="card" style="margin-top:0"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">✅ ${B('Check my answers','Reba ibisubizo byanjye')}</h2><button class="btn small ghost" onclick="go('home')">← Home</button></div>
+ <p class="muted" style="margin:6px 0 10px">Write a question from school and your answer. The app checks the meaning, so you can use your own words. It tells you what is right and what to add.</p>
+ <label class="lf"><span><b>Question</b></span><textarea id="ca_q" rows="2" maxlength="600" style="width:100%;padding:10px;border-radius:10px;border:2px solid #cfd8ea;font:inherit" oninput="CA.q=this.value">${esc(CA.q)}</textarea></label>
+ <div style="margin:6px 0"><button class="btn small ghost" onclick="caPick()">🎲 Give me a question</button></div>
+ <label class="lf"><span><b>My answer</b></span><textarea id="ca_a" rows="4" maxlength="1200" style="width:100%;padding:10px;border-radius:10px;border:2px solid #cfd8ea;font:inherit" oninput="CA.a=this.value">${esc(CA.a)}</textarea></label>
+ <div class="row" style="margin-top:10px"><button class="btn gold" onclick="caCheck()" ${CA.wait?'disabled':''}>${CA.wait?'Checking...':'✔ Check my answer'}</button></div></div>
+ ${R?`<div class="card" style="border-left:6px solid ${VD[R.verdict][2]}"><h3 style="margin:0;color:${VD[R.verdict][2]}">${VD[R.verdict][0]} ${VD[R.verdict][1]}</h3>
+  ${R.right?`<div style="margin-top:8px">✅ ${esc(R.right)}</div>`:''}${R.missing?`<div style="margin-top:8px">➕ ${esc(R.missing)}</div>`:''}
+  ${R.len==='short'?'<div style="margin-top:8px">✏️ This question needs a longer answer. Add a reason or an example.</div>':R.len==='long'?'<div style="margin-top:8px">✂️ A shorter answer is enough here.</div>':''}
+  <div class="ansbox" style="margin-top:10px"><div class="lab">${R.guide?'Answer from the marking guide':'A good answer'}</div>${esc(R.correct)}</div>
+  ${R.tip?`<div class="why" style="margin-top:8px">💡 ${esc(R.tip)}</div>`:''}
+  ${R.sure===false?'<div class="muted" style="margin-top:8px">The app is not fully sure about this one. Please ask your parent/teacher to check.</div>':''}
+  <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn small" onclick="CA.a='';CA.res=null;render()">🔁 Try again</button><button class="btn small ghost" onclick="CA.q='';CA.a='';CA.res=null;render()">➕ New question</button></div></div>`:''}
+ ${h.length?`<div class="card"><h3 style="margin-top:0">🕘 My last checks</h3>${h.slice(0,6).map(x=>`<div class="arow" style="gap:8px"><span>${x.v==='correct'?'🌟':x.v==='partly'?'👍':'📖'}</span><span style="flex:1;font-size:15px">${esc(x.q.slice(0,90))}</span></div>`).join('')}</div>`:''}`;}
 function homeMore(p){const wl=livePosts(p.cls).length,wrongN=Object.keys(p.wrong||{}).length;
  return `${homeBack(B('More','Ibindi'))}<div class="tiles">
  ${tile('🛠️',B('Fix my mistakes','Kosora amakosa'),wrongN?wrongN+' to fix':'No mistakes saved',"startMistakes()")}
