@@ -5538,6 +5538,162 @@ health:[
 
 PACKS.bio={bank:BANK,words:WORDS,lessons:LESSONS,figs:FIGS,master:MASTER};
 })();
+(function(){
+/* ===== PHYSICS (SENIOR 3) QUESTION BANK: built from the Ordinary Level Physics national exams 2019, 2023, 2024 and 2025. No marking guides were available, so every answer was worked out by the app builder and must be confirmed by a teacher (flag: rv:1). ===== */
+const BANK=[]; let CUR='meas'; const _cnt={};
+function T(t){CUR=t;}
+function add(o){o.tp=CUR;o.lv='S3';o.rv=1;_cnt[CUR]=(_cnt[CUR]||0)+1;o.id='ph-'+CUR+'-'+_cnt[CUR];BANK.push(o);}
+function MC(m,q,o,a,w,x){add(Object.assign({t:'mc',m,q,o,a,w},x||{}));}
+function MS(m,q,o,a,w,x){add(Object.assign({t:'ms',m,q,o,a,w},x||{}));}
+function TF(m,s,w,q){add({t:'tf',m,q:q||'State whether each of the following statements is True or False.',s,w});}
+function MA(m,q,l,r,w,x){add(Object.assign({t:'ma',m,q,l,r,w},x||{}));}
+function FB(m,q,s,o,w,x){add(Object.assign({t:'fb',m,q,s,o,w},x||{}));}
+const _HASH=new Set(['red','g','no','mg','zn','fe','cu','cl','br','ni','oh','ph','eat','own','fit','low','cut','eye','uv','adh','iud','sti','tap','jar','one','two','six','f','v','i','a','j','w','n','k','s','m','l','c','e','p','r']);
+function kfix(a){const s=a.trim().toLowerCase();if(a[0]==='#')return a;if(_HASH.has(s)||(/^[0-9][0-9 .,:\-]*$/.test(s)&&s.replace(/\D/g,'').length<=2))return '#'+a;return a;}
+function OP(m,q,k,ans,per,w,x){add(Object.assign({t:'op',m,q,k:k.map(g=>g.split('|').map(kfix).join('|')),ans,per:per||1,w},x||{}));}
+function NU(m,q,p,w,x){add(Object.assign({t:'nu',m,q,p,w},x||{}));}
+const FIGS={};
+/* ---------- 2024 paper ---------- */
+T('mag');
+OP(1,'What is the name of the region at each end of a magnet where the magnetic field is strongest?',['pole'],'The poles of the magnet.');
+OP(1,'What is the name of the area around a magnet in which it can exert a magnetic force?',['magnetic field|field'],'A magnetic field.');
+OP(1,'What happens to a magnet that is exposed to a temperature of about 80°C for a period of time?',['demagnet|lose|loses|weaken'],'It becomes demagnetised (it permanently loses its magnetism).');
+T('elec');
+MC(1,'The communication channel refers to:',['the message being transmitted.','the physical location where communication takes place.','the medium through which the message is transmitted.','the person initiating the communication.'],2,'The channel is the medium (such as air, wire or fibre) through which the message travels.');
+MC(1,'Which of the following cables transmits signals in the form of light?',['Co-axial cable','Fiber optical cable','Wire pair cable','Twisted pair cable'],1,'A fibre optic cable sends signals as pulses of light.');
+MC(1,'Which of the electronic components below is a semiconductor device?',['Connecting wire','Inductor','Capacitor','Ordinary diode'],3,'A diode is made from semiconductor material (silicon or germanium).');
+T('mach');
+MC(1,'Which of the following is a fixed point around which a lever rotates or pivots?',['Effort','Load','Fulcrum','Pulley'],2,'The fulcrum is the pivot of a lever.');
+MC(1,'The mechanical advantage of a simple machine is:',['effort / load','load / effort','load + effort','load − effort'],1,'Mechanical advantage = load ÷ effort.');
+MC(1,'The velocity ratio of a simple machine is the ratio of the distance travelled by the ___ to the distance travelled by the ___ in the simple machine.',['load; load','effort; load','load; effort','effort; effort'],1,'Velocity ratio = distance moved by the effort ÷ distance moved by the load.');
+MC(1,'All vehicles move with the help of the simple machine called:',['wheel and axle','inclined plane','wedge','screw'],0,'Vehicles move on wheels fixed to axles: the wheel and axle.');
+T('fluid');
+TF(4,[['The pressure exerted by a static liquid increases linearly with increasing depth.',true],['Ice floats on water because ice has less density than water.',true],['A force acting on a larger surface area of an object exerts a larger pressure.',false],['Relative density of a substance is the ratio of the density of water to the density of the substance.',false]],'Pressure in a liquid = ρgh, so it grows in a straight line with depth. Pressure = force ÷ area, so a larger area gives a smaller pressure. Relative density = density of the substance ÷ density of water.');
+T('env');
+TF(3,[['A car parked at the top of a hill possesses potential energy.',true],['A ball dropped from a height h is an example of kinetic energy being converted into potential energy.',false],['Geothermal energy is heat produced by burning natural gas.',false]],'A dropped ball changes potential energy into kinetic energy. Geothermal energy is heat from inside the Earth.');
+T('elec');
+MC(1,'The amount of force exerted on a unit positive charge in an electric field is known as:',['electric potential','electric flux','electric field intensity','electric current'],2,'Electric field intensity E = F ÷ q.');
+MC(1,'What is the magnitude of the electric potential V at a distance d away from an electric charge Q?',['V = Q / (4πε₀d)','V = 9×10⁶ × Q/d','V = 9×10⁹ × Q/d²','V = 6.67×10⁻¹¹ × Q/d'],0,'V = Q ÷ (4πε₀d), which is about 9×10⁹ × Q ÷ d.');
+MC(1,'Which of the following is an application of electrostatics?',['Electric motor','Electric generator','Paint spraying','Electromagnet'],2,'Spray painting uses charged paint droplets that are attracted to the object.');
+T('meas');
+MA(4,'Match each physical quantity with its dimensional formula.',['Speed','Density','Acceleration','Energy'],['[LT⁻¹]','[ML⁻³]','[LT⁻²]','[ML²T⁻²]'],'Speed = length ÷ time = LT⁻¹. Density = mass ÷ volume = ML⁻³. Acceleration = LT⁻². Energy = ML²T⁻².');
+T('env');
+OP(2,'Differentiate between a renewable and a non-renewable energy source.',['renewable','replace|replenish|naturally|again|unlimited','non-renewable|finite|run out|limited|used up|cannot be replaced'],'A renewable energy source is replaced naturally and will not run out (for example solar or wind). A non-renewable source is used up and cannot be replaced in a short time (for example coal or oil).',1);
+OP(1,'Give one example of a renewable energy source.',['solar|sun|wind|hydro|water|geothermal|biomass|biogas|tidal|wave'],'Solar energy (also wind, hydro, geothermal, biomass).');
+OP(1,'Give one example of a non-renewable energy source.',['coal|oil|petroleum|natural gas|gas|fuel|uranium|nuclear|diesel|petrol'],'Coal (also oil, natural gas, uranium).');
+T('mot');
+MC(1,'Four statements: A) A cheetah is running at 90 km/h east. B) A dog is walking at 5 km/h. C) At t = 1 s, a runner is moving at 4 m/s west. D) At t = 5 s, a football is moving at 20 m/s. Which statement is an example of instantaneous velocity?',['A','B','C','D'],2,'Instantaneous velocity gives the speed and the direction at one exact moment. Only C gives both.');
+OP(2,'Justify your answer to the question above (which statement shows instantaneous velocity).',['instant|moment|time|t =|specific','direction|west|vector'],'C gives the velocity at an exact time (t = 1 s) and it states the direction (west). A shows an average speed, B has no direction and D has no direction.',1);
+T('mag');
+OP(1,'Why is the efficiency of a real transformer less than 100%?',['loss|lost|heat|eddy|resistance|flux|hysteresis'],'Some energy is lost as heat in the coils (resistance), as eddy currents and hysteresis in the core, and through flux leakage.');
+OP(1,'Explain why thicker wires are preferred to thin wires for long electric transmission lines.',['resistance|lower|less','heat|loss|power|energy'],'A thick wire has a lower resistance, so less electrical energy is lost as heat (I²R) along the line.');
+MC(1,'A transformer on a pole that brings the high voltage line down to the voltage used in homes is a:',['step-up transformer','step-down transformer'],1,'Distribution transformers on poles reduce the voltage, so they are step-down transformers.');
+OP(1,'Why is electricity very important at home?',['light|cook|heat|appliance|television|tv|radio|phone|fridge|iron|power'],'It gives light, heat for cooking and ironing, and it powers appliances such as the TV, radio, fridge and phone charger.');
+T('mot');
+OP(2,'A brick is pushed on a rough horizontal table, but it does not move. Explain why the brick does not move to the right.',['friction|frictional','equal|balance|opposite|cancel'],'The pushing force is balanced by an equal and opposite force of static friction between the brick and the table, so the resultant force is zero.',1);
+OP(1,'The brick is pushed on a rough horizontal table. Explain why its weight does not make it move downwards.',['reaction|normal|support|upward|table pushes'],'The table pushes up on the brick with a normal reaction force equal to its weight, so the forces balance.');
+OP(1,'Write down one thing that a sliding brick will do to the rough surface of the table.',['heat|warm|wear|scratch|damage|friction|energy'],'Friction between them makes the surface warmer and wears it away (it can scratch it).');
+MC(2,'A vehicle moving with a velocity of 10 m/s accelerates uniformly to 15 m/s over a distance of 125 m. What is its acceleration?',['1 m/s²','1.5 m/s²','0.5 m/s²','0.04 m/s²'],2,'v² = u² + 2as. 225 = 100 + 2 × a × 125, so a = 125 ÷ 250 = 0.5 m/s².');
+MC(2,'A vehicle moving at 10 m/s accelerates uniformly at 0.5 m/s² to 15 m/s over 125 m. What is the time taken to cover this distance?',['5 s','15 s','20 s','10 s'],3,'t = (v − u) ÷ a = (15 − 10) ÷ 0.5 = 10 s.');
+T('elec');
+NU(1,'An electric current of 4 A passes through a resistor for 10 minutes and produces 2.88 × 10⁴ J of heat. Convert 2.88 × 10⁴ J to kWh. (1 kWh = 3.6 × 10⁶ J)',[['Energy','0.008','kWh',1,0.0005]],'2.88×10⁴ ÷ 3.6×10⁶ = <b>0.008 kWh</b>.');
+NU(2,'An electric current of 4 A passes through a resistor for 10 minutes and produces 2.88 × 10⁴ J of heat. Calculate the voltage across the resistor.',[['Voltage','12','V',2,0.1]],'E = VIt, so V = E ÷ (I × t) = 2.88×10⁴ ÷ (4 × 600) = <b>12 V</b>.');
+OP(2,'A pure capacitor is connected in series with an AC generator. If the frequency of the generator is increased, what happens to the impedance of the circuit? Justify your answer.',['decrease|reduce|lower|smaller','reactance|1/|inverse|xc|f'],'The impedance decreases. For a pure capacitor the reactance Xc = 1 ÷ (2πfC), so when f increases the reactance (and the impedance) decreases.',1);
+OP(2,'A pure capacitor is connected in series with an AC generator. If the frequency is increased, what happens to the rms current? Justify your answer.',['increase|rise|larger|more|bigger','impedance|reactance|decrease|ohm|i = v|v/z'],'The rms current increases. I = V ÷ Z, and Z decreases when the frequency increases, so the current becomes larger.',1);
+T('env');
+OP(3,'What would happen to the Earth without the hydrosphere? (Maximum 10 lines.)',['water|liquid','life|living|organism|plant|animal','climate|temperature|cycle|rain|cloud|weather|hot|cold'],'Without the hydrosphere there would be no liquid water, so no life: plants, animals and people need water. There would be no water cycle, no rain, rivers or oceans to store heat, so the climate and temperatures would be extreme and the surface would be a dry desert.',1);
+T('light');
+NU(2,'A converging lens has a focal length of 25 cm. Calculate its power.',[['Power','4','D',2,0.05]],'P = 1 ÷ f (in metres) = 1 ÷ 0.25 = <b>+4 D</b>.');
+NU(1,'A diverging lens has a focal length of −10 cm. Calculate its power.',[['Power','-10','D',1,0.1]],'P = 1 ÷ (−0.10) = <b>−10 D</b>.');
+NU(1,'A converging lens (f = 25 cm) and a diverging lens (f = −10 cm) are placed in contact. Calculate the power of the combination.',[['Power','-6','D',1,0.1]],'P = P₁ + P₂ = (+4) + (−10) = <b>−6 D</b>.');
+OP(2,'A converging lens (+4 D) and a diverging lens (−10 D) are placed in contact. Is the combined system converging or diverging? Explain your answer.',['diverging','negative|-6|−6','power|sum|focal'],'The system is diverging. The combined power is 4 + (−10) = −6 D. A negative power means a negative focal length, which is a diverging lens.',1);
+OP(2,'Describe how you would draw a ray diagram that shows a virtual image formed by a converging lens.',['inside|within|closer|less than|between','focal|f','same side|upright|enlarged|magnified|diverge|dotted|virtual'],'Place the object between the lens and its focal point. Draw one ray parallel to the axis that refracts through the focal point, and one ray through the centre of the lens that goes straight. The refracted rays spread out, so trace them back (dotted lines) to meet on the same side as the object. The image is virtual, upright and magnified.',1);
+T('elec');
+OP(2,'Design a laboratory experiment to verify Ohm\'s law. You have connecting wires, one ammeter, one voltmeter, one resistor, one rheostat, two dry cells and a switch. State the procedure and the measurements to take.',['series|connect|circuit','ammeter','voltmeter|parallel','rheostat|vary|change|current','record|table|measure|reading','graph|plot|v/i|v ÷ i|constant|straight'],'Connect the cells, switch, rheostat, resistor and ammeter in series, and the voltmeter in parallel across the resistor. Close the switch. Use the rheostat to change the current, and for each setting record the current I (ammeter) and the voltage V (voltmeter) in a table. Plot a graph of V against I. A straight line through the origin, or a constant V ÷ I, shows that V is proportional to I, which verifies Ohm\'s law.',3);
+OP(2,'State two safety precautions to take when carrying out an experiment with an electric circuit.',['dry|wet|water','switch|off|open','wire|insulat|loose|connect|cell|supply|heat|hot|low|small|voltage|current'],'Keep your hands and the apparatus dry. Switch off the circuit before changing connections. Check that the wires are insulated and well connected. Use a low voltage and do not leave the current on, so the resistor does not overheat.',1);
+T('heat');
+OP(2,'Draw (or describe) a graph that illustrates Boyle\'s law for an ideal gas.',['pressure|p','volume|v','hyperbola|curve|inverse|1/v|straight|constant|pv'],'A graph of pressure against volume is a curve (a hyperbola) falling as the volume increases, because PV is constant at constant temperature. A graph of pressure against 1/volume is a straight line through the origin.',1);
+NU(1,'A balloon has a volume of 2 500.0 ml of helium. Convert 2 500.0 ml to litres.',[['Volume','2.5','L',1,0.01]],'1000 ml = 1 L, so 2 500 ml = <b>2.5 L</b>.');
+NU(1,'Convert 30.0 °C to kelvin.',[['Temperature','303','K',1,0.5]],'T(K) = 30.0 + 273 = <b>303 K</b>.');
+NU(2,'A balloon has a volume of 2.5 L of helium at 30.0 °C (303 K). At night the temperature falls to 283.0 K and the pressure stays constant. What is the volume of the balloon at night?',[['Volume','2.33','L',2,0.03]],'Charles\'s law: V₁ ÷ T₁ = V₂ ÷ T₂. V₂ = 2.5 × 283 ÷ 303 = <b>2.33 L</b>.');
+NU(2,'Helium in a cylinder with a movable piston has volume 15 L, pressure 2.0 atm and temperature 310 K. The volume is decreased to 12 L and the pressure is increased to 3.5 atm. Find the final temperature.',[['Final temperature','434','K',2,3]],'P₁V₁ ÷ T₁ = P₂V₂ ÷ T₂. T₂ = 310 × 3.5 × 12 ÷ (2.0 × 15) = 13 020 ÷ 30 = <b>434 K</b>.');
+NU(2,'A sample of gas in a rigid container has a pressure of 1.40 atm. Its temperature is increased to 312.5 K and the pressure becomes 2.38 atm. What was the initial temperature?',[['Initial temperature','183.8','K',2,1]],'The volume is constant: P₁ ÷ T₁ = P₂ ÷ T₂. T₁ = 312.5 × 1.40 ÷ 2.38 = <b>183.8 K</b>.');
+T('fluid');
+NU(1,'A massless balloon is filled with 10⁻³ m³ of water and placed in a container of water. What is the volume of water displaced by the balloon?',[['Volume displaced','0.001','m³',1,0.0001]],'The balloon is completely submerged, so it displaces its own volume of water: <b>10⁻³ m³</b>.');
+NU(2,'Show that the weight of the 10⁻³ m³ of water displaced is 9.81 N. (ρ = 1000 kg/m³, g = 9.81 m/s²)',[['Weight','9.81','N',2,0.01]],'Mass = ρV = 1000 × 10⁻³ = 1 kg. Weight = mg = 1 × 9.81 = <b>9.81 N</b>.');
+OP(2,'A massless balloon filled with water floats completely submerged just below the surface of the water. What is the buoyant force on it? Explain why it neither rises nor sinks.',['9.81|weight|equal','balanc|equilibrium|same','density|displace|upthrust|buoyan'],'The buoyant force is 9.81 N, equal to the weight of the water displaced. It equals the weight of the water in the balloon (9.81 N), so the forces balance and the balloon is in equilibrium. Its average density is the same as that of the water around it.',1);
+NU(1,'A piece of wood with a volume of 10⁻³ m³ is released fully submerged in water. What is the buoyant force on it just after release? (ρ water = 1000 kg/m³, g = 9.81 m/s²)',[['Buoyant force','9.81','N',1,0.01]],'The buoyant force equals the weight of water displaced = 1000 × 10⁻³ × 9.81 = <b>9.81 N</b>.');
+NU(2,'What is the weight in air of a 0.5 kg piece of wood? (g = 9.81 m/s²)',[['Weight','4.9','N',2,0.05]],'W = mg = 0.5 × 9.81 = <b>4.9 N</b> (4.905 N).');
+OP(2,'A 0.5 kg piece of wood (volume 10⁻³ m³) is released under water. Will it float partially immersed, float completely submerged, or sink? Explain.',['float|partially|partly|rise|surface','buoyant|upthrust|9.81|greater|larger|more than','weight|4.9|density|less dense'],'It will rise and float partially immersed. The buoyant force when fully submerged (9.81 N) is greater than its weight (4.9 N), so it is pushed up until the weight of the displaced water equals its weight. Its density (500 kg/m³) is less than that of water.',1);
+T('heat');
+OP(1,'What is the general mode of heat transfer in solids?',['conduction|conduct'],'Conduction.');
+OP(1,'What is the general mode of heat transfer in liquids?',['convection|convect'],'Convection.');
+OP(2,'Differentiate between heat and temperature.',['heat|energy|joule','temperature|hot|cold|degree|thermometer|measure'],'Heat is a form of energy that flows from a hot body to a cold body (measured in joules). Temperature is a measure of how hot or cold a body is (measured with a thermometer in °C or K).',1);
+NU(2,'An iron block is 20 cm long, 10 cm wide and 5 cm high. What is its initial volume?',[['Volume','1000','cm³',2,1]],'V = 20 × 10 × 5 = <b>1000 cm³</b>.');
+NU(1,'The coefficient of linear expansion of iron is 1.2 × 10⁻⁵ /°C. What is its coefficient of volume expansion?',[['Volume expansion coefficient','0.000036','/°C',1,0.000001]],'γ = 3α = 3 × 1.2×10⁻⁵ = <b>3.6 × 10⁻⁵ /°C</b>.');
+NU(2,'The iron block (V = 1000 cm³, γ = 3.6 × 10⁻⁵ /°C) is heated from 10 °C to 40 °C. Find the change in volume.',[['Change in volume','1.08','cm³',2,0.02]],'ΔV = γ V ΔT = 3.6×10⁻⁵ × 1000 × 30 = <b>1.08 cm³</b>.');
+NU(1,'The iron block (V = 1000 cm³) expands by 1.08 cm³ when heated. What is its final volume?',[['Final volume','1001.08','cm³',1,0.02]],'V = 1000 + 1.08 = <b>1001.08 cm³</b>.');
+T('mot');
+OP(1,'In an experiment on force and acceleration, name an instrument used to measure the mass of the cart.',['balance|scale'],'A beam balance (or an electronic balance).');
+OP(1,'In an experiment on force and acceleration, name an instrument used to measure the distance travelled by the cart.',['ruler|rule|tape|metre|meter'],'A metre rule or a measuring tape.');
+OP(2,'Give a formula that can be used to find the acceleration of a cart in the force and acceleration experiment. Justify your answer.',['a =|acceleration','v|u|t|s|time|distance|velocity|2s','2s|v-u|v − u|(v|t²|t2'],'a = 2s ÷ t² (the cart starts from rest, so s = ½at²). The distance s and the time t can be measured directly. Another correct formula is a = (v − u) ÷ t.',1);
+OP(2,'A learner recorded these readings. Force (N): 0.20, 0.25, 0.30, 0.35, 0.40, 0.50. Acceleration (m/s²): 0.40, 0.52, 0.60, 0.68, 0.80, 1.00. What does a graph of force against acceleration tell you about their relationship?',['proportional|straight|linear','origin|through|increase|double'],'The graph is a straight line through the origin, so the acceleration is directly proportional to the force applied (when the mass is constant).',1);
+NU(2,'Using the readings (F = 0.50 N when a = 1.00 m/s²), determine the slope of the force against acceleration graph.',[['Slope','0.5','kg',2,0.03]],'Slope = F ÷ a = 0.50 ÷ 1.00 = <b>0.5 kg</b>. The slope is the mass of the cart (F = ma).');
+OP(1,'On a trial run, the graph did not pass through all the plotted points. Suggest one reason.',['friction|error|reading|measure|parallax|human|reaction|timing|inaccura|air'],'Experimental errors, for example friction between the cart and the surface, errors in timing, or reading the measuring instruments.');
+
+const WORDS=[];const _wc={};
+function W(tp,w,m,ex,ic,al){_wc[tp]=(_wc[tp]||0)+1;WORDS.push({id:'pw-'+tp+'-'+_wc[tp],tp,w,m,ex,ic:ic||'',al:al||[],rw:''});}
+W('meas','dimension','The way a quantity is built from mass (M), length (L) and time (T).','Speed has the dimension LT⁻¹.','📐');
+W('meas','density','Mass of a substance in one unit of volume.','Density = mass ÷ volume.','⚖️');
+W('mot','acceleration','The rate at which velocity changes.','A car goes from 10 to 15 m/s in 10 s: a = 0.5 m/s².','🚗');
+W('mot','instantaneous velocity','The velocity of a body at one exact moment, with its direction.','At t = 1 s the runner moves at 4 m/s west.','⏱️');
+W('mot','friction','The force that opposes the motion of two surfaces in contact.','Friction stops the brick sliding.','🧱');
+W('mot','momentum','Mass multiplied by velocity.','A heavy lorry has more momentum than a bicycle at the same speed.','🚚');
+W('mach','fulcrum','The fixed pivot point of a lever.','The stone under a crowbar is the fulcrum.','🔩');
+W('mach','mechanical advantage','Load divided by effort.','M.A. = load ÷ effort.','🏗️');
+W('mach','velocity ratio','Distance moved by the effort divided by distance moved by the load.','A lever with a long arm has a high velocity ratio.','📏');
+W('fluid','pressure','Force acting on each unit of area.','Pressure = force ÷ area.','👇');
+W('fluid','upthrust','The upward force of a fluid on a body placed in it (buoyant force).','Upthrust equals the weight of fluid displaced.','🛟',['buoyant force']);
+W('fluid','relative density','Density of a substance divided by the density of water.','A relative density below 1 floats on water.','🧊');
+W('heat','temperature','A measure of how hot or cold a body is.','Measured in °C or K with a thermometer.','🌡️');
+W('heat','heat','Energy that flows from a hot body to a cold body.','Measured in joules.','🔥');
+W('heat','conduction','Heat transfer through solids, particle to particle.','A metal spoon in hot tea gets hot by conduction.','🥄');
+W('heat','convection','Heat transfer in liquids and gases by moving currents.','Warm water rises in a pot.','♨️');
+W('light','focal length','The distance from the lens to its principal focus.','A converging lens has a positive focal length.','🔍');
+W('light','power of a lens','One divided by the focal length in metres, in dioptres.','f = 25 cm gives P = +4 D.','👓');
+W('elec','potential difference','Energy given to each coulomb of charge, measured in volts.','A 12 V battery.','🔋',['voltage']);
+W('elec','resistance','How strongly a conductor opposes the flow of current, measured in ohms.','V = IR.','🔌');
+W('elec','transformer','A device that changes the voltage of an alternating current.','A step-down transformer lowers the voltage for homes.','🏘️');
+W('elec','semiconductor','A material that conducts better than an insulator but worse than a metal.','Silicon is used in diodes.','💾');
+W('mag','magnetic field','The area around a magnet where its force acts.','Iron filings show the field of a bar magnet.','🧲');
+W('mag','pole','The end of a magnet where the field is strongest.','Every magnet has a north and a south pole.','🧲');
+W('env','renewable energy','Energy from a source that is replaced naturally.','Solar and wind are renewable.','☀️');
+W('env','hydrosphere','All the water on Earth: oceans, rivers, lakes, ice and underground water.','The hydrosphere gives us rain.','🌊');
+
+const LESSONS={
+meas:[{t:'Measuring and dimensions',b:['Every quantity can be written with M (mass), L (length) and T (time).','Speed = LT⁻¹, acceleration = LT⁻², density = ML⁻³, energy = ML²T⁻².','Always check that both sides of a formula have the same dimensions.','Density = mass ÷ volume.']}],
+mot:[{t:'Motion and forces',b:['v = u + at, v² = u² + 2as, s = ut + ½at².','Newton 2: F = ma. The slope of a force against acceleration graph is the mass.','Friction opposes motion; the table pushes up on a brick with a force equal to its weight.','Momentum = mass × velocity.']}],
+mach:[{t:'Simple machines',b:['Lever, pulley, wheel and axle, inclined plane, wedge and screw make work easier.','Mechanical advantage = load ÷ effort. Velocity ratio = effort distance ÷ load distance.','Efficiency = M.A. ÷ V.R. × 100%.','The pivot of a lever is the fulcrum.']}],
+fluid:[{t:'Pressure and floating',b:['Pressure = force ÷ area. A smaller area gives a larger pressure.','Liquid pressure = ρgh and grows in a straight line with depth.','Upthrust = weight of fluid displaced (Archimedes).','A body floats when its density is less than the density of the fluid.']}],
+heat:[{t:'Heat and gases',b:['Solids conduct, liquids and gases convect, the Sun radiates.','Boyle: PV = constant. Charles: V ÷ T = constant (kelvin). Pressure law: P ÷ T = constant.','General gas law: P₁V₁ ÷ T₁ = P₂V₂ ÷ T₂. Kelvin = °C + 273.','Linear expansion: γ = 3α for volume; ΔV = γVΔT.']}],
+light:[{t:'Lenses',b:['A converging lens bends rays to the focus; a diverging lens spreads them.','Power P = 1 ÷ f (metres), in dioptres. Lenses in contact: P = P₁ + P₂.','A virtual image forms when the object is inside the focal length of a converging lens.']}],
+elec:[{t:'Electricity and electronics',b:['V = IR (Ohm). Energy E = VIt. 1 kWh = 3.6 × 10⁶ J.','A capacitor opposes AC less at high frequency: Xc = 1 ÷ 2πfC.','Transformers change AC voltage; thick wires lose less energy as heat.','A diode is a semiconductor device; a fibre optic cable carries light signals.']}],
+mag:[{t:'Magnets',b:['The poles are where the field is strongest.','Heating, hammering or dropping a magnet makes it lose its magnetism.','A transformer works with a changing magnetic field in an iron core.']}],
+env:[{t:'Energy and environment',b:['Renewable: solar, wind, hydro, geothermal, biomass. Non-renewable: coal, oil, gas, uranium.','A dropped body changes potential energy into kinetic energy.','The hydrosphere (all water) controls climate and supports life.']}]
+};
+const MASTER={
+meas:[{k:'🌍 See it',em:'📏⚖️⏱️',t:'Units tell the story',b:['A speed in m/s tells you it is length divided by time.','If your answer has the wrong unit, your formula was wrong.']},{k:'🔮 Think',t:'Check a formula',pred:{q:'Is s = ut + ½at² correct in dimensions?',a:'Yes. ut is L, and at² is LT⁻² × T² = L. Every term is a length.'}}],
+mot:[{k:'🌍 See it',em:'🚗🛑🧱',t:'Push, pull, stop',b:['A car speeds up when the engine force is bigger than friction.','At steady speed the forces are balanced.']},{k:'🔬 Try it',t:'Roll a ball',steps:['Roll a ball on a table, then on a rough mat.','Which one stops sooner?','The mat gives more friction.']},{k:'🔮 Think',t:'Why does a brick not move?',pred:{q:'You push a heavy box gently and it does not move. Why?',a:'Static friction grows to equal your push, so the forces balance.'}}],
+mach:[{k:'🌍 See it',em:'🔩⚙️🚲',t:'Machines save effort',b:['A long crowbar lifts a big stone with a small push.','You push less but move your hand farther.']},{k:'🔮 Think',t:'Which is easier?',pred:{q:'Why is a long ramp easier to climb than a short one?',a:'A long ramp has a higher velocity ratio, so less effort is needed.'}}],
+fluid:[{k:'🌍 See it',em:'🚢🧊💧',t:'Why heavy ships float',b:['The ship pushes aside a huge amount of water.','The weight of that water equals the weight of the ship.']},{k:'🔮 Think',t:'Float or sink?',pred:{q:'A stone sinks but a heavy ship floats. Why?',a:'The ship is hollow, so its average density is less than water, and it displaces enough water to balance its weight.'}}],
+heat:[{k:'🌍 See it',em:'🔥🌡️🎈',t:'Gases and temperature',b:['A balloon shrinks in a cold room.','Warm air rises.']},{k:'🔮 Think',t:'Predict the balloon',pred:{q:'A balloon is put in a fridge. What happens to its volume?',a:'It shrinks, because at constant pressure volume falls with temperature (Charles).'}}],
+light:[{k:'🌍 See it',em:'🔍👓🌈',t:'Lenses help us see',b:['A magnifying glass is a converging lens.','Spectacles correct sight with lenses.']},{k:'🔮 Think',t:'Which lens?',pred:{q:'Which lens makes a bigger upright image of a close object?',a:'A converging lens held closer than its focal length.'}}],
+elec:[{k:'🌍 See it',em:'💡🔌⚡',t:'Electricity at home',b:['Switches, bulbs and wires make circuits.','Thick wires waste less energy as heat.']},{k:'🔮 Think',t:'Thick or thin?',pred:{q:'Why is a long power line made of thick wire?',a:'Thicker wire has less resistance, so less energy is lost as heat.'}}],
+mag:[{k:'🌍 See it',em:'🧲🧭🔩',t:'Magnets around us',b:['A compass needle is a small magnet.','Magnets pick up iron and steel only.']},{k:'🔮 Think',t:'Hot magnet',pred:{q:'What happens if you heat a magnet strongly?',a:'It loses its magnetism (demagnetises).'}}],
+env:[{k:'🌍 See it',em:'☀️💨🌊',t:'Energy from nature',b:['The Sun and wind never run out.','Coal and oil take millions of years to form.']},{k:'🔮 Think',t:'Why save energy?',pred:{q:'Why should we use more renewable energy?',a:'It will not run out and it pollutes less.'}}]
+};
+PACKS.phy3={bank:BANK,words:WORDS,lessons:LESSONS,figs:FIGS,master:MASTER};
+})();
 
 </script>
 <script>
@@ -5721,6 +5877,27 @@ const SUBCFG={
    ['health',5],['cell',5],['nutr',5],['genet',5],['repro',5],['excr',5],
    ['transp',5],['nutr',5],['health',5]],
   full2(used){return s3Full2(this,used);}}
+ ,phy3:{id:'phy3',name:'Physics Champions',short:'PHY',full:'Physics (Senior 3)',upper:'PHYSICS',code:'S3 PHY',year:2024,ic:'⚡',lvl:'S3',fmin:180,fq:26,nA:17,
+  desc:'Practise <b>Physics</b> for the Senior 3 (Ordinary Level) national exam: measurement, motion, machines, pressure, heat and gases, light, electricity and magnets, from the 2019, 2023, 2024 and 2025 past papers.',
+  rwdesc:"Witoze Fizike (Physics) witegura ikizamini cya Leta cya S3.",
+  fullD:'full paper from the past papers, three hours',
+  fullNote:'This paper follows the Ordinary Level national exam: Section A, Section B and Section C, three hours. In the real exam you choose three questions in Section B. Here you answer every question. All questions come from the 2019, 2023, 2024 and 2025 past papers. No marking guide was available for these papers, so the model answers were worked out by the app and a teacher should confirm them.',
+  instr:'This paper has <b>three sections</b>. Use only a blue or black pen. Calculators may be used.',
+  short10:{meas:'Measuring',mot:'Motion',mach:'Machines',fluid:'Pressure',heat:'Heat',light:'Light',elec:'Electricity',mag:'Magnets',env:'Energy'},
+  topics:[
+   {id:'meas',ic:'📐',en:'Measurement and dimensions',rw:"Igipimo n'ingano",c:'#6d28d9'},
+   {id:'mot',ic:'🚗',en:'Motion, forces and momentum',rw:"Ingendo, imbaraga n'umuvuduko",c:'#b45309'},
+   {id:'mach',ic:'🔩',en:'Simple machines',rw:"Imashini woroheje",c:'#15803d'},
+   {id:'fluid',ic:'🚢',en:'Pressure, floating and Archimedes',rw:"Umuvuduko, kureremba n'itegeko rya Archimedes",c:'#0891b2'},
+   {id:'heat',ic:'🔥',en:'Heat, expansion and gas laws',rw:"Ubushyuhe, kwaguka n'amategeko y'imyuka",c:'#dc2626'},
+   {id:'light',ic:'🔍',en:'Light and lenses',rw:"Urumuri n'indorerwamo",c:'#ca8a04'},
+   {id:'elec',ic:'💡',en:'Electricity and electronics',rw:"Amashanyarazi n'ibikoresho bya elegitoroniki",c:'#2563eb'},
+   {id:'mag',ic:'🧲',en:'Magnets and electromagnetism',rw:"Magineti n'amashanyarazi ya magineti",c:'#9333ea'},
+   {id:'env',ic:'🌍',en:'Energy and the environment',rw:"Ingufu n'ibidukikije",c:'#0f766e'}],
+  blue:[['mag',1],['mag',1],['elec',1],['mach',1],['mach',1],['fluid',1],['env',1],['elec',1],['meas',4],['env',2],['mot',1],['elec',1],['mot',2],['elec',2],['env',3],['mot',2],['heat',2],
+   ['light',2],['elec',2],['heat',2],['fluid',2],['heat',2],['light',2],
+   ['mot',2],['mot',2],['fluid',2]],
+  full2(used){return s3Full2(this,used);}}
 
 };
 function s3Full2(c,used){const qs=[],secs={};c.blue.forEach(([tp,mk],i)=>{if(i===0)secs[0]='SECTION A: Attempt ALL questions (55 marks)';if(i===c.nA)secs[qs.length]='SECTION B: Structured questions (30 marks)';if(i===c.nA+6)secs[qs.length]='SECTION C: Longer questions (15 marks)';const q=pickFrom(tp,mk,used);if(q)qs.push(q);});qs.secs=secs;return qs;}
@@ -5837,7 +6014,8 @@ const SUBJECTS=[
  {id:'kin',name:'Kinyarwanda Champions',full:'Ikinyarwanda',ic:'🇷🇼',cl:'sjk'},
  {id:'srs',name:'Social and Religious Studies Champions',full:'Social and Religious Studies',ic:'🌍',cl:'sjs'},
  {id:'chem',name:'Chemistry Champions',full:'Chemistry',ic:'⚗️',cl:'sjc',lv:'S3'},
- {id:'bio',name:'Biology Champions',full:'Biology and Health Sciences',ic:'🧬',cl:'sjb',lv:'S3'}];
+ {id:'bio',name:'Biology Champions',full:'Biology and Health Sciences',ic:'🧬',cl:'sjb',lv:'S3'},
+ {id:'phy3',name:'Physics Champions',full:'Physics (Senior 3)',ic:'⚡',cl:'sjc',lv:'S3'}];
 function subjLv(id){const x=SUBJECTS.find(s=>s.id===id);return x&&x.lv||'P6';}
 function lvText(id){return subjLv(id)==='S3'?'S3':'P6';}
 function subjAllowed(id){const p=typeof P==='function'?P():null;if(!p||!p.cls||typeof lvInfo!=='function')return true;if((p.disabledSubjs||[]).includes(id))return false;const g=gset(p.cls);if((g.disabledSubjs||[]).includes(id))return false;const v=lvInfo(p).v;return subjLv(id)==='S3'?v.some(x=>x[0]==='S'):true;}
@@ -6090,6 +6268,7 @@ function fbHTML(it,ix,mode){const q=it.q;const r=it.got/q.m;const cls=r>=1?'good
  if(q.t==='dr')h+=`<div class="h">${B('Compare your drawing with this model.','Gereranya igishushanyo cyawe n\'iki.')}</div>`;
  else if(q.t==='wr')h+=`<div class="h">${B('Now mark your composition with the checklist below.','Noneho kosora umwandiko wawe ukoresheje urutonde ruri hasi.')}</div>`;
  else h+=`<div class="h">${B(mg[0],mg[1])}</div><div>Marks: <b>${fmtM(it.got)} / ${fmtM(q.m)}</b></div>`;
+ if(q.rv)h+=`<div class="muted" style="font-size:12px;margin-top:4px;color:#8a6d00">📝 ${B('This answer was worked out by the app and is waiting for a teacher to confirm it.','Iki gisubizo cyakozwe na porogaramu, gitegereje ko mwarimu akemeza.')}</div>`;
  if(q.t==='op'){if(it.meanPend)h+='<div class="why">🧠 Checking the meaning of your answer...</div>';else if(it.mean){h+=`<div class="why">🧠 ${esc(it.mean.note||'')}${it.meanUp?' <b>(+'+fmtM(it.meanUp)+' for the meaning)</b>':''}</div>`;if(it.mean.len==='short')h+='<div class="why">✏️ This question needs a longer answer. Add a reason or an example.</div>';else if(it.mean.len==='long')h+='<div class="why">✂️ A shorter answer is enough here. Say only what the question asks.</div>';}}
  h+=`<div class="ansbox"><div class="lab">${q.t==='op'?'Model answer':q.t==='wr'?'How to score well':'Correct answer'}</div>${answerHTML(it)}</div>`;
  if(it.got<q.m&&!asgNoHint()){const ht=q.hint||(q.t!=='op'?q.w:'');h+=`<div style="margin-top:8px"><button class="btn small ghost" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">💡 ${B('Show the hint','Reba inganzo')}</button><div class="why" style="display:none">💡 ${ht?lk(ht,q.tp):'Read the question again slowly. Then look at the lesson cards for '+esc((TP[q.tp]||{}).en||'this topic')+'.'}</div></div>`;}else if(q.w&&q.t!=='op')h+=`<div class="why">💡 ${lk(q.w,q.tp)}</div>`;
