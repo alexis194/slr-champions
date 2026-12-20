@@ -5640,6 +5640,153 @@ OP(2,'Give a formula that can be used to find the acceleration of a cart in the 
 OP(2,'A learner recorded these readings. Force (N): 0.20, 0.25, 0.30, 0.35, 0.40, 0.50. Acceleration (m/s²): 0.40, 0.52, 0.60, 0.68, 0.80, 1.00. What does a graph of force against acceleration tell you about their relationship?',['proportional|straight|linear','origin|through|increase|double'],'The graph is a straight line through the origin, so the acceleration is directly proportional to the force applied (when the mass is constant).',1);
 NU(2,'Using the readings (F = 0.50 N when a = 1.00 m/s²), determine the slope of the force against acceleration graph.',[['Slope','0.5','kg',2,0.03]],'Slope = F ÷ a = 0.50 ÷ 1.00 = <b>0.5 kg</b>. The slope is the mass of the cart (F = ma).');
 OP(1,'On a trial run, the graph did not pass through all the plotted points. Suggest one reason.',['friction|error|reading|measure|parallax|human|reaction|timing|inaccura|air'],'Experimental errors, for example friction between the cart and the surface, errors in timing, or reading the measuring instruments.');
+/* ---------- 2023 paper ---------- */
+T('fluid');
+MC(1,'The upthrust (buoyant force) on a body immersed in a liquid is equal to the:',['weight of the liquid.','weight of the liquid displaced.','mass of the liquid displaced.','density of the liquid.'],1,'Archimedes: upthrust = weight of the fluid displaced.');
+MC(1,'The pressure exerted by a liquid:',['increases with depth.','decreases with depth.','does not change with depth.','is different in different directions at the same depth.'],0,'Pressure = ρgh, so it grows with depth. At one depth it is the same in all directions.');
+MC(1,'Archimedes\' principle holds for:',['liquid only.','gas only.','both liquid and gas.','both liquid and solid.'],2,'It holds for every fluid, which means liquids and gases.');
+T('elec');
+TF(4,[['Paint spraying is an application of electrostatics.',true],['In a thunderstorm with lightning it is safest to run near a tree or on open ground rather than sit inside a car.',false],['The charge distribution depends on the shape of the conductor.',true],['Electric potential is the work needed to move a unit charge from a reference point to a specific point against an electric field.',true]],'A car acts as a metal cage, so it is the safest place. Trees and open ground are dangerous in lightning.');
+OP(2,'List any two elements of a telecommunication system.',['transmitter|sender|source','receiver','channel|medium|cable|wire','message|signal|information'],'Any two of: transmitter, channel (medium), receiver, message (signal).',1);
+OP(2,'What are the two main types of signals used in electronics?',['analog|analogue','digital'],'Analogue signals and digital signals.',1);
+MC(1,'The formula to calculate electric power is P = ___',['Resistance','RI','Electric current','Potential difference','Time','U²/R'],5,'P = U × I = U²/R = I²R.');
+MC(2,'The electric energy consumed by an appliance depends on the ___ of the appliance and the ___ for which it is used.',['resistance; time','current; resistance','time; potential difference','potential difference; current'],0,'E = U²t ÷ R, so it depends on the resistance and the time.');
+MC(1,'Ohm\'s law says that the ___ across a conductor is directly proportional to the current through it (at constant temperature).',['resistance','electric current','potential difference','time'],2,'V ∝ I, so V = IR.');
+T('env');
+OP(4,'Name two types of energy and their corresponding sources that you use in your home.',['electric|electrical|light','chemical|heat|thermal|cook','grid|dam|hydro|solar|panel|eucl|power','wood|charcoal|gas|fire|biogas|paraffin'],'Electrical energy from the national grid (hydro, solar) for lighting and appliances; chemical (heat) energy from firewood, charcoal or gas for cooking.',2);
+T('mot');
+MA(4,'Match the item in column I with its description in column II.',['Stable equilibrium','Isosceles triangle lamina','Rectangular lamina','Neutral equilibrium'],['Centre of gravity is at the lowest point; when tilted it rises and the body returns','Centre of gravity is at the intersection of the medians','Centre of gravity is at the intersection of the diagonals','When disturbed the centre of gravity stays at the same height and the body stays where it is put'],'Stable: the centre of gravity rises when tilted and the body returns. Triangle: medians. Rectangle: diagonals. Neutral: same height, no return.');
+T('mach');
+OP(2,'List any two types of simple machine.',['lever','pulley','wheel|axle','inclined|ramp|plane','wedge','screw'],'Any two of: lever, pulley, wheel and axle, inclined plane, wedge, screw.',1);
+OP(1,'Name one example of a simple machine.',['crowbar|scissors|wheelbarrow|spade|jack|bicycle|seesaw|pliers|ramp|axe|knife|nail|bolt|tin opener|pulley|lever'],'For example a wheelbarrow (lever), a bicycle wheel (wheel and axle) or a ramp.');
+T('mag');
+OP(2,'Can a stationary magnet induce an electromotive force in a coil at rest? Explain.',['no|cannot|not','change|changing|moving|relative|flux|cut'],'No. An emf is induced only when the magnetic flux through the coil changes, which needs relative motion between the magnet and the coil.',1);
+OP(1,'In Faraday\'s law ε = −NΔΦ/Δt, what does N mean?',['turns|number'],'N is the number of turns of the coil.');
+OP(1,'How can the induced emf of an AC generator be increased?',['speed|faster|rotate|turns|stronger|field|area|magnet'],'By rotating the coil faster, using more turns, using a stronger magnet, or a larger coil area.');
+T('mot');
+OP(1,'Rewrite Newton\'s second law of motion as a vector equation.',['f|force','ma|m a|m×a|m x a|mass'],'F = ma (with F and a vectors in the same direction).');
+OP(1,'How does the acceleration due to gravity vary with the mass of the object being accelerated?',['not|does not|independent|same|no'],'It does not vary. All bodies fall with the same acceleration g (about 9.81 m/s²) whatever their mass.');
+OP(2,'Do you exert the same force on the Earth as it exerts on you? Explain.',['yes|same|equal','opposite|third|action|reaction|pair'],'Yes. By Newton\'s third law the forces are equal in size and opposite in direction.',1);
+T('light');
+OP(4,'The magnification produced by a spherical mirror is −3. State four characteristics of the mirror and the image.',['concave','real','inverted','magnified|enlarged|larger|bigger'],'The mirror is concave. The image is real, inverted and magnified (three times bigger than the object).',1);
+T('mot');
+OP(2,'Distinguish between work and power.',['work|energy|force|distance|joule','power|rate|time|second|watt'],'Work is the energy transferred when a force moves a body through a distance (joules). Power is the rate of doing work, work ÷ time (watts).',1);
+MC(1,'Which causes the greater change in the kinetic energy of a body?',['Doubling its mass','Doubling its velocity'],1,'KE = ½mv². Doubling the mass doubles KE, but doubling the velocity makes KE four times bigger.');
+T('fluid');
+NU(2,'Calculate the pressure that water exerts 8 m below the surface of a lake. (ρ = 1000 kg/m³, g = 9.81 N/kg)',[['Pressure','78480','Pa',2,20]],'P = ρgh = 1000 × 9.81 × 8 = <b>78 480 Pa</b>.');
+NU(2,'What force must be applied to a surface area of 0.2 m² to create a pressure of 150 Pa?',[['Force','30','N',2,0.5]],'F = P × A = 150 × 0.2 = <b>30 N</b>.');
+T('mot');
+NU(2,'The velocity of an object of mass 10 kg increases from 4 m/s to 8 m/s when a force acts on it. What is the impulse applied to the object?',[['Impulse','40','Ns',2,0.5]],'Impulse = change in momentum = m(v − u) = 10 × (8 − 4) = <b>40 Ns</b>.');
+T('elec');
+OP(2,'Which is more efficient in a house electrical installation, a circuit breaker or a fuse? Explain.',['circuit breaker|breaker','reset|switch back|reuse|replace|not need|again|quick|fast|trip'],'A circuit breaker. It trips quickly and can be reset, so nothing needs replacing, while a fuse melts and must be replaced.',1);
+OP(2,'Resistivity (Ωm) and melting points (°C): silver 1.60×10⁻⁸ and 961.78; copper 1.62×10⁻⁸ and 1084.62; tungsten 5.20×10⁻⁸ and 3422; nichrome 10.00×10⁻⁶ and 1175. Which material is used in an incandescent light bulb? Justify your answer.',['tungsten','melting|melt|high temperature|heat','resistivity|resistance'],'Tungsten. The filament must get white hot without melting, and tungsten has the highest melting point (3422 °C). It also has a fairly high resistivity, so it heats up.',1);
+T('env');
+OP(2,'State any two requirements that plants need to make their own food.',['light|sun','water','carbon dioxide|co2','chlorophyll'],'Light, water, carbon dioxide and chlorophyll (any two).',1);
+OP(1,'What will happen to plants left in a dark area for a long time?',['yellow|pale|die|wilt|dies|weak|stop|photosynthesi'],'They turn yellow and pale (they cannot make food by photosynthesis) and finally die.');
+OP(1,'What will happen to plants left unwatered?',['wilt|die|dry|dies'],'They wilt, dry up and die.');
+T('heat');
+OP(3,'Design a laboratory experiment to separate a mixture of 40 g of salt and 40 g of sand. The salt is first dissolved in 150 ml of water. State the materials, the procedure and a safety precaution.',['water','stir|dissolve','filter|filtration|funnel|paper','residue|sand','evaporat|dish|heat|crystal','beaker|balance|measuring'],'Materials: salt, sand, water, beaker, measuring cylinder, stirring rod, filter funnel and filter paper, evaporating dish, heat source, balance. Procedure: mix the 40 g of salt and 40 g of sand in a beaker, add 150 ml of water and stir until the salt dissolves. Filter the mixture; the sand stays on the filter paper (residue), then wash and dry it. Heat the filtrate in an evaporating dish until the salt crystallises. Safety: wear goggles and do not heat until it dries out completely and spits.',3);
+T('elec');
+OP(3,'Two balloons were rubbed with a dry cloth and both became negatively charged. Say whether they attract or repel each other, which charge the cloth is left with, and name the charged particles transferred.',['repel','positive','electron','friction'],'The balloons repel each other because they have the same (negative) charge. The cloth is left with a positive charge. Electrons are transferred from the cloth to the balloons. They are charged by friction.',1);
+NU(1,'Express 46 nC in coulombs using scientific notation.',[['Charge','4.6e-8','C',1,0.05e-8]],'1 nC = 10⁻⁹ C, so 46 nC = <b>4.6 × 10⁻⁸ C</b>.');
+NU(2,'Two charged balloons of +46 nC and −2.5 × 10⁻⁸ C are 0.8 m apart. Use Coulomb\'s law to find the electrostatic force between them. (k = 9 × 10⁹ N m² C⁻²)',[['Force','1.6e-5','N',2,0.1e-5]],'F = kq₁q₂ ÷ r² = 9×10⁹ × 4.6×10⁻⁸ × 2.5×10⁻⁸ ÷ 0.8² = <b>1.6 × 10⁻⁵ N</b>. It is a force of attraction because the charges are opposite.');
+NU(2,'Calculate the electric potential due to a charge of −2.5 × 10⁻⁸ C at a point 9 × 10⁻² m away from it. (k = 9 × 10⁹)',[['Potential','-2500','V',2,5]],'V = kQ ÷ r = 9×10⁹ × (−2.5×10⁻⁸) ÷ 0.09 = <b>−2 500 V</b>.');
+T('heat');
+OP(1,'Where does the heat required to vaporize the refrigerant in a refrigerator come from?',['inside|food|cold|compartment|freezer|contents|surround'],'From the food and the air inside the cooling compartment (the freezer), which is how the inside gets cold.');
+NU(3,'How much heat energy is removed to cool 0.500 kg of liquid water at 25 °C to liquid water at 0 °C? (specific heat capacity of water = 4 200 J/kg °C)',[['Heat','52500','J',3,50]],'Q = mcΔθ = 0.500 × 4200 × 25 = <b>52 500 J</b>.');
+NU(2,'Calculate the heat required to melt 0.500 g of ice at 0 °C. (specific latent heat of fusion of ice = 334 400 J/kg)',[['Heat','167.2','J',2,1]],'m = 0.500 g = 0.0005 kg. Q = ml = 0.0005 × 334 400 = <b>167.2 J</b>.');
+T('elec');
+NU(2,'A 60 Ω and a 30 Ω resistor are connected in parallel to a 3 V cell with negligible internal resistance. What is the equivalent resistance?',[['Resistance','20','Ω',2,0.1]],'1/R = 1/60 + 1/30 = 3/60, so R = <b>20 Ω</b>.');
+NU(2,'A 60 Ω and a 30 Ω resistor are connected in parallel to a 3 V cell. What is the total current?',[['Current','0.15','A',2,0.005]],'I = V ÷ R = 3 ÷ 20 = <b>0.15 A</b>.');
+NU(2,'A 60 Ω and a 30 Ω resistor are in parallel across a 3 V cell. What is the current through the 60 Ω resistor?',[['Current I₁','0.05','A',2,0.002]],'I₁ = V ÷ R = 3 ÷ 60 = <b>0.05 A</b>.');
+NU(2,'A 60 Ω and a 30 Ω resistor are in parallel across a 3 V cell. What is the current through the 30 Ω resistor?',[['Current I₂','0.1','A',2,0.003]],'I₂ = 3 ÷ 30 = <b>0.1 A</b>.');
+OP(2,'In a parallel circuit, compare the total current with the currents in the two branches. Conclude.',['sum|add|total|equal|0.15','smaller|less|larger|more|lower|higher|branch'],'The total current (0.15 A) equals the sum of the branch currents (0.05 A + 0.1 A). The branch with the smaller resistance carries the larger current.',1);
+T('env');
+OP(2,'Atmospheric pressure at 0, 5, 10, 15, 20 and 25 km altitude is 100, 50, 25, 12, 6 and 2 (× 10⁻² atm). Is it true that atmospheric pressure decreases as altitude increases? Support your answer.',['true|yes|decrease|fall','50|25|100|0 km|sea level|data|table|graph'],'True. The pressure falls from 100 × 10⁻² atm at sea level to 2 × 10⁻² atm at 25 km. The air gets thinner as you go higher.',1);
+OP(2,'Is it true that atmospheric pressure is measured using a manometer? Support your answer.',['false|no|not|incorrect','barometer'],'False. Atmospheric pressure is measured with a barometer. A manometer measures the pressure of a gas or liquid in a container.',1);
+OP(2,'Is the symbol of the SI unit of altitude km? Support your answer.',['false|no|not|incorrect','metre|meter|m '],'False. The SI unit of length (altitude) is the metre, symbol m. The kilometre (km) is a multiple of it.',1);
+OP(2,'Do you think atmospheric pressure is important? Why?',['breath|breathe|air|life|weather|forecast|altitude|aeroplane|plane|boil|suck|straw|pump|blood'],'Yes. It helps us breathe, it decides the weather, it makes liquids rise in straws and pumps, and it changes the boiling point of water at high altitude.',1);
+/* ---------- 2025 paper ---------- */
+T('mot');
+MC(1,'Which of these is a contact force?',['Friction force','Nuclear force','Gravitational force','Magnetic force'],0,'Friction needs the two surfaces to touch. Gravity, magnetism and nuclear forces act without contact.');
+MC(1,'Which of these is a non-contact force?',['Upthrust','Friction force','Air resistance','Electric force'],3,'The electric force acts at a distance, with no touching.');
+MC(1,'A push or a pull in a given direction that can change the motion of an object is called a:',['inertia','velocity','force','accelerator'],2,'This is the definition of a force.');
+T('mag');
+MC(1,'Magnetic force is a force of attraction between a ___ and magnetic material.',['copper wire','magnet','wooden table','non-magnetic material'],1,'A magnet attracts magnetic materials such as iron, nickel and cobalt.');
+T('env');
+MC(1,'The form of energy an object has because of its motion is:',['Heat','Solar energy','Power','Kinetic energy'],3,'Moving objects have kinetic energy.');
+MC(1,'Two forms of energy produced when wood burns are light energy and:',['heat energy','kinetic energy','sound only','solar energy'],0,'Burning wood gives out light and heat.');
+MC(1,'___ is defined as the rate at which work is done.',['Heat','Solar energy','Power','Kinetic energy'],2,'Power = work ÷ time.');
+MC(1,'___ is radiation from the Sun that can be used to generate electricity.',['Heat','Solar energy','Power','Kinetic energy'],1,'Solar panels turn solar energy into electricity.');
+T('mach');
+MA(4,'Match each item with its description.',['Knife','Lever','Pulley','Ladder'],['It is an example of a wedge','A bar that pivots around a fulcrum, used for lifting or moving heavy things','A simple machine that uses a wheel and rope to lift heavy loads','It is an example of an inclined plane'],'A knife is a wedge, a lever is a bar on a fulcrum, a pulley is a wheel and rope, a ladder is an inclined plane.');
+T('elec');
+MC(1,'Which device is based on the heating effect of an electric current?',['Electric switch','Electric cooker','Electric battery','Electric conductor'],1,'An electric cooker has a heating element that gets hot because of the current.');
+MC(1,'What is an electric generator?',['A device that generates electricity','A path along which electricity can flow','A device that stores electricity','A device that measures electricity'],0,'A generator changes mechanical energy into electrical energy.');
+MC(1,'If I, R and V stand for current, resistance and voltage, the formula for electric power is:',['RI','R²I','V/I','VI'],3,'P = V × I.');
+MC(1,'Which metal is most commonly used to make electrical wires?',['Copper','Zinc','Lead','Cobalt'],0,'Copper is a very good conductor and is not too expensive.');
+MC(1,'What is the purpose of insulating electrical tools such as screwdrivers?',['To prevent the user from getting electrocuted','To reduce electricity consumption','To make tools lighter for handling','To improve the efficiency of tools'],0,'The insulation stops current passing through the user.');
+MC(1,'Which of these protects a house circuit against overload or a short circuit?',['Resistor','Switch','Circuit breaker','Electric lamps'],2,'A circuit breaker (or a fuse) cuts off the supply when the current is too big.');
+T('fluid');
+TF(4,[['A hydraulic press works on Archimedes\' principle.',false],['The buoyant force (upthrust) is given by ρ × g × V, where ρ is the density of the liquid, V the volume of liquid displaced and g the acceleration due to gravity.',true],['A block of iron dropped in water sinks because the weight of the water it displaces is less than the weight of the block.',true],['The SI unit of atmospheric pressure is the newton (N).',false]],'A hydraulic press works on Pascal\'s principle. The SI unit of pressure is the pascal (Pa).');
+MC(1,'The pressure in a fluid at rest depends on:',['the surface area of the container','the volume of the liquid','the density of the liquid','the density of the container'],2,'P = ρgh, so it depends on the density of the liquid, the depth and g.');
+MC(1,'If the density of an object is less than the density of water, what happens when it is placed in water?',['The object sinks completely','The object becomes denser','The object becomes heavier','The object floats'],3,'A less dense object floats.');
+MC(1,'The pressure exerted by a person on the Earth\'s surface is smallest when he or she:',['stands on both feet.','sleeps on the ground.','sits with folded legs.','stands on one foot.'],1,'Lying down gives the largest area, and pressure = force ÷ area.');
+T('meas');
+MC(1,'The speed of a body in linear motion is v = at. The dimensional formula of acceleration a is:',['[LT⁻¹]','[LT⁻²]','[MT⁻¹]','[ML⁻²]'],1,'a = v ÷ t = LT⁻¹ ÷ T = LT⁻².');
+MC(1,'An experimental value is very close to the true value. It is called:',['accurate','sensitive','suitable','precise'],0,'Accurate means close to the true value. Precise means repeated readings agree.');
+MC(1,'How many significant figures are in the number 406.060?',['3','4','5','6'],3,'Zeros between digits and trailing zeros after a decimal point count: 4, 0, 6, 0, 6, 0 gives 6.');
+T('mag');
+MC(1,'In ε = −ΔΦ/Δt the negative sign shows that:',['the induced emf is produced only when the flux decreases.','the induced emf opposes the change in the magnetic flux.','the induced emf is opposite to the direction of the flux.','the induced emf does not depend on the change in flux.'],1,'This is Lenz\'s law: the induced emf opposes the change that causes it.');
+MC(1,'If the number of turns of a coil in a changing magnetic flux is increased, the induced emf:',['increases','decreases','remains the same','decreases then increases'],0,'ε = −NΔΦ/Δt, so it is proportional to N.');
+MC(1,'What happens to the current induced in a coil while a magnet is accelerated inside it?',['reverses','decreases','remains constant','increases'],3,'The faster the magnet moves, the faster the flux changes, so the induced current increases.');
+MC(1,'Why does a real transformer have an efficiency of less than 100%?',['Some energy is lost as heat in the coils and core.','A transformer works only with direct current.','A transformer works only at very high voltages.','A transformer cannot transmit electricity over long distances.'],0,'Energy is lost as heat in the coils and core (resistance, eddy currents).');
+MC(1,'Why is a step-up transformer used before electricity is sent along overhead cables?',['It increases the current to make the electricity travel faster.','It increases the current to reduce energy loss in the cables.','It increases the voltage to make the electricity travel faster.','It increases the voltage to reduce energy loss in the cables.'],3,'A higher voltage means a smaller current for the same power, so less energy is lost as heat in the cables.');
+T('mot');
+MC(2,'On a speed-time graph a body goes from 0 to 6 m/s in 4 s (O to A), stays at 6 m/s until 10 s (A to B), then slows to 0 at 16 s (B to C). What is the acceleration from O to A?',['4 m/s²','24 m/s²','6 m/s²','1.5 m/s²'],3,'a = (6 − 0) ÷ 4 = 1.5 m/s².');
+MC(2,'On the same graph the body moves at a steady 6 m/s from t = 4 s to t = 10 s (A to B). What distance does it travel from A to B?',['0 m','36 m','40 m','60 m'],1,'Distance = speed × time = 6 × 6 = 36 m.');
+MC(2,'An object of mass 10 kg moving at 4 m/s speeds up to 8 m/s when a force acts for 0.2 s. What is its linear momentum before the force acts?',['20 kgm/s','40 kgm/s','80 kgm/s','160 kgm/s'],1,'p = mv = 10 × 4 = 40 kgm/s.');
+MC(1,'The same object (10 kg) reaches 8 m/s. What is its linear momentum after the force acts?',['20 kgm/s','40 kgm/s','80 kgm/s','160 kgm/s'],2,'p = 10 × 8 = 80 kgm/s.');
+MC(1,'What is the change in linear momentum of the object (from 40 to 80 kgm/s)?',['0 kgm/s','20 kgm/s','40 kgm/s','80 kgm/s'],2,'ΔP = 80 − 40 = 40 kgm/s.');
+MC(1,'What is the impulse on the object (momentum change 40 kgm/s)?',['0 Ns','20 Ns','40 Ns','80 Ns'],2,'Impulse equals the change in momentum, 40 Ns.');
+OP(2,'What happens to the total mechanical energy of a falling system when air resistance and friction are present? Explain.',['decrease|reduce|less|lost|loss','heat|thermal|work|friction|resistance|converted'],'The total mechanical energy decreases. Some of it is changed into heat (and sound) by the work done against friction and air resistance.',1);
+T('env');
+OP(4,'Discuss briefly two environmental factors that affect plant growth.',['light|sun','water|rain','temperature|heat|warm','soil|nutrient|mineral|fertil','carbon dioxide|air|wind'],'Light: plants need it for photosynthesis. Water: needed for photosynthesis and to carry minerals. Temperature, soil nutrients and carbon dioxide also affect growth.',2);
+T('heat');
+MC(1,'Which state of matter has a definite shape and a definite volume?',['solid','liquid','gas'],0,'A solid keeps its shape and its volume.');
+MC(1,'Which state of matter has a definite volume but takes the shape of its container?',['solid','liquid','gas'],1,'A liquid has a fixed volume but flows into the shape of its container.');
+MC(1,'Which state of matter has neither a definite shape nor a definite volume?',['solid','liquid','gas'],2,'A gas spreads out to fill its container.');
+TF(3,[['The second law of thermodynamics says heat cannot flow by itself from a colder body to a hotter body without added energy.',true],['If you mix equal masses of two substances at different temperatures, the final temperature is the average of the two starting temperatures.',false],['During the whole melting of a solid the temperature keeps changing.',false]],'The average works only if both substances have the same specific heat capacity. During melting the temperature stays constant while the heat breaks the bonds.');
+NU(2,'In a process 523 J of heat is added to a system and the system does 781 J of work on the surroundings. What is the change in internal energy? (ΔU = Q − W)',[['Change in internal energy','-258','J',2,1]],'ΔU = Q − W = 523 − 781 = <b>−258 J</b>.');
+OP(2,'In that process (523 J added, 781 J of work done by the gas) does the internal energy decrease or increase? Explain.',['decrease|decreases|falls|reduce','negative|-258|more work|work done|greater|loses|more than'],'It decreases. ΔU is −258 J, because the system does more work (781 J) than the heat it receives (523 J).',1);
+T('light');
+TF(1,[['The angle of incidence of a ray on a concave mirror is equal to the angle of reflection.',true]],'This is the law of reflection.');
+NU(1,'An object 3 cm high is placed 15 cm from a concave mirror of focal length 6 cm. What is the radius of curvature of the mirror?',[['Radius of curvature','12','cm',1,0.1]],'r = 2f = 2 × 6 = <b>12 cm</b>.');
+OP(1,'A ray of light that passes through the focal point of a concave mirror reflects in which way relative to the principal axis?',['parallel'],'It reflects parallel to the principal axis.');
+OP(1,'A ray of light passing through the ___ of a concave mirror is reflected back along the same path. Name the missing point.',['centre of curvature|center of curvature'],'The centre of curvature.');
+NU(2,'An object is 15 cm from a concave mirror of focal length 6 cm. Find the position v of the image. (1/v = 1/f − 1/u)',[['Image distance','10','cm',2,0.1]],'1/v = 1/6 − 1/15 = 3/30, so v = <b>10 cm</b> (in front of the mirror).');
+NU(2,'An object 3 cm high is 15 cm from a concave mirror and its image is at 10 cm. Find the size of the image.',[['Image height','2','cm',2,0.1]],'Magnification = v ÷ u = 10 ÷ 15 = 2/3. Image height = 3 × 2/3 = <b>2 cm</b>.');
+MC(2,'An object 15 cm from a concave mirror of focal length 6 cm gives an image at 10 cm. The image is:',['Virtual and inverted','Virtual and upright','Real and upright','Real and inverted'],3,'The object is beyond the centre of curvature (12 cm), so the image is real, inverted and smaller.');
+T('elec');
+OP(1,'Are the electrical appliances at home connected in series or in parallel?',['parallel'],'In parallel, so that each appliance gets the full voltage and works on its own.');
+NU(1,'A 3.0 Ω resistor and an unknown resistor R are connected in parallel to a 12 V source. What is the voltage across the 3.0 Ω resistor?',[['Voltage','12','V',1,0.1]],'Branches in parallel share the source voltage: <b>12 V</b>.');
+OP(1,'What instrument is used to measure potential difference?',['voltmeter'],'A voltmeter (connected in parallel).');
+NU(2,'A 3.0 Ω resistor and an unknown resistor R are in parallel across a 12 V source. The ammeter A₂ in the main circuit reads 5.0 A. What current is measured by ammeter A₁ in the 3.0 Ω branch?',[['Current A₁','4','A',2,0.05]],'I = V ÷ R = 12 ÷ 3.0 = <b>4.0 A</b>.');
+NU(2,'The main current is 5.0 A and the 3.0 Ω branch carries 4.0 A. What current passes through resistor R?',[['Current through R','1','A',2,0.05]],'The branch currents add up to the total: 5.0 − 4.0 = <b>1.0 A</b>.');
+NU(1,'The resistor R carries 1.0 A from a 12 V source. What is its resistance?',[['Resistance R','12','Ω',1,0.2]],'R = V ÷ I = 12 ÷ 1.0 = <b>12 Ω</b>.');
+NU(2,'A 12 V source drives a total current of 5.0 A. What is the equivalent resistance of the circuit?',[['Equivalent resistance','2.4','Ω',2,0.05]],'R = V ÷ I = 12 ÷ 5.0 = <b>2.4 Ω</b>.');
+T('heat');
+OP(1,'When the temperature of a copper rod increases, what happens to its length?',['increase|longer|expand|extend|lengthen'],'It increases (the rod expands).');
+MC(1,'The relation between the coefficient of linear expansion α and the coefficient of cubic expansion γ is:',['γ = 3α','α = 3γ','γ = α/3','γ = 2α'],0,'γ = 3α.');
+OP(2,'Which mode of heat transfer works best with solids? Justify your answer.',['conduction|conduct','particle|vibrat|touch|contact|molecule|free electron|metal|fixed'],'Conduction. In solids the particles are fixed in place, so heat passes from particle to particle by vibration (and by free electrons in metals).',1);
+NU(2,'A calorimeter (0.050 kg, c = 420 J/kg°C) holds 0.0507 kg of water at 20 °C. The final temperature is 22 °C. Calculate the heat gained by the water. (c water = 4200 J/kg°C)',[['Heat gained by water','425.9','J',2,1]],'Q = mcΔθ = 0.0507 × 4200 × 2 = <b>425.9 J</b> (425.88 J).');
+NU(1,'A calorimeter of mass 0.050 kg and specific heat capacity 420 J/kg°C is heated from 20 °C to 22 °C. What heat does it gain?',[['Heat gained by calorimeter','42','J',1,0.5]],'Q = 0.050 × 420 × 2 = <b>42 J</b>.');
+NU(1,'The water gains 425.88 J and the calorimeter gains 42 J. The metal piece (0.020 kg) cools from 100 °C to 22 °C and no heat is lost. What heat does the metal lose?',[['Heat lost by metal','467.9','J',1,1]],'Heat lost = heat gained = 425.88 + 42 = <b>467.88 J</b>.');
+NU(2,'A metal piece of mass 0.020 kg loses 467.88 J while cooling from 100 °C to 22 °C. What is its specific heat capacity?',[['Specific heat capacity','300','J/kg°C',2,3]],'c = Q ÷ (mΔθ) = 467.88 ÷ (0.020 × 78) = <b>300 J/kg°C</b>.');
+T('elec');
+OP(2,'Complete: unlike electric charges ___ each other while like electric charges ___ each other.',['attract','repel'],'Unlike charges attract each other and like charges repel each other.',1);
+OP(2,'State two methods of charging a body.',['friction|rubbing','induction','conduction|contact|touch'],'Charging by friction (rubbing), by contact (conduction) and by induction.',1);
+NU(2,'Two opposite point charges, −3 × 10⁻⁹ C and +3 × 10⁻⁹ C, are 0.20 m apart in air. Find the magnitude of the electrostatic force between them. (k = 9.0 × 10⁹ N m²/C²)',[['Force','2.0e-6','N',2,0.1e-6]],'F = kq₁q₂ ÷ r² = 9.0×10⁹ × 3×10⁻⁹ × 3×10⁻⁹ ÷ 0.2² = <b>2.0 × 10⁻⁶ N</b> (2.025 × 10⁻⁶ N).');
 
 const WORDS=[];const _wc={};
 function W(tp,w,m,ex,ic,al){_wc[tp]=(_wc[tp]||0)+1;WORDS.push({id:'pw-'+tp+'-'+_wc[tp],tp,w,m,ex,ic:ic||'',al:al||[],rw:''});}
@@ -5694,7 +5841,6 @@ env:[{k:'🌍 See it',em:'☀️💨🌊',t:'Energy from nature',b:['The Sun and
 };
 PACKS.phy3={bank:BANK,words:WORDS,lessons:LESSONS,figs:FIGS,master:MASTER};
 })();
-
 </script>
 <script>
 /* ============== CONSTANTS ============== */
@@ -5877,7 +6023,7 @@ const SUBCFG={
    ['health',5],['cell',5],['nutr',5],['genet',5],['repro',5],['excr',5],
    ['transp',5],['nutr',5],['health',5]],
   full2(used){return s3Full2(this,used);}}
- ,phy3:{id:'phy3',name:'Physics Champions',short:'PHY',full:'Physics (Senior 3)',upper:'PHYSICS',code:'S3 PHY',year:2024,ic:'⚡',lvl:'S3',fmin:180,fq:26,nA:17,
+ ,phy3:{id:'phy3',name:'Physics Champions',short:'PHY',full:'Physics (Senior 3)',upper:'PHYSICS',code:'S3 PHY',year:2025,ic:'⚡',lvl:'S3',fmin:180,fq:26,nA:17,
   desc:'Practise <b>Physics</b> for the Senior 3 (Ordinary Level) national exam: measurement, motion, machines, pressure, heat and gases, light, electricity and magnets, from the 2019, 2023, 2024 and 2025 past papers.',
   rwdesc:"Witoze Fizike (Physics) witegura ikizamini cya Leta cya S3.",
   fullD:'full paper from the past papers, three hours',
@@ -5898,7 +6044,6 @@ const SUBCFG={
    ['light',2],['elec',2],['heat',2],['fluid',2],['heat',2],['light',2],
    ['mot',2],['mot',2],['fluid',2]],
   full2(used){return s3Full2(this,used);}}
-
 };
 function s3Full2(c,used){const qs=[],secs={};c.blue.forEach(([tp,mk],i)=>{if(i===0)secs[0]='SECTION A: Attempt ALL questions (55 marks)';if(i===c.nA)secs[qs.length]='SECTION B: Structured questions (30 marks)';if(i===c.nA+6)secs[qs.length]='SECTION C: Longer questions (15 marks)';const q=pickFrom(tp,mk,used);if(q)qs.push(q);});qs.secs=secs;return qs;}
 let TOPICS,TP,BLUE,SHORT,EXW,BYTP,BANK,WORDS,LESSONS,PASS={},MASTER={};
