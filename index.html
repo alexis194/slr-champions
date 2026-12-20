@@ -5539,6 +5539,237 @@ health:[
 PACKS.bio={bank:BANK,words:WORDS,lessons:LESSONS,figs:FIGS,master:MASTER};
 })();
 (function(){
+/* ===== MATHS3 (SENIOR 3) QUESTION BANK: built from the Ordinary Level Mathematics national exams 2017, 2019, 2023 and 2024. No marking guides were available, so every answer was worked out by the app builder and must be confirmed by a teacher (flag: rv:1). ===== */
+const BANK=[]; let CUR='sets'; const _cnt={};
+function T(t){CUR=t;}
+function add(o){o.tp=CUR;o.lv='S3';o.rv=1;_cnt[CUR]=(_cnt[CUR]||0)+1;o.id='m3-'+CUR+'-'+_cnt[CUR];BANK.push(o);}
+function MC(m,q,o,a,w,x){add(Object.assign({t:'mc',m,q,o,a,w},x||{}));}
+function MS(m,q,o,a,w,x){add(Object.assign({t:'ms',m,q,o,a,w},x||{}));}
+function TF(m,s,w,q){add({t:'tf',m,q:q||'State whether each of the following statements is True or False.',s,w});}
+function MA(m,q,l,r,w,x){add(Object.assign({t:'ma',m,q,l,r,w},x||{}));}
+function FB(m,q,s,o,w,x){add(Object.assign({t:'fb',m,q,s,o,w},x||{}));}
+const _HASH=new Set(['red','g','no','mg','zn','fe','cu','cl','br','ni','oh','ph','eat','own','fit','low','cut','eye','uv','adh','iud','sti','tap','jar','one','two','six','f','v','i','a','j','w','n','k','s','m','l','c','e','p','r']);
+function kfix(a){const s=a.trim().toLowerCase();if(a[0]==='#')return a;if(_HASH.has(s)||(/^[0-9][0-9 .,:\-]*$/.test(s)&&s.replace(/\D/g,'').length<=2))return '#'+a;return a;}
+function OP(m,q,k,ans,per,w,x){add(Object.assign({t:'op',m,q,k:k.map(g=>g.split('|').map(kfix).join('|')),ans,per:per||1,w},x||{}));}
+function NU(m,q,p,w,x){add(Object.assign({t:'nu',m,q,p,w},x||{}));}
+const FIGS={};
+/* ---------- 2024 paper ---------- */
+T('sets');
+TF(4,[['2 ∈ A  (A = {1, 2, 4, 5, 6, 7, 10, 12})',true],['3 ∈ A',false],['8 ∈ A',false],['10 ∈ A',true]],'∈ means "belongs to". 2 and 10 are in the set, 3 and 8 are not.','Given the set A = {1; 2; 4; 5; 6; 7; 10; 12}. For each statement say whether it is True or False.');
+T('num');
+NU(3,'Work out without a calculator: 23.97 + 2(11.4 − 6.03) − 7.8',[['Answer','26.91','',3,0.01]],'Brackets first: 11.4 − 6.03 = 5.37. Then 2 × 5.37 = 10.74. Then 23.97 + 10.74 − 7.8 = <b>26.91</b>.');
+MC(4,'Convert 514 in base 8 to base 9. 514₈ = ?₉',['408₉','332₉','514₉','418₉'],0,'514₈ = 5×64 + 1×8 + 4 = 332 in base 10. 332 = 4×81 + 0×9 + 8, so 514₈ = <b>408₉</b>.');
+MC(3,'Rationalize the denominator of √2 ÷ (√5 + √3).',['(√10 − √6) ÷ 2','(√10 + √6) ÷ 2','√10 − √6','√2 ÷ 8'],0,'Multiply top and bottom by (√5 − √3): √2(√5 − √3) ÷ (5 − 3) = (√10 − √6) ÷ 2.');
+T('alg');
+OP(3,'Add the algebraic fractions and simplify: 2/(a² − 4a + 4) + 5/(a − 2).',['(a-2)|(a - 2)|a-2|a - 2','5a|5a-8|5a - 8|8','²|2|square'],'a² − 4a + 4 = (a − 2)². Common denominator (a − 2)²: [2 + 5(a − 2)] ÷ (a − 2)² = <b>(5a − 8) ÷ (a − 2)²</b>.',1);
+NU(4,'Solve the simultaneous equations 4x − 18 = −10y and 5x − 6 = 4y.',[['x','2','',2,0.01],['y','1','',2,0.01]],'Rewrite: 4x + 10y = 18 and 5x − 4y = 6. From the second, y = (5x − 6) ÷ 4. Substitute: 16x + 50x − 60 = 72, so 66x = 132 and <b>x = 2</b>. Then y = (10 − 6) ÷ 4 = <b>1</b>.');
+MC(3,'Choose the solution set of the quadratic equation 3x² − x − 24 = 0.',['{−3, 8}','{8/3, 3}','{3, −8/3}'],2,'Discriminant = 1 + 288 = 289, √289 = 17. x = (1 ± 17) ÷ 6, so x = 3 or x = −8/3.');
+NU(4,'Given Q(x) = 2x³ − 5x² − 9x + 18, determine Q(−2).',[['Q(−2)','0','',4,0.01]],'Q(−2) = 2(−8) − 5(4) − 9(−2) + 18 = −16 − 20 + 18 + 18 = <b>0</b>. So (x + 2) is a factor.');
+OP(6,'Factorise Q(x) = 2x³ − 5x² − 9x + 18 completely.',['x+2|x + 2','2x-3|2x - 3','x-3|x - 3'],'Since Q(−2) = 0, (x + 2) is a factor. Dividing gives 2x² − 9x + 9 = (2x − 3)(x − 3). So Q(x) = <b>(x + 2)(2x − 3)(x − 3)</b>.',2);
+NU(5,'Solve Q(x) = 0, where Q(x) = (x + 2)(2x − 3)(x − 3). Give the three roots.',[['Smallest root','-2','',2,0.01],['Middle root','1.5','',2,0.01],['Largest root','3','',1,0.01]],'Each bracket equals zero: x = −2, x = 3/2 (1.5), x = 3.');
+T('geo');
+NU(3,'A cylindrical fuel tank has a radius of 2 m and a height of 6 m. Calculate its volume in m³ (use π = 3.14).',[['Volume','75.36','m³',3,0.1]],'V = πr²h = 3.14 × 2² × 6 = 3.14 × 24 = <b>75.36 m³</b> (24π m³).');
+NU(3,'A rectangle 8 cm long and 4 cm wide is enlarged by a scale factor of 3. What is the new length?',[['New length','24','cm',2,0.01]],'8 × 3 = <b>24 cm</b>.');
+NU(1,'The rectangle 8 cm by 4 cm is enlarged by a scale factor of 3. What is the new width?',[['New width','12','cm',1,0.01]],'4 × 3 = <b>12 cm</b>.');
+NU(3,'A right triangle has a hypotenuse of 12 cm and one short side of 8 cm. Find the length of the third side to the nearest centimetre.',[['Third side','9','cm',3,0.5]],'Pythagoras: x² = 12² − 8² = 144 − 64 = 80, so x = √80 = 8.94 ≈ <b>9 cm</b>.');
+NU(2,'A right triangle has short sides of 8 cm and 9 cm (to the nearest cm). Calculate its area.',[['Area','36','cm²',2,0.5]],'Area = ½ × base × height = ½ × 8 × 9 = <b>36 cm²</b> (35.8 cm² if you use 8.94 cm).');
+T('stat');
+OP(2,'Write the formula of probability for mutually exclusive events A and B.',['p(a)|p(a ','p(b)|+','a u b|a∪b|union|or'],'For mutually exclusive events: <b>P(A or B) = P(A ∪ B) = P(A) + P(B)</b>.',1);
+OP(2,'What is a sample space in probability?',['all|set|every|list','possible|outcome|result'],'A sample space is the set of all possible outcomes of an experiment.',1);
+NU(9,'Out of 17 teachers, 10 teach Economics and 9 teach Mathematics. The number who teach both subjects is twice the number who teach neither. Using a Venn diagram, find how many teach none of the subjects.',[['Teachers who teach none','2','',9,0.01]],'Let none = n, both = 2n. Economics only = 10 − 2n, Mathematics only = 9 − 2n. Total: (10 − 2n) + (9 − 2n) + 2n + n = 17, so 19 − n = 17 and <b>n = 2</b>.');
+NU(3,'Same school: 17 teachers, 10 Economics, 9 Mathematics, and 2 teach neither subject. How many teach both subjects?',[['Both subjects','4','',3,0.01]],'Both = 2 × 2 = <b>4</b>. Check: Economics only 6, Mathematics only 5, both 4, none 2: 6 + 5 + 4 + 2 = 17.');
+NU(3,'Same school (Economics only 6, Mathematics only 5, both 4, none 2). How many teachers teach only one subject?',[['Only one subject','11','',3,0.01]],'6 + 5 = <b>11</b>.');
+NU(8,'The ages of 81 students: 14 → 12, 15 → 8, 16 → 10, 17 → 21, 18 → 9, 19 → 11, 20 → 10 students. Find Σf and Σfx (Σfx = sum of age × frequency). Give Σfx.',[['Σfx','1376','',4,0.5],['Σf','81','',4,0.01]],'fx values: 168, 120, 160, 357, 162, 209, 200. Σfx = <b>1376</b> and Σf = <b>81</b>.');
+NU(2,'The ages of 81 students: 14 → 12, 15 → 8, 16 → 10, 17 → 21, 18 → 9, 19 → 11, 20 → 10 students. Write the mode age.',[['Mode','17','years',2,0.01]],'The mode is the age with the highest frequency: 17 years (21 students).');
+NU(3,'Using the same frequencies (14 → 12, 15 → 8, 16 → 10, 17 → 21, 18 → 9, 19 → 11, 20 → 10), find the median age.',[['Median','17','years',3,0.01]],'There are 81 students, so the median is the 41st value. Cumulative: 12, 20, 30, 51. The 41st falls in the age 17 group: <b>17 years</b>.');
+NU(2,'Using Σfx = 1376 and Σf = 81, calculate the mean age to one decimal place.',[['Mean','17','years',2,0.1]],'Mean = Σfx ÷ Σf = 1376 ÷ 81 = 16.99 ≈ <b>17.0 years</b>.');
+T('fin');
+NU(3,'A man invested 10 000 Frw at 10% compound interest. Find the interest for the first year.',[['Interest','1000','Frw',3,1]],'I = 10 000 × 10 ÷ 100 = <b>1 000 Frw</b>.');
+NU(8,'A man invested 10 000 Frw at 10% compound interest per year. Calculate the amount after the 2nd year.',[['Amount','12100','Frw',8,1]],'Year 1: 10 000 + 1 000 = 11 000. Year 2: 11 000 × 1.10 = <b>12 100 Frw</b>.');
+NU(4,'A man invested 10 000 Frw at 10% compound interest per year. What total amount does he have after 3 years?',[['Amount','13310','Frw',4,1]],'12 100 × 1.10 = <b>13 310 Frw</b> (or 10 000 × 1.1³).');
+T('coord');
+OP(5,'Given the points A(−2, 5) and B(4, −3), find the equation of the line through A and B.',['-4/3|−4/3|4/3|slope|gradient','7/3|4x|3y|7'],'Gradient m = (−3 − 5) ÷ (4 − (−2)) = −8/6 = −4/3. Using A: y − 5 = −4/3 (x + 2), so 3y − 15 = −4x − 8. The line is <b>4x + 3y = 7</b> (y = −4x/3 + 7/3).',1);
+OP(2,'Are the points A(−4, 3), B(−1, 1) and C(−2, 5) collinear? Show your working.',['not|no','slope|gradient|-2/3|−2/3|-4|−4'],'The gradient of AB = (1 − 3) ÷ (−1 + 4) = −2/3. The gradient of BC = (5 − 1) ÷ (−2 + 1) = −4. The gradients are different, so the points are <b>not collinear</b>.',1);
+NU(2,'Triangle ABC has A(−4, 3), B(−1, 1) and C(−2, 5). It is translated by the vector u = (6, 2). Give the coordinates of A′.',[['A′ x','2','',1,0.01],['A′ y','5','',1,0.01]],'A′ = (−4 + 6, 3 + 2) = <b>(2, 5)</b>. Also B′ = (5, 3) and C′ = (4, 7).');
+NU(2,'The image A′B′C′ with A′(2, 5), B′(5, 3), C′(4, 7) is translated by v = (−2, −5). Give the coordinates of A″.',[['A″ x','0','',1,0.01],['A″ y','0','',1,0.01]],'A″ = (2 − 2, 5 − 5) = <b>(0, 0)</b>. Also B″ = (3, −2) and C″ = (2, 2).');
+NU(4,'For u = (6, 2) and v = (−2, −5), calculate u + v and give the image A‴ of A(−4, 3) under the translation u + v.',[['u + v (top)','4','',1,0.01],['u + v (bottom)','-3','',1,0.01],['A‴ x','0','',1,0.01],['A‴ y','0','',1,0.01]],'u + v = (6 − 2, 2 − 5) = <b>(4, −3)</b>. A‴ = (−4 + 4, 3 − 3) = <b>(0, 0)</b>. Also B‴ = (3, −2) and C‴ = (2, 2).');
+OP(2,'The image of triangle ABC after u then v equals its image after u + v. What can you conclude?',['same|equal|identical|coincide','sum|add|single|one|combin|composite|u + v|u+v'],'The two images are the same, so a translation by u followed by a translation by v is the same as one translation by the sum u + v.',1);
+/* ---------- 2023 paper ---------- */
+T('num');
+NU(3,'Without a calculator, evaluate 7.2 × (3.75² − 1.25²).',[['Answer','90','',3,0.01]],'Use a² − b² = (a − b)(a + b): (3.75 − 1.25)(3.75 + 1.25) = 2.5 × 5 = 12.5. Then 7.2 × 12.5 = <b>90</b>.');
+MC(3,'Rationalize the denominator of 5 ÷ (√3 − √2).',['5√3 + 5√2','5√3 − 5√2','5(√3 + √2) ÷ 5','√3 + √2'],0,'Multiply by (√3 + √2) ÷ (√3 + √2). The denominator is 3 − 2 = 1, so the answer is 5(√3 + √2) = <b>5√3 + 5√2</b>.');
+T('alg');
+MC(3,'Simplify (x² − 4x + 4) ÷ (x² − 4).',['(x − 2) ÷ (x + 2)','(x + 2) ÷ (x − 2)','(x − 2)²','1'],0,'Numerator = (x − 2)². Denominator = (x − 2)(x + 2). Cancel (x − 2): <b>(x − 2) ÷ (x + 2)</b>.');
+NU(5,'Solve for x: 4x − (3x + 1)/2 − (7x + 9)/3 = 0.',[['x','21','',5,0.01]],'Multiply by 6: 24x − 3(3x + 1) − 2(7x + 9) = 0. So 24x − 9x − 3 − 14x − 18 = 0, giving x − 21 = 0 and <b>x = 21</b>.');
+NU(4,'Solve by elimination: 3x − 6y = 24 and 5x + 4y = 12.',[['x','4','',2,0.01],['y','-2','',2,0.01]],'Multiply the first by 2: 6x − 12y = 48. Multiply the second by 3: 15x + 12y = 36. Add: 21x = 84, so <b>x = 4</b>. Then 12 − 6y = 24, so <b>y = −2</b>.');
+NU(3,'Find the value of (5/6)p²q − 2p + q − 4r when p = 12, q = 7 and r = 9.',[['Value','787','',3,0.5]],'(5/6) × 144 × 7 = 840. Then 840 − 24 + 7 − 36 = <b>787</b>.');
+NU(4,'Given 235 in base x equals 95 in base 10, find the value of x.',[['x','6','',4,0.01]],'2x² + 3x + 5 = 95, so 2x² + 3x − 90 = 0, which factorises as (2x + 15)(x − 6) = 0. The base is positive, so <b>x = 6</b>.');
+NU(5,'The sum of three consecutive integers is 21. Find the smallest integer.',[['Smallest integer','6','',5,0.01]],'Let the integers be n − 1, n and n + 1. Their sum is 3n = 21, so n = 7. The integers are <b>6, 7 and 8</b>.');
+NU(2,'Given f(x) = 5x and g(x) = 2x − 2, find f∘g(x). Give the coefficient of x and the constant. (f∘g(x) = ax + b)',[['a','10','',1,0.01],['b','-10','',1,0.01]],'f∘g(x) = f(g(x)) = 5(2x − 2) = <b>10x − 10</b>.');
+NU(2,'Given f(x) = 5x and g(x) = 2x − 2, find g∘f(x). Give the coefficient of x and the constant. (g∘f(x) = ax + b)',[['a','10','',1,0.01],['b','-2','',1,0.01]],'g∘f(x) = g(5x) = 2(5x) − 2 = <b>10x − 2</b>.');
+NU(8,'The expression P(x) = 2x³ + ax² + bx + 6 is exactly divisible by (x − 2), and gives a remainder of −12 when divided by (x + 1). Find a and b.',[['a','-9','',4,0.01],['b','7','',4,0.01]],'P(2) = 0: 16 + 4a + 2b + 6 = 0, so 2a + b = −11. P(−1) = −12: −2 + a − b + 6 = −12, so a − b = −16. Adding gives 3a = −27, <b>a = −9</b>, and <b>b = 7</b>.');
+OP(4,'With a = −9 and b = 7, factorise P(x) = 2x³ − 9x² + 7x + 6 completely.',['x-2|x - 2','2x+1|2x + 1','x-3|x - 3'],'(x − 2) is a factor. P(x) = (x − 2)(2x² − 5x − 3) = <b>(x − 2)(2x + 1)(x − 3)</b>.',2);
+NU(3,'Hence solve P(x) = 0, where P(x) = (x − 2)(2x + 1)(x − 3). Give the three roots from smallest to largest.',[['Smallest','-0.5','',1,0.01],['Middle','2','',1,0.01],['Largest','3','',1,0.01]],'x = 2, x = −1/2 and x = 3.');
+T('coord');
+NU(2,'Given the vectors u = (5, 3) and v = (−7, −13), find the components of ½(u + v).',[['x component','-1','',1,0.01],['y component','-5','',1,0.01]],'u + v = (−2, −10). Half of it is <b>(−1, −5)</b>.');
+NU(3,'Given u = (5, 3) and v = (−7, −13), find the components of 4u − v.',[['x component','27','',1.5,0.01],['y component','25','',1.5,0.01]],'4u = (20, 12). 4u − v = (20 + 7, 12 + 13) = <b>(27, 25)</b>.');
+NU(3,'The points A(−5, 3.5), B(1, 0.5) and C(−6, −6) are the vertices of a triangle. Find the length of AB to two decimal places.',[['AB','6.71','',3,0.02]],'AB = √[(1 + 5)² + (0.5 − 3.5)²] = √(36 + 9) = √45 = <b>6.71</b>.');
+NU(3,'A(−5, 3.5), B(1, 0.5), C(−6, −6). Find the length of AC to two decimal places.',[['AC','9.55','',3,0.02]],'AC = √[(−6 + 5)² + (−6 − 3.5)²] = √(1 + 90.25) = √91.25 = <b>9.55</b>.');
+NU(3,'A(−5, 3.5), B(1, 0.5), C(−6, −6). Find the length of BC to two decimal places.',[['BC','9.55','',3,0.02]],'BC = √[(−6 − 1)² + (−6 − 0.5)²] = √(49 + 42.25) = √91.25 = <b>9.55</b>.');
+OP(4,'AB = 6.71, AC = 9.55 and BC = 9.55. Show that ABC is an isosceles triangle.',['ac|bc','equal|same|two sides|9.55','isosceles'],'Two sides, AC and BC, are equal (both 9.55), so the triangle has two equal sides and is isosceles.',1);
+NU(3,'Find the midpoint P of AB, where A(−5, 3.5) and B(1, 0.5).',[['P x','-2','',1.5,0.01],['P y','2','',1.5,0.01]],'P = ((−5 + 1)/2, (3.5 + 0.5)/2) = <b>(−2, 2)</b>.');
+NU(2,'P(−2, 2) is the midpoint of AB and C is (−6, −6). Find the length of PC to two decimal places.',[['PC','8.94','',2,0.02]],'PC = √[(−6 + 2)² + (−6 − 2)²] = √(16 + 64) = √80 = <b>8.94</b>.');
+NU(6,'A(2, 4), B(6, 4) and C(7, 2) are reflected in the x-axis. Give the coordinates of A′, B′ and C′.',[['A′ x','2','',1,0.01],['A′ y','-4','',1,0.01],['B′ x','6','',1,0.01],['B′ y','-4','',1,0.01],['C′ x','7','',1,0.01],['C′ y','-2','',1,0.01]],'Reflection in the x-axis changes the sign of y: A′(2, −4), B′(6, −4), C′(7, −2).');
+NU(6,'A(2, 4), B(6, 4) and C(7, 2) are reflected in the y-axis. Give the coordinates of A″, B″ and C″.',[['A″ x','-2','',1,0.01],['A″ y','4','',1,0.01],['B″ x','-6','',1,0.01],['B″ y','4','',1,0.01],['C″ x','-7','',1,0.01],['C″ y','2','',1,0.01]],'Reflection in the y-axis changes the sign of x: A″(−2, 4), B″(−6, 4), C″(−7, 2).');
+T('fin');
+NU(2,'720 000 Frw is invested for 9 months at an annual simple interest rate of 15%. How much interest is earned?',[['Interest','81000','Frw',2,1]],'I = P × r × t = 720 000 × 0.15 × (9/12) = <b>81 000 Frw</b>.');
+NU(2,'720 000 Frw earns 81 000 Frw of interest in 9 months. What is the amount of the investment after 9 months?',[['Amount','801000','Frw',2,1]],'720 000 + 81 000 = <b>801 000 Frw</b>.');
+T('geo');
+NU(3,'In a right triangle the two legs are √20 and 2x, and the hypotenuse is 3x. Find x.',[['x','2','',3,0.01]],'Pythagoras: (3x)² = (√20)² + (2x)². So 9x² = 20 + 4x², 5x² = 20, x² = 4 and <b>x = 2</b>.');
+NU(3,'Lines BE and CD are parallel. A, E, D lie on one line with AE = 10 cm and ED = 2 cm, and CD = 6 cm. Find the length of BE.',[['BE','5','cm',3,0.05]],'Triangles ABE and ACD are similar: BE ÷ CD = AE ÷ AD = 10 ÷ 12. So BE = 6 × 10 ÷ 12 = <b>5 cm</b>.');
+T('stat');
+OP(1,'State the formula of probability for mutually exclusive events.',['p(a)|p(a ','p(b)|+','u|∪|or'],'<b>P(A ∪ B) = P(A) + P(B)</b>.',1);
+OP(1,'State the formula of probability for independent events.',['p(a)|p(a ','p(b)|×|x|\\*|times','∩|and|n '],'<b>P(A ∩ B) = P(A) × P(B)</b>.',1);
+NU(6,'The marks of 25 students are: 70, 62, 55, 40, 90, 68, 70, 64, 68, 62, 64, 40, 68, 79, 62, 62, 64, 90, 55, 98, 55, 68, 62, 64, 62. How many students scored 62?',[['Frequency of 62','6','',6,0.01]],'Counting: 40 (2), 55 (3), 62 (6), 64 (4), 68 (4), 70 (2), 79 (1), 90 (2), 98 (1). Total 25. The mark 62 appears <b>6 times</b>.');
+NU(3,'The marks of 25 students are: 40 (2 students), 55 (3), 62 (6), 64 (4), 68 (4), 70 (2), 79 (1), 90 (2), 98 (1). Find the median mark.',[['Median','64','',3,0.01]],'The median is the 13th value. Cumulative: 2, 5, 11, 15. The 13th falls in the group 64: <b>64</b>.');
+NU(3,'The marks of 25 students are: 40 (2 students), 55 (3), 62 (6), 64 (4), 68 (4), 70 (2), 79 (1), 90 (2), 98 (1). Find the mode.',[['Mode','62','',3,0.01]],'The mark with the highest frequency (6) is <b>62</b>.');
+NU(3,'The marks of 25 students are: 40 (2), 55 (3), 62 (6), 64 (4), 68 (4), 70 (2), 79 (1), 90 (2), 98 (1). Find the mean mark.',[['Mean','65.68','',3,0.05]],'Σfx = 80 + 165 + 372 + 256 + 272 + 140 + 79 + 180 + 98 = 1642. Mean = 1642 ÷ 25 = <b>65.68</b>.');
+T('sets');
+NU(4,'In a school 87 students in S3 play at least one of tennis (43), football (42) and volleyball (47). 15 play tennis and volleyball, 17 play volleyball and football and 21 play tennis and football. How many students play all three games?',[['All three games','8','',4,0.01]],'87 = 43 + 42 + 47 − 15 − 17 − 21 + x. So 87 = 79 + x and <b>x = 8</b>.');
+NU(2,'In the same school (87 students, tennis 43, football 42, volleyball 47; tennis and volleyball 15, volleyball and football 17, tennis and football 21; 8 play all three) how many students play exactly two of the games?',[['Exactly two games','29','',2,0.01]],'Tennis and volleyball only: 15 − 8 = 7. Volleyball and football only: 17 − 8 = 9. Tennis and football only: 21 − 8 = 13. Total 7 + 9 + 13 = <b>29</b>.');
+/* ---------- 2017 paper (scanned, read from page images) ---------- */
+T('alg');
+NU(3,'Solve the equation 3(x − 1) − (x + 9) = 0.',[['x','6','',3,0.01]],'3x − 3 − x − 9 = 0, so 2x − 12 = 0 and <b>x = 6</b>.');
+NU(3,'Find n given that 45 in base n equals 41 in base ten.',[['n','9','',3,0.01]],'4n + 5 = 41, so 4n = 36 and <b>n = 9</b>.');
+NU(3,'Solve for x: 2x³ = 54.',[['x','3','',3,0.01]],'x³ = 27, so <b>x = 3</b>.');
+NU(3,'Given a = 3, b = −2 and c = 4, find the value of ab² − bc + ac.',[['Value','32','',3,0.01]],'ab² = 3 × 4 = 12. −bc = −(−2)(4) = +8. ac = 12. Total = 12 + 8 + 12 = <b>32</b>.');
+NU(4,'The area of a trapezium is 24 cm². Its height is x and its parallel sides are 2x cm and (x + 7) cm. Find x.',[['x','3','',4,0.01]],'Area = ½(sum of parallel sides) × height. 24 = ½(3x + 7)x, so 48 = 3x² + 7x and 3x² + 7x − 48 = 0, which gives (3x + 16)(x − 3) = 0. Length is positive, so <b>x = 3</b>.');
+NU(4,'It is given that g(x) = 3(x + 2) and f(x) = 3x + 2. Find gf(4).',[['gf(4)','48','',4,0.01]],'f(4) = 3(4) + 2 = 14. g(14) = 3(14 + 2) = <b>48</b>.');
+NU(4,'y is inversely proportional to x, and y = 40 when x = 3. Find y when x = 2.5.',[['y','48','',4,0.01]],'y = k ÷ x, so k = 40 × 3 = 120. When x = 2.5, y = 120 ÷ 2.5 = <b>48</b>.');
+NU(4,'Solve the simultaneous equations 8x + y = 21 and 5x − 4y = −10.',[['x','2','',2,0.01],['y','5','',2,0.01]],'From the first, y = 21 − 8x. Substitute: 5x − 84 + 32x = −10, so 37x = 74 and <b>x = 2</b>. Then y = 21 − 16 = <b>5</b>.');
+NU(4,'Solve the inequality (1/3)x − (x + 1) ≥ 2. Give the boundary value of x.',[['x ≤','-4.5','',4,0.01]],'x/3 − x − 1 ≥ 2, so −2x/3 ≥ 3, and multiplying by −3/2 (which reverses the sign) gives <b>x ≤ −4.5</b>.');
+NU(8,'Factorise P(x) = 6x³ − 5x² − 12x − 4. Find the value of P(2).',[['P(2)','0','',8,0.01]],'P(2) = 48 − 20 − 24 − 4 = <b>0</b>, so (x − 2) is a factor.');
+OP(4,'Factorise P(x) = 6x³ − 5x² − 12x − 4 completely. (P(2) = 0)',['x-2|x - 2','2x+1|2x + 1','3x+2|3x + 2'],'Dividing by (x − 2) gives 6x² + 7x + 2 = (2x + 1)(3x + 2). So P(x) = <b>(x − 2)(2x + 1)(3x + 2)</b>.',2);
+NU(3,'Hence solve P(x) = 0 for P(x) = (x − 2)(2x + 1)(3x + 2). Give the roots from smallest to largest.',[['Smallest','-0.667','',1,0.01],['Middle','-0.5','',1,0.01],['Largest','2','',1,0.01]],'x = −2/3, x = −1/2 and x = 2.');
+T('num');
+NU(3,'The interest on a loan is 24% per annum. How much is a loan that bears an interest of 6 000 Frw after one year?',[['Loan','25000','Frw',3,1]],'6 000 = P × 24 ÷ 100, so P = 6 000 × 100 ÷ 24 = <b>25 000 Frw</b>.');
+NU(4,'A number P is increased by 80%. The new number is then increased by 60%, giving 144. Find the original number P.',[['P','50','',4,0.01]],'P × 1.8 × 1.6 = 144, so P × 2.88 = 144 and <b>P = 50</b>.');
+T('geo');
+NU(4,'AB and AD are tangents to a circle, CD is a diameter and angle DAB = 40°. Find angle BCD.',[['Angle BCD','70','°',4,0.5]],'AB = AD (tangents), so triangle ABD is isosceles: angle ADB = (180 − 40) ÷ 2 = 70°. The angle between tangent AD and chord DB equals the angle in the alternate segment, so angle BCD = <b>70°</b>.');
+NU(4,'The exterior angles of a pentagon measure y°, 60°, 75°, y° and 85°. Find y.',[['y','70','°',4,0.5]],'Exterior angles add up to 360°. 2y + 220 = 360, so 2y = 140 and <b>y = 70</b>.');
+NU(4,'The curved surface of a cylindrical tin is 628 cm² and its height is 10 cm. (π = 3.14) Find the radius of the circular base.',[['Radius','10','cm',4,0.1]],'Curved surface = 2πrh. 628 = 2 × 3.14 × r × 10, so r = 628 ÷ 62.8 = <b>10 cm</b>.');
+NU(5,'A cylindrical tin has radius 10 cm, height 10 cm and a curved surface of 628 cm². Find the total surface area of the tin. (π = 3.14)',[['Total surface area','1256','cm²',5,1]],'Two circular ends: 2πr² = 2 × 3.14 × 100 = 628. Total = 628 + 628 = <b>1 256 cm²</b>.');
+NU(2,'A cylindrical tin has radius 10 cm and height 10 cm. Find its volume. (π = 3.14)',[['Volume','3140','cm³',2,1]],'V = πr²h = 3.14 × 100 × 10 = <b>3 140 cm³</b>.');
+NU(4,'Tins have a diameter of 20 cm and a height of 10 cm. What is the largest number of tins that will fill a box 80 cm long, 60 cm wide and 40 cm high?',[['Number of tins','48','',4,0.01]],'Along 80 cm: 80 ÷ 20 = 4. Along 60 cm: 60 ÷ 20 = 3. Along 40 cm: 40 ÷ 10 = 4. Total = 4 × 3 × 4 = <b>48 tins</b>.');
+T('sets');
+NU(4,'In a class of 50 students, 40 like Mathematics and 25 like Science. Two students like neither subject. How many like both Mathematics and Science?',[['Both subjects','17','',4,0.01]],'50 − 2 = 48 like at least one. 48 = 40 + 25 − both, so both = <b>17</b>.');
+T('stat');
+NU(9,'The ages of 73 students: 14 → 5, 15 → 9, 16 → 13, 17 → 11, 18 → 12, 19 → 15, 20 → 8. Find Σfx.',[['Σfx','1261','',9,1]],'fx: 70, 135, 208, 187, 216, 285, 160. Σfx = <b>1 261</b> (and Σf = 73).');
+NU(1,'Ages of 73 students: 14 → 5, 15 → 9, 16 → 13, 17 → 11, 18 → 12, 19 → 15, 20 → 8. Find the mode age.',[['Mode','19','years',1,0.01]],'The highest frequency is 15, at age <b>19</b>.');
+NU(3,'Ages of 73 students: 14 → 5, 15 → 9, 16 → 13, 17 → 11, 18 → 12, 19 → 15, 20 → 8. Find the median age.',[['Median','17','years',3,0.01]],'The 37th value is the median. Cumulative frequencies: 5, 14, 27, 38. The 37th is in the group 17: <b>17 years</b>.');
+NU(2,'Using Σfx = 1261 and Σf = 73, calculate the mean age to two decimal places.',[['Mean','17.27','years',2,0.02]],'1261 ÷ 73 = <b>17.27 years</b>.');
+T('coord');
+NU(4,'Find the equation of the line with gradient 5 passing through the point (1, 9). Write it as y = mx + c and give c.',[['c','4','',4,0.01]],'y − 9 = 5(x − 1), so y = 5x + 4. The equation is <b>y = 5x + 4</b>, so c = 4.');
+NU(2,'Vectors a = (−5, 12), b = (3, 6) and c = (−4, −2). Find a + b − c.',[['x component','2','',1,0.01],['y component','20','',1,0.01]],'(−5 + 3 + 4, 12 + 6 + 2) = <b>(2, 20)</b>.');
+NU(3,'Find the modulus of the vector a = (−5, 12).',[['|a|','13','',3,0.01]],'|a| = √(25 + 144) = √169 = <b>13</b>.');
+OP(3,'K(4, 7), L(2, 3) and M(4, −1) are three vertices of a rhombus KLMN. Use vectors to prove that triangle KLM is isosceles.',['kl|lm','(-2|−2|2','equal|same|√20|20|isosceles'],'KL = (2 − 4, 3 − 7) = (−2, −4) and LM = (4 − 2, −1 − 3) = (2, −4). |KL| = √(4 + 16) = √20 and |LM| = √(4 + 16) = √20. Two sides are equal, so KLM is isosceles.',1);
+NU(2,'K(4, 7), L(2, 3) and M(4, −1) are three vertices of a rhombus KLMN. Find the coordinates of N.',[['N x','6','',1,0.01],['N y','3','',1,0.01]],'In a rhombus the diagonals bisect each other, so N = K + M − L = (4 + 4 − 2, 7 − 1 − 3) = <b>(6, 3)</b>.');
+OP(3,'Show that the points P(−3, −2), Q(3, 1) and R(5, 2) are collinear.',['pq|qr|vector','(6|6,3|6 ,','3|2,1|parallel|multiple|collinear'],'PQ = (6, 3) and QR = (2, 1). PQ = 3QR, so the vectors are parallel and share the point Q. The points are collinear.',1);
+NU(2,'Vectors s = (7, 4) and t = (21, r) are parallel. Find r.',[['r','12','',2,0.01]],'t = 3s since 21 = 3 × 7, so r = 3 × 4 = <b>12</b>.');
+NU(3,'Triangle STV has S(0, 2), T(0, 5) and V(0, 3). It is rotated about the origin through −90° (clockwise). Give the coordinates of S″.',[['S″ x','2','',1.5,0.01],['S″ y','0','',1.5,0.01]],'A −90° rotation sends (x, y) to (y, −x). S(0, 2) goes to <b>(2, 0)</b>, T(0, 5) goes to (5, 0) and V(0, 3) goes to (3, 0).');
+NU(3,'Triangle STV has S(0, 2), T(0, 5) and V(0, 3). It is translated by the vector (1, 3). Give the coordinates of S‴.',[['S‴ x','1','',1.5,0.01],['S‴ y','5','',1.5,0.01]],'S‴ = (0 + 1, 2 + 3) = <b>(1, 5)</b>. T‴ = (1, 8) and V‴ = (1, 6).');
+NU(3,'Triangle STV has S(0, 2), T(0, 5) and V(0, 3). It is reflected in the y-axis. Give the coordinates of S′.',[['S′ x','0','',1.5,0.01],['S′ y','2','',1.5,0.01]],'The points lie on the y-axis, so reflecting in the y-axis leaves them unchanged: S′(0, 2), T′(0, 5), V′(0, 3).');
+/* ---------- 2019 paper (scanned, read from page images) ---------- */
+T('num');
+OP(3,'Simplify 2/(√3 + 2) + √5/(√3 − 2).',['4|2√3|2√3','√15|2√5|√5'],'Rationalise each part. 2/(√3 + 2) × (√3 − 2)/(√3 − 2) = 2(√3 − 2)/(3 − 4) = 4 − 2√3. √5/(√3 − 2) × (√3 + 2)/(√3 + 2) = √5(√3 + 2)/(3 − 4) = −√15 − 2√5. The sum is <b>4 − 2√3 − √15 − 2√5</b>.',1);
+NU(4,'A cone has a slant height of 20 cm and a base radius of 12 cm. Find its volume. (π = 3.14, V = ⅓πr²h)',[['Volume','2411.52','cm³',4,2]],'Height h = √(20² − 12²) = √(400 − 144) = 16 cm. V = ⅓ × 3.14 × 144 × 16 = <b>2 411.52 cm³</b>.');
+NU(2,'A set A has 2⁵ (32) subsets. How many elements are in the set A?',[['Number of elements','5','',2,0.01]],'A set with n elements has 2ⁿ subsets. 2ⁿ = 2⁵, so n = <b>5</b>.');
+NU(4,'A businesswoman deposits 3 500 000 Frw in a bank for two years at a compound interest rate of 10% per year. How much will she receive after 2 years?',[['Amount','4235000','Frw',4,1]],'Year 1: 3 500 000 × 1.1 = 3 850 000. Year 2: 3 850 000 × 1.1 = <b>4 235 000 Frw</b>.');
+NU(4,'The seats for Mathematics, Physics and Biology are in the ratio 5 : 7 : 8. They are increased by 40%, 50% and 75%. What is the new ratio? Give the Mathematics part when the ratio is written in its simplest whole-number form M : P : B.',[['Mathematics part','2','',4,0.01]],'5 × 1.4 = 7, 7 × 1.5 = 10.5, 8 × 1.75 = 14. The ratio 7 : 10.5 : 14 simplifies (divide by 3.5) to <b>2 : 3 : 4</b>.');
+NU(2,'Change 703 in base 8 to base 6. Give the answer as a number (digits only).',[['Base six number','2031','',2,0.01]],'703₈ = 7 × 64 + 0 × 8 + 3 = 451. Dividing 451 by 6 repeatedly: 451 = 2 × 216 + 0 × 36 + 3 × 6 + 1, so the answer is <b>2031₆</b>.');
+NU(2,'A scooter is drawn to a scale of 1 : 20. The drawing is 3.5 cm long. What is the actual length of the scooter in cm?',[['Actual length','70','cm',2,0.1]],'3.5 × 20 = <b>70 cm</b>.');
+T('alg');
+NU(3,'Solve the simultaneous equations 3x − y = 4 and −3y + 2x = −9.',[['x','3','',1.5,0.01],['y','5','',1.5,0.01]],'From the first, y = 3x − 4. Substitute: 2x − 3(3x − 4) = −9, so 2x − 9x + 12 = −9, giving −7x = −21 and <b>x = 3</b>. Then y = 9 − 4 = <b>5</b>.');
+OP(2,'If f(x) = √(x + 1) and g(x) = 1/x², find g∘f(x).',['1/(x+1)|1/(x + 1)|1 /|x+1|x + 1'],'g(f(x)) = 1 ÷ (√(x + 1))² = <b>1/(x + 1)</b>.',1);
+OP(2,'If f(x) = √(x + 1) and g(x) = 1/x², find f∘g(x).',['√|root|sqrt','1/x|1/x²|x²|1 /'],'f(g(x)) = √(1/x² + 1) = <b>√((1 + x²)/x²)</b>.',1);
+NU(3,'Solve for x: 3^(2x) × 9^(x − 1) = 81.',[['x','1.5','',3,0.01]],'Write everything with base 3: 3^(2x) × 3^(2x − 2) = 3⁴. So 4x − 2 = 4 and <b>x = 1.5</b>.');
+NU(3,'The length of a rectangular garden is twice its width and the perimeter is 72 m. Find the width of the garden.',[['Width','12','m',1.5,0.1],['Length','24','m',1.5,0.1]],'Perimeter = 2(l + w) = 2(3w) = 6w = 72, so <b>w = 12 m</b> and <b>l = 24 m</b>.');
+NU(1,'The garden is 24 m long and 12 m wide. Find its area.',[['Area','288','m²',1,0.5]],'24 × 12 = <b>288 m²</b>.');
+NU(4,'In a right triangle the hypotenuse is 10 cm and the two other sides are y and y + 2. Solve for y.',[['y','6','cm',3,0.01]],'y² + (y + 2)² = 100, so 2y² + 4y − 96 = 0 and y² + 2y − 48 = 0, which factorises as (y + 8)(y − 6) = 0. Length is positive, so <b>y = 6</b>.');
+NU(1,'The right triangle has sides 6 cm, 8 cm and 10 cm. Find its perimeter.',[['Perimeter','24','cm',1,0.1]],'6 + 8 + 10 = <b>24 cm</b>.');
+NU(3,'The sides of a triangle are (2x + 3) cm, 3x cm and (x + 8) cm. The two marked sides, (2x + 3) cm and 3x cm, are equal. Find x.',[['x','3','',2,0.01]],'2x + 3 = 3x, so <b>x = 3</b>.');
+NU(1,'With x = 3 the sides are (2x + 3), 3x and (x + 8). What is the length of the third side (x + 8)?',[['Third side','11','cm',1,0.1]],'x + 8 = 3 + 8 = <b>11 cm</b>. The other two sides are 9 cm each.');
+NU(1,'The sides of the triangle are 9 cm, 9 cm and 11 cm. Find its perimeter.',[['Perimeter','29','cm',1,0.1]],'9 + 9 + 11 = <b>29 cm</b>.');
+NU(3,'If f(x) = 2x² + 4x − 3, find f(2a + 3). Give the coefficient of a² (f(2a + 3) = pa² + qa + r).',[['p','8','',1,0.01],['q','32','',1,0.01],['r','27','',1,0.01]],'f(2a + 3) = 2(2a + 3)² + 4(2a + 3) − 3 = 2(4a² + 12a + 9) + 8a + 12 − 3 = <b>8a² + 32a + 27</b>.');
+T('geo');
+NU(4,'In triangle BYZ, PQ is parallel to YZ. BP = 8 cm, BQ = 8 cm, QZ = 24 cm, PY = x cm and angles Y and Z are both A. Find x.',[['x','24','cm',4,0.1]],'Angles Y and Z are equal, so BY = BZ = 8 + 24 = 32 cm. BY = 8 + x = 32, so <b>x = 24 cm</b>.');
+NU(6,'Triangle ADC has a line BE parallel to CD, with E on AD. AE = 12 dm, BE = 10 dm and CD = 16 dm. AB = x dm, BC = 24 dm and ED = y dm. Find y.',[['y','7.2','dm',3,0.05],['x','40','dm',3,0.05]],'Triangles ABE and ACD are similar. BE ÷ CD = AE ÷ AD = 10 ÷ 16, so AD = 12 × 16 ÷ 10 = 19.2 and <b>y = 19.2 − 12 = 7.2 dm</b>. Also AB ÷ AC = 10 ÷ 16: x ÷ (x + 24) = 10 ÷ 16, so 16x = 10x + 240 and <b>x = 40 dm</b>.');
+T('sets');
+NU(2,'All 1 200 students of a school learn Kinyarwanda (750) or French (600) or both. How many learn both languages?',[['Both languages','150','',2,0.01]],'(750 − x) + x + (600 − x) = 1200, so 1350 − x = 1200 and <b>x = 150</b>.');
+NU(1,'1 200 students: 750 learn Kinyarwanda, 600 learn French and 150 learn both. How many learn Kinyarwanda only?',[['Kinyarwanda only','600','',1,0.01]],'750 − 150 = <b>600</b>.');
+NU(1,'1 200 students: 750 learn Kinyarwanda, 600 learn French and 150 learn both. How many learn French only?',[['French only','450','',1,0.01]],'600 − 150 = <b>450</b>.');
+NU(2,'Out of 34 students, 20 did the Kinyarwanda test and 18 did French. The number who did both tests is twice the number who did neither. How many did both tests?',[['Both tests','8','',2,0.01]],'Let neither = n and both = 2n. 20 + 18 − 2n + n = 34, so 38 − n = 34, n = 4 and both = <b>8</b>.');
+NU(2,'Out of 34 students, 20 did Kinyarwanda, 18 did French, 8 did both. How many did neither test?',[['Neither','4','',2,0.01]],'Neither = 8 ÷ 2 = <b>4</b>. Check: 12 + 10 + 8 + 4 = 34.');
+NU(2,'Out of 34 students, 12 did only Kinyarwanda, 10 did only French, 8 did both and 4 did neither. How many did only one test?',[['Only one test','22','',2,0.01]],'12 + 10 = <b>22</b>.');
+T('coord');
+NU(1,'Vectors a = (6, 8), b = (1, 2) and c = (2, −3). Find 2(a + b − c).',[['x component','10','',0.5,0.01],['y component','26','',0.5,0.01]],'a + b − c = (6 + 1 − 2, 8 + 2 + 3) = (5, 13). Twice it is <b>(10, 26)</b>.');
+NU(3,'Vectors a = (6, 8) and b = (1, 2). Find |a| + |b| to two decimal places.',[['|a| + |b|','12.24','',3,0.02]],'|a| = √(36 + 64) = 10. |b| = √(1 + 4) = √5 = 2.24. The sum is <b>12.24</b>.');
+NU(9,'A school had 1 200 students in 2013 and 1 500 in 2016. The population P grows as a linear function of t, the years after 2013. How many students will be enrolled in 2020?',[['Students in 2020','1900','',9,1]],'The points are (0, 1200) and (3, 1500), so the slope is 300 ÷ 3 = 100 students a year. P = 100t + 1200. In 2020, t = 7, so P = 700 + 1200 = <b>1 900</b>.');
+OP(6,'A school had 1 200 students in 2013 and 1 500 in 2016. Find the linear function that relates the population P to t, the years after 2013.',['100|p =|p=','1200|1 200|t'],'The slope is (1500 − 1200) ÷ (3 − 0) = 100, and P = 1200 when t = 0. So <b>P = 100t + 1200</b>.',2);
+NU(2,'The cost of producing x tools is C(x) = 1200x + 5500 Frw. What is the cost of 100 tools?',[['Cost of 100 tools','125500','Frw',2,1]],'C(100) = 1200 × 100 + 5500 = <b>125 500 Frw</b>.');
+NU(2,'C(x) = 1200x + 5500 Frw. What is the cost of 101 tools?',[['Cost of 101 tools','126700','Frw',2,1]],'C(101) = 1200 × 101 + 5500 = <b>126 700 Frw</b>.');
+NU(3,'C(x) = 1200x + 5500. Find the difference between the cost of 101 tools and the cost of 100 tools.',[['Difference','1200','Frw',3,1]],'126 700 − 125 500 = <b>1 200 Frw</b>.');
+NU(2,'Find the slope of the graph of C(x) = 1200x + 5500.',[['Slope','1200','',2,0.01]],'In y = mx + c the slope is m = <b>1 200</b>.');
+OP(3,'Interpret the slope of the graph of C(x) = 1200x + 5500.',['each|every|one|extra|additional|per|increase','1200|1 200|cost|tool'],'Each extra tool produced increases the cost by 1 200 Frw (the cost of making one more tool).',1);
+NU(2,'Given the points A(−1, 3) and B(−2, 5), calculate the slope of the line through A and B.',[['Slope','-2','',2,0.01]],'m = (5 − 3) ÷ (−2 + 1) = 2 ÷ (−1) = <b>−2</b>.');
+NU(4,'Find the equation of the line through A(−1, 3) and B(−2, 5). Write it as y = mx + c and give c.',[['c','1','',4,0.01]],'y − 3 = −2(x + 1), so y = −2x + 1. The equation is <b>y = −2x + 1</b>, so c = 1.');
+NU(4,'A(5, 2), B(3, −1) and C(7, −3) are three points. Find the vector BA.',[['BA x','2','',2,0.01],['BA y','3','',2,0.01]],'BA = A − B = (5 − 3, 2 + 1) = <b>(2, 3)</b>.');
+NU(2,'A(5, 2), B(3, −1) and C(7, −3) are three points. Find the vector BC.',[['BC x','4','',1,0.01],['BC y','-2','',1,0.01]],'BC = C − B = (7 − 3, −3 + 1) = <b>(4, −2)</b>.');
+OP(3,'BA = (2, 3) and BC = (4, −2). Are BA and BC orthogonal? Explain your answer.',['not|no','scalar|dot|product|8|6|2|zero|0'],'No. Two vectors are orthogonal only if their scalar product is zero. BA · BC = 2 × 4 + 3 × (−2) = 8 − 6 = 2, which is not 0, so they are not orthogonal.',1);
+
+const WORDS=[];const _wc={};
+function W(tp,w,m,ex,ic,al){_wc[tp]=(_wc[tp]||0)+1;WORDS.push({id:'mw-'+tp+'-'+_wc[tp],tp,w,m,ex,ic:ic||'',al:al||[],rw:''});}
+W('sets','subset','A set whose members all belong to another set.','{1, 2} is a subset of {1, 2, 3}.','🧺');
+W('sets','union','All the elements that are in A or in B or in both.','A ∪ B','➕');
+W('sets','intersection','The elements that are in both A and B.','A ∩ B','✖️');
+W('num','rationalise','Remove a square root from the denominator of a fraction.','1/√2 = √2/2','🧮');
+W('num','base','The number a place-value system is built on.','101 in base 2 is 5 in base 10.','🔢');
+W('alg','polynomial','An expression with several terms such as 2x³ − 5x² + 7x + 6.','P(x) = x² − 4','📈');
+W('alg','factor','An expression that divides another exactly.','(x − 2) is a factor of x² − 4.','🧩');
+W('alg','function','A rule that gives exactly one output for each input.','f(x) = 5x','⚙️');
+W('geo','tangent','A line that touches a circle at one point.','A tangent is perpendicular to the radius.','⭕');
+W('geo','similar triangles','Triangles with the same angles and sides in proportion.','A line parallel to one side makes a similar triangle.','🔺');
+W('coord','gradient','How steep a line is: change in y divided by change in x.','From (0, 1) to (2, 5) the gradient is 2.','📐',['slope']);
+W('coord','translation','A slide of a shape by a vector.','Translate by (3, 2): move 3 right and 2 up.','➡️');
+W('coord','reflection','A flip of a shape in a mirror line.','Reflecting in the x-axis changes the sign of y.','🪞');
+W('coord','vector','A quantity with size and direction, written as a column.','(3, 4) has modulus 5.','↗️');
+W('stat','mean','The sum of the values divided by how many there are.','The mean of 2, 4, 6 is 4.','📊');
+W('stat','median','The middle value when the data are in order.','The median of 1, 3, 9 is 3.','📍');
+W('stat','mode','The value that occurs most often.','The mode of 2, 3, 3, 4 is 3.','🏆');
+W('fin','compound interest','Interest added to the amount each year so that it earns interest too.','10 000 at 10% for 2 years gives 12 100.','💰');
+W('fin','simple interest','Interest worked out only on the original amount: I = PRT/100.','1 000 at 10% for 2 years earns 200.','🪙');
+
+const LESSONS={
+sets:[{t:'Sets and Venn diagrams',b:['n(A ∪ B) = n(A) + n(B) − n(A ∩ B).','Draw the overlap first, then fill in the parts that belong to only one set.','Check that all parts of the diagram add up to the total.']}],
+num:[{t:'Numbers, surds and bases',b:['Rationalise: multiply top and bottom by the conjugate, for example (√5 − √3).','Convert to base 10 first, then divide repeatedly by the new base.','Percentage increase: multiply by 1 + rate (80% increase is × 1.8).']}],
+alg:[{t:'Algebra, equations and polynomials',b:['Factor theorem: if P(a) = 0 then (x − a) is a factor.','Elimination: make the coefficients of one letter equal, then add or subtract.','Functions: f∘g(x) means put g(x) into f.','Quadratic: x = (−b ± √(b² − 4ac)) ÷ 2a.']}],
+geo:[{t:'Geometry and mensuration',b:['Pythagoras: a² + b² = c².','Cylinder: curved surface 2πrh, volume πr²h. Cone: V = ⅓πr²h.','A line parallel to one side of a triangle gives similar triangles.','Tangents from one point are equal; the angle between a tangent and a chord equals the angle in the alternate segment.']}],
+coord:[{t:'Coordinates, vectors and transformations',b:['Gradient m = (y₂ − y₁) ÷ (x₂ − x₁). Line: y − y₁ = m(x − x₁).','Reflection in the x-axis: (x, y) → (x, −y). In the y-axis: (x, y) → (−x, y).','Rotation of −90° about the origin: (x, y) → (y, −x).','Two vectors are orthogonal when their scalar product is zero.']}],
+stat:[{t:'Statistics and probability',b:['Mean = Σfx ÷ Σf. The median is the middle value; the mode has the highest frequency.','Mutually exclusive events: P(A or B) = P(A) + P(B).','Independent events: P(A and B) = P(A) × P(B).']}],
+fin:[{t:'Money and interest',b:['Simple interest I = P × R × T ÷ 100.','Compound interest: multiply by (1 + rate) each year.']}]
+};
+const MASTER={
+sets:[{k:'🌍 See it',em:'🧺🎽⚽',t:'Sets in a school',b:['Some students play football, some play volleyball, some play both.','A Venn diagram shows who is in each group.']},{k:'🔮 Think',t:'Count the overlap',pred:{q:'20 like tea, 15 like milk, 8 like both. How many like at least one?',a:'20 + 15 − 8 = 27.'}}],
+num:[{k:'🌍 See it',em:'🧮🔢💯',t:'Numbers everywhere',b:['Market prices use percentages and money.','Computers use base 2.']},{k:'🔮 Think',t:'Percent change',pred:{q:'A price goes up 10% and then up 10% again. Is the total rise 20%?',a:'No, it is 21%, because 1.1 × 1.1 = 1.21.'}}],
+alg:[{k:'🌍 See it',em:'🧩⚖️📈',t:'Balancing an equation',b:['An equation is a balance: do the same to both sides.','Functions are machines: input, rule, output.']},{k:'🔮 Think',t:'Find a factor',pred:{q:'P(3) = 0 for a polynomial P. What does that tell you?',a:'(x − 3) is a factor of P(x).'}}],
+geo:[{k:'🌍 See it',em:'📐🏗️⭕',t:'Shapes around us',b:['Builders use Pythagoras to make square corners.','Tins and tanks are cylinders.']},{k:'🔮 Think',t:'Similar triangles',pred:{q:'Why does a line parallel to the base of a triangle make a smaller similar triangle?',a:'The angles are the same, so the sides are in proportion.'}}],
+coord:[{k:'🌍 See it',em:'🗺️↗️🪞',t:'Maps and moves',b:['A map uses coordinates to say where things are.','A vector tells you how far and which way to move.']},{k:'🔮 Think',t:'Reflect it',pred:{q:'Where does (3, 4) go when reflected in the x-axis?',a:'To (3, −4).'}}],
+stat:[{k:'🌍 See it',em:'📊🎲📋',t:'Data tells a story',b:['Class marks, ages and prices are data.','The mean, median and mode give three ways to describe the middle.']},{k:'🔮 Think',t:'Which average?',pred:{q:'Most people earn 300 000 Frw but one earns 10 million. Is the mean a fair picture?',a:'No, the one large value pulls the mean up. The median or mode is fairer.'}}],
+fin:[{k:'🌍 See it',em:'💰🏦📈',t:'Saving and borrowing',b:['A bank pays you interest on your savings.','Compound interest grows faster than simple interest.']},{k:'🔮 Think',t:'Which is better?',pred:{q:'Is 10% compound interest for 2 years more than 20% simple interest over the same time on the same sum?',a:'Compound gives 21% and simple gives 20%, so compound is a little more.'}}]
+};
+PACKS.m3={bank:BANK,words:WORDS,lessons:LESSONS,figs:FIGS,master:MASTER};
+})();
+(function(){
 /* ===== PHYSICS (SENIOR 3) QUESTION BANK: built from the Ordinary Level Physics national exams 2019, 2023, 2024 and 2025. No marking guides were available, so every answer was worked out by the app builder and must be confirmed by a teacher (flag: rv:1). ===== */
 const BANK=[]; let CUR='meas'; const _cnt={};
 function T(t){CUR=t;}
@@ -6125,6 +6356,25 @@ const SUBCFG={
    ['light',2],['elec',2],['heat',2],['fluid',2],['heat',2],['light',2],
    ['mot',2],['mot',2],['fluid',2]],
   full2(used){return s3Full2(this,used);}}
+ ,m3:{id:'m3',name:'Maths Champions S3',short:'MATH S3',full:'Mathematics (Senior 3)',upper:'MATHEMATICS',code:'S3 MATH',year:2024,ic:'➗',lvl:'S3',fmin:180,fq:26,nA:17,
+  desc:'Practise <b>Mathematics</b> for the Senior 3 (Ordinary Level) national exam: sets, numbers and surds, algebra and polynomials, geometry, coordinates and vectors, statistics and money, from the 2017, 2019, 2023 and 2024 past papers.',
+  rwdesc:"Witoze Imibare (Mathematics) witegura ikizamini cya Leta cya S3.",
+  fullD:'full paper from the past papers, three hours',
+  fullNote:'This paper follows the Ordinary Level national exam: Section A, Section B and Section C, three hours. In the real exam you choose three questions in Section B. Here you answer every question. All questions come from the 2017, 2019, 2023 and 2024 past papers. No marking guide was available for these papers, so the model answers were worked out by the app and a teacher should confirm them. Questions that need a drawing or a graph are not included.',
+  instr:'This paper has <b>three sections</b>. Use only a blue or black pen. Calculators and mathematical instruments may be used.',
+  short10:{sets:'Sets',num:'Numbers',alg:'Algebra',geo:'Geometry',coord:'Coordinates',stat:'Statistics',fin:'Money'},
+  topics:[
+   {id:'sets',ic:'🧺',en:'Sets and Venn diagrams',rw:"Ibyiciro n'ibishushanyo bya Venn",c:'#6d28d9'},
+   {id:'num',ic:'🔢',en:'Numbers, surds, bases and percentages',rw:"Imibare, ibisobanuro n'ijanisha",c:'#b45309'},
+   {id:'alg',ic:'📈',en:'Algebra, equations, polynomials and functions',rw:"Algebra, ingereranyo n'imikorere",c:'#15803d'},
+   {id:'geo',ic:'📐',en:'Geometry and mensuration',rw:"Ibishushanyo n'ibipimo",c:'#0891b2'},
+   {id:'coord',ic:'🗺️',en:'Coordinates, vectors and transformations',rw:"Ibipimo, vekiteri n'ihinduka",c:'#dc2626'},
+   {id:'stat',ic:'📊',en:'Statistics and probability',rw:"Statistike n'amahirwe",c:'#2563eb'},
+   {id:'fin',ic:'💰',en:'Money, interest and finance',rw:"Amafaranga n'inyungu",c:'#0f766e'}],
+  blue:[['num',3],['alg',3],['alg',4],['geo',3],['geo',4],['stat',2],['fin',3],['num',4],['sets',4],['alg',2],['coord',2],['coord',3],['stat',3],['geo',2],['alg',3],['num',2],['coord',4],
+   ['alg',5],['stat',3],['sets',2],['fin',4],['coord',6],['geo',3],
+   ['stat',2],['alg',4],['coord',2]],
+  full2(used){return s3Full2(this,used);}}
 };
 function s3Full2(c,used){const qs=[],secs={};c.blue.forEach(([tp,mk],i)=>{if(i===0)secs[0]='SECTION A: Attempt ALL questions (55 marks)';if(i===c.nA)secs[qs.length]='SECTION B: Structured questions (30 marks)';if(i===c.nA+6)secs[qs.length]='SECTION C: Longer questions (15 marks)';const q=pickFrom(tp,mk,used);if(q)qs.push(q);});qs.secs=secs;return qs;}
 let TOPICS,TP,BLUE,SHORT,EXW,BYTP,BANK,WORDS,LESSONS,PASS={},MASTER={};
@@ -6241,7 +6491,8 @@ const SUBJECTS=[
  {id:'srs',name:'Social and Religious Studies Champions',full:'Social and Religious Studies',ic:'🌍',cl:'sjs'},
  {id:'chem',name:'Chemistry Champions',full:'Chemistry',ic:'⚗️',cl:'sjc',lv:'S3'},
  {id:'bio',name:'Biology Champions',full:'Biology and Health Sciences',ic:'🧬',cl:'sjb',lv:'S3'},
- {id:'phy3',name:'Physics Champions',full:'Physics (Senior 3)',ic:'⚡',cl:'sjc',lv:'S3'}];
+ {id:'phy3',name:'Physics Champions',full:'Physics (Senior 3)',ic:'⚡',cl:'sjc',lv:'S3'},
+ {id:'m3',name:'Maths Champions S3',full:'Mathematics (Senior 3)',ic:'➗',cl:'sjb',lv:'S3'}];
 function subjLv(id){const x=SUBJECTS.find(s=>s.id===id);return x&&x.lv||'P6';}
 function lvText(id){return subjLv(id)==='S3'?'S3':'P6';}
 function subjAllowed(id){const p=typeof P==='function'?P():null;if(!p||!p.cls||typeof lvInfo!=='function')return true;if((p.disabledSubjs||[]).includes(id))return false;const g=gset(p.cls);if((g.disabledSubjs||[]).includes(id))return false;const v=lvInfo(p).v;return subjLv(id)==='S3'?v.some(x=>x[0]==='S'):true;}
