@@ -10872,6 +10872,8 @@ S.cur=null;SCREEN='subjects';
 S.profiles.forEach(p=>{if(p.photo&&!p.photoStatus)p.photoStatus='pending';});cleanWall();
 render();
 if(cloudOn())cDir(true);
+/* one-time clean-up (21 Dec 2026): students were removed online, so remove the old copies kept on this device */
+try{if(!localStorage.getItem('slr_purge_20261221')){const n=S.profiles.length;S.profiles=S.profiles.filter(p=>!p.cl);if(S.profiles.length!==n){if(S.cur&&!S.profiles.some(p=>p.id===S.cur))S.cur=null;save();}localStorage.setItem('slr_purge_20261221','1');}}catch(e){}
 recoveryCheck();joinLink();(function(){const u=()=>{const e=document.getElementById('offl');if(e)e.style.display=navigator.onLine?'none':'block';};window.addEventListener('online',u);window.addEventListener('offline',u);u();})();
 try{featLoad();}catch(e){}
 </script>
