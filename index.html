@@ -7930,7 +7930,10 @@ function sha256(ascii){function rr(v,a){return(v>>>a)|(v<<(32-a));}
 function hpw(salt,pw){return sha256(unescape(encodeURIComponent(salt+'|'+pw)));}
 function accts(){const t=TD();return t.accounts||(t.accounts=[]);}
 function nuser(u){return String(u||'').trim().toLowerCase();}
-function TU(){return TUN?accts().find(a=>a.id===TUN):null;}
+function TUR(){return TUN?accts().find(a=>a.id===TUN):null;}
+const _TUP=new WeakMap();
+/* a teacher who shares another teacher's class works as that class: id and class name are the owner's */
+function TU(){const a=TUR();if(!a||!a.co||a.co.st!=='approved')return a;let p=_TUP.get(a);if(!p){p=new Proxy(a,{get(t,k){if(k==='id')return t.co.id;if(k==='cls')return t.co.cls;if(k==='ownId')return t.id;return t[k];}});_TUP.set(a,p);}return p;}
 function rsalt(){return Math.random().toString(36).slice(2,12)+Date.now().toString(36);}
 /* SCHOOL REGISTRATION (planned for the future): when set to true, the first account creates a school code
    and every other teacher must enter that code to register. For now, parents/teachers register on their own. */
@@ -7993,7 +7996,7 @@ async function doLogin(){const u=$('lu').value,p=$('lp').value;const a=localAcct
  if(a&&hpw(a.salt,p)===a.hash){loginAs(a);if(cloudOn())tGoOnline(a,p).catch(e=>{CERR=isNetErr(e)?'offline':'login';updCloudTag();});return;}
  if(!cloudOn()){$('lgerr').textContent='Wrong email or password. Try again.';$('lp').value='';$('lp').focus();return;}
  busy(true,'Logging in...');
- try{await cSignIn(u,p);const rows=await cfetch('/rest/v1/teachers?select=id,username,cls,name,school,acct,data,data_upd,status',{},true);const t=rows&&rows[0];busy(false);
+ try{await cSignIn(u,p);const rows=await cfetch('/rest/v1/teachers?select=id,username,cls,name,school,acct,data,data_upd,status&auth_uid=eq.'+encodeURIComponent((CS.sess&&CS.sess.uid)||''),{},true);const t=rows&&rows[0];busy(false);
   if(!t){CS.sess=null;csave();$('lgerr').textContent='This account has no class online. Register again.';return;}
   const ac=t.acct||{};const salt=rsalt();let b=accts().find(x=>x.id===t.id);if(!b){b={id:t.id};accts().push(b);}
   Object.assign(b,{name:t.name,school:t.school,cls:t.cls,user:t.username,salt,hash:hpw(salt,p),q:ac.q||QS[0],asalt:ac.asalt||'',ahash:ac.ahash||'',role:ac.role||'teacher',created:ac.created||today(),gset:ac.gset||b.gset,mset:ac.mset||b.mset,last:'',upd:0,cupd:0,pwd:Date.now(),cloud:1,cdu:0,csig:''});delete b.remote;
@@ -8107,22 +8110,40 @@ function missedByClass(R){const c={};R.forEach(r=>(r.wrongIds||[]).forEach(id=>c
 function assignMissed(){const mm=missedByClass(classRecs()).slice(0,10);if(!mm.length)return;const ids=mm.map(m=>m.q.id);
  mkAsg({title:'Questions the class often gets wrong',topics:[...new Set(mm.map(m=>m.q.tp))],qids:ids,n:ids.length,to:'all'});toast('📌 '+ids.length+' questions assigned to the whole class.',3200);render();}
 /* ============== TEACHER: ACCOUNT ============== */
-function vTAccount(){const me=TU();const A=localAccts();const admin=me.role==='admin';
+function vTAccount(){const me=TUR();const A=localAccts();const admin=me.role==='admin';
  return `<div class="card"><h2 style="margin-top:0">My details</h2><p class="muted" style="font-size:14px;margin-top:0">Your email: <b>${esc(me.user)}</b>. Write your name, school and class name here.</p>
  <label class="lf"><span>Full name</span><input type="text" id="mn" value="${esc(me.name)}" maxlength="50"></label>
  <label class="lf"><span>⭐ Nickname (students see this when they join; you can change it any time)</span><input type="text" id="mnick" value="${esc(tnick(me)===me.name&&!(me.gset&&me.gset.nick)?'':tnick(me))}" maxlength="20" placeholder="For example: Teacher Amani"></label>
  <div class="frm" style="margin:0"><label class="lf"><span>School</span><input type="text" id="ms" value="${esc(me.school||'')}" maxlength="60"></label>
- <label class="lf"><span>Class name (students pick it to join)</span><input type="text" id="mc" value="${esc(me.cls||'')}" maxlength="20" style="text-transform:uppercase"></label></div>
+ <label class="lf"><span>Class name (students pick it to join)${me.ownId?' (shared class, only the first teacher can change it)':''}</span><input type="text" id="mc" value="${esc(me.cls||'')}" maxlength="20" style="text-transform:uppercase"${me.ownId?' disabled':''}></label></div>
  <p><button class="btn small" onclick="saveMe()">Save my details</button></p>
  <h3>Change my password</h3><div class="frm" style="margin:0">${pwfld('cp0','Current password')}${pwfld('cp1','New password')}${pwfld('cp2','Repeat new password')}</div>
  <p><button class="btn small" onclick="changePw()">Change password</button></p></div>
+ ${coCard(me)}
  ${SCHOOL_CODE_REQUIRED?'':`<div class="card"><h2 style="margin-top:0">🏫 School registration</h2><p class="muted" style="font-size:15px;margin:0">Parents/teachers can register on their own for now. In a later version, each school will register and receive a school code that teachers enter to sign up.</p></div>`}
  ${!SCHOOL_CODE_REQUIRED?'':`<div class="card"><h2 style="margin-top:0">🔐 School code</h2><p class="muted" style="font-size:15px">New teachers need the school code to register. Keep it away from students.${TD().code?'':' <b class="no">No school code yet. Create one now.</b>'}</p>
  ${admin||!TD().code?`<div class="frm" style="margin:0">${pwfld('sk1','New school code (at least 4 characters)')}${pwfld('sk2','Repeat the school code')}</div><p><button class="btn small" onclick="setCode()">Save school code</button></p>`:'<p class="muted">Only the first teacher can change the school code.</p>'}</div>`}
  <div class="card"><h2 style="margin-top:0">Teachers and classes on this computer (${A.length})</h2>
  <table class="tt"><tr><th>Parent/Teacher</th><th>Class</th><th>Students</th><th>Email</th><th>Last log in</th><th></th></tr>${A.map(a=>`<tr><td>${esc(a.name)}${a.role==='admin'?' <span class="tag tg3">first teacher</span>':''}${a.id===me.id?' <span class="tag tg0">you</span>':''}</td><td><b>${esc(a.cls||'-')}</b></td><td>${seatCount(a.id)} / ${MAXC}</td><td>${esc(a.user)}</td><td>${a.last||'-'}</td><td>${admin&&a.id!==me.id?`<button class="btn small ghost" onclick="delAcct('${a.id}')">Remove</button>`:''}</td></tr>`).join('')}</table>
  <p class="muted" style="font-size:14px">${cloudOn()?'Your account and class are saved online, so you can log in with the same username and password on any computer or phone.':'Teacher accounts and classes are copied to student computers inside the class file, so you can log in with the same username and password on every computer.'}</p></div>`;}
-function saveMe(){const me=TU();const c=$('mc').value.trim().toUpperCase();const ce=clsOk(c,me.id);if(ce){toast(ce,3500);return;}
+function coCard(me){if(!cloudOn())return '';
+ const cos=me.cos||[];
+ if(me.co){const st=me.co.st;return `<div class="card"><h2 style="margin-top:0">🤝 Shared class</h2>${st==='approved'?`<p>You share the class <b>${esc(me.co.cls)}</b> with <b>${esc(me.co.name||'the first teacher')}</b>. You both see the same students, results, assignments and worksheets, and you can both admit students and mark.</p>`:`<p class="notice">⏳ Waiting for <b>${esc(me.co.name||'the teacher')}</b> (class <b>${esc(me.co.cls)}</b>) to approve you. They will see your request in My account.</p>`}<p><button class="btn small ghost" onclick="coLeave()">${st==='approved'?'Stop sharing this class':'Cancel the request'}</button></p></div>`;}
+ const list=cos.length?`<div style="margin-bottom:10px">${cos.map(c=>`<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0"><span><b>${esc(c.name)}</b> <span class="muted">${esc(c.user)}</span> ${c.status==='approved'?'<span class="tag tg3">sharing your class</span>':'<span class="tag tg2">waiting for you</span>'}</span>${c.status==='approved'?'':`<button class="btn small gold" onclick="coDecide('${c.id}',true)">✅ Approve</button>`}<button class="btn small ghost" onclick="coDecide('${c.id}',false)">${c.status==='approved'?'Remove':'Refuse'}</button></div>`).join('')}</div>`:'';
+ return `<div class="card"><h2 style="margin-top:0">🤝 Share a class</h2>${list}<p class="muted" style="font-size:15px;margin-top:0">${cos.length?'Another teacher can also join your class by writing its name below on their side. ':''}To work together with another teacher on <b>their</b> class, write that class name. They approve you, then you both see the same students and results. You can do this only while you have no students of your own.</p>
+ <div class="row" style="gap:8px;flex-wrap:wrap"><input type="text" id="cjn" maxlength="20" placeholder="Class name of the other teacher" style="text-transform:uppercase;flex:1;min-width:200px"><button class="btn small gold" onclick="coJoin()">🤝 Ask to share</button></div></div>`;}
+async function coJoin(){const me=TUR();if(!tCloudReady()){toast('Connect online first. You need internet to share a class.',4000);return;}const c=($('cjn').value||'').trim();if(!c){toast('Write the class name of the other teacher.');return;}
+ busy(true,'Sending your request...');try{const r=await rpc('join_class',{p_cls:c},true);busy(false);
+  if(!r||r.error){toast({not_found:'No class with this name was found. Check the spelling with the other teacher.',has_students:'You already have students in your own class. Remove them first.',has_co:'Another teacher already shares your class.',no_account:'Your account is not online yet.'}[r&&r.error]||'Could not send the request.',5500);return;}
+  me.co={id:r.owner.id,cls:r.owner.cls,name:r.owner.name,st:'pending'};save();render();toast('📨 Request sent to '+esc(r.owner.name||'the teacher')+'. Wait for their approval.',5000);}
+ catch(e){busy(false);toast(cloudMsg(e),4500);}}
+async function coLeave(){const me=TUR();if(!confirm(me.co&&me.co.st==='approved'?'Stop sharing this class? You will no longer see its students.':'Cancel your request?'))return;
+ busy(true,'Saving...');try{await rpc('leave_class',{},true);busy(false);const old=me.co;delete me.co;if(old)S.profiles=S.profiles.filter(p=>p.cls!==old.id);me.cdu=0;me.csig=sigOf(classData(me));save();render();toast('Done.');tSync();}
+ catch(e){busy(false);toast(cloudMsg(e),4500);}}
+async function coDecide(id,ok){if(!ok&&!confirm('Remove this teacher from your class?'))return;busy(true,'Saving...');
+ try{const r=await rpc('co_decide',{p_id:id,p_ok:!!ok},true);busy(false);if(r&&r.error){toast('Could not save.',3500);return;}const me=TUR();me.cos=(me.cos||[]).map(c=>c.id===id?Object.assign({},c,{status:'approved'}):c).filter(c=>ok||c.id!==id);save();render();toast(ok?'✅ Approved. They now see your class.':'Done.');tSync();}
+ catch(e){busy(false);toast(cloudMsg(e),4500);}}
+function saveMe(){const me=TUR();const co=me.co&&me.co.st==='approved';const c=co?me.cls:$('mc').value.trim().toUpperCase();const ce=co?'':clsOk(c,me.id);if(ce){toast(ce,3500);return;}
  const nk=($('mnick')?$('mnick').value.trim().replace(/\s+/g,' '):'');if(nk&&accts().some(a=>a.id!==me.id&&norm(tnick(a))===norm(nk))){toast('The nickname "'+nk+'" is taken by another parent/teacher. Choose a different one so students and reports are clear.',5000);return;}
  me.name=$('mn').value.trim()||me.name;me.gset=Object.assign({},me.gset||{},{nick:($('mnick')?$('mnick').value.trim().replace(/\s+/g,' '):'')});me.school=$('ms').value.trim();me.cls=c;me.upd=Date.now();save();toast('Details saved.');render();}
 function changePw(){const me=TU();if(hpw(me.salt,$('cp0').value)!==me.hash){toast('The current password is not correct.');return;}const p1=$('cp1').value,p2=$('cp2').value;
@@ -8754,7 +8775,7 @@ function mergeWords(d){if(d.wordEdits){const E=wordEdits();Object.entries(d.word
  if(Array.isArray(d.customWords)){d.customWords.forEach(v=>{if(!v||!v.id)return;const ex=customWords().find(x=>x.id===v.id);if(!ex)customWords().push(v);else if((v.upd||0)>(ex.upd||0))Object.assign(ex,v);});}wordsChanged();}
 
 /* ============== REWARD GAMES (earned, controlled by the teacher) ============== */
-function gset(cid){const a=accts().find(x=>x.id===cid);return Object.assign({on:true,lock:false},a&&a.gset||{});}
+function gset(cid){const tu=TU();const a=(tu&&tu.id===cid)?tu:accts().find(x=>x.id===cid);return Object.assign({on:true,lock:false},a&&a.gset||{});}
 function pendingAsg(p){return asgs().filter(a=>asgFor(a,p)&&asgStat(a,p).st!==3);}
 function gameAccess(p){const g=gset(p.cls);if(!g.on)return{ok:false,why:'off'};if(g.lock){const pa=pendingAsg(p);if(pa.length)return{ok:false,why:'lock',pa};}if(!(p.play>0))return{ok:false,why:'none'};return{ok:true};}
 const GAMES=[['mem','🃏','Memory match','Turn the cards and match each key word with its meaning.'],['ws','🔎','Word search','Find the hidden key words in the grid.'],['bp','🎈','Balloon pop','Pop only the balloons that belong to the group. Be quick!']];
@@ -8916,7 +8937,7 @@ function musTick(){const c=MUS.ctx;while(MUS.next<c.currentTime+0.7){musBeat(MUS
 function musStart(){try{if(MUS.playing||!musInit())return;const c=MUS.ctx;if(c.state==='suspended')c.resume();MUS.playing=true;MUS.next=c.currentTime+0.15;MUS.beat=0;
  MUS.master.gain.cancelScheduledValues(c.currentTime);MUS.master.gain.setTargetAtTime(MUS_VOL,c.currentTime,1.2);MUS.timer=setInterval(musTick,150);}catch(e){}}
 function musStop(){if(!MUS.playing)return;MUS.playing=false;clearInterval(MUS.timer);try{MUS.master.gain.cancelScheduledValues(MUS.ctx.currentTime);MUS.master.gain.setTargetAtTime(0,MUS.ctx.currentTime,0.4);}catch(e){}}
-function mset(cid){const a=accts().find(x=>x.id===cid);return Object.assign({on:true,lock:false},a&&a.mset||{});}
+function mset(cid){const tu=TU();const a=(tu&&tu.id===cid)?tu:accts().find(x=>x.id===cid);return Object.assign({on:true,lock:false},a&&a.mset||{});}
 function musicAccess(p){const m=mset(p.cls);if(!m.on)return{ok:false,why:'off'};if(m.lock){const pa=pendingAsg(p);if(pa.length)return{ok:false,why:'lock',pa};}return{ok:true};}
 const MUSIC_SCREENS=['home','start','topics','progress','session','results','words','wgame','lesson','games','game','light'];
 function musicSync(){try{if(typeof musStop==='function')musStop();}catch(e){}return;const p=P();const b=$('musBtn');
@@ -9331,8 +9352,9 @@ function classData(me){const subj={};Object.keys(SUBCFG).forEach(id=>{subj[id]={
   gset:me.gset||null,mset:me.mset||null};}
 function applyClassData(c,d){if(!c||!d)return;const cls=c.id;let a=accts().find(x=>x.id===cls);
  if(!a){a={id:cls,cls:c.cls,name:c.name,school:c.school||'',remote:true};accts().push(a);}
- if(a.remote){if(d.gset)a.gset=d.gset;if(d.mset)a.mset=d.mset;}
- if(d.lv!==undefined)a.lv=d.lv;TQV++;
+ const tr=TUR();const tg=(tr&&tr.co&&tr.co.st==='approved'&&tr.co.id===cls)?tr:a;
+ if(a.remote||tg===tr){if(d.gset)tg.gset=d.gset;if(d.mset)tg.mset=d.mset;}
+ if(d.lv!==undefined)tg.lv=d.lv;TQV++;
  Object.keys(d.subj||{}).forEach(id=>{if(!SUBCFG[id])return;const x=d.subj[id]||{};
   withSubj(id,()=>{S.assigns=asgs().filter(q=>q.cls!==cls).concat(x.assigns||[]);S.tqs=tqs().filter(q=>q.cls!==cls).concat(x.tqs||[]);TQV++;mergeWords(x);});});
  S.reminders=rems().filter(m=>m.cls!==cls).concat(d.reminders||[]);
@@ -9380,19 +9402,28 @@ async function stuCloudGo(cid){const nm=$('cln').value.trim().replace(/\s+/g,' '
  if(p.status==='active'){S.cur=p.id;save();go('home');toast('👋 Welcome, '+esc(p.name)+'!');}else{SWID=p.id;go('swait');}}
 /* ---------- TEACHER SIDE ---------- */
 function cq(id,f){const q=TD().cq||(TD().cq={});q[id]=f===null?null:Object.assign(q[id]||{},f);save();setTimeout(()=>tSync(),50);}
-function tCloudReady(){const me=TU();return !!(me&&cloudOn()&&CS.sess&&CS.sess.tid===me.id);}
-async function tSync(){const me=TU();if(!tCloudReady()||tSync.busy)return;tSync.busy=true;let changed=false;
+function tCloudReady(){const me=TUR();return !!(me&&cloudOn()&&CS.sess&&CS.sess.tid===me.id);}
+async function tSync(){const me=TUR();if(!tCloudReady()||tSync.busy)return;tSync.busy=true;let changed=false;
  if(Date.now()-(tSync.fl||0)>60000){tSync.fl=Date.now();featLoad();}
  try{
   const st=await rpc('my_status',{},true);if(st&&st.status){if(me.appr!==st.status||!!me.owner!==!!st.owner){me.appr=st.status;me.owner=!!st.owner;changed=true;save();}}
-  const rows=await cfetch('/rest/v1/teachers?select=id,cls,name,school,acct,data,data_upd&id=eq.'+encodeURIComponent(me.id),{},true);const t=rows&&rows[0];
-  if(!t){await tCreateRow(me);}
+  /* sharing a class with another teacher */
+  try{const j=await rpc('my_join',{},true);
+   if(j&&j.co&&j.owner){const was=me.co&&me.co.st,wid=me.co&&me.co.id;me.co={id:j.owner.id,cls:j.owner.cls,name:j.owner.name,st:j.status};
+    if(j.status==='approved'&&(was!=='approved'||wid!==j.owner.id)){me.cdu=0;me.csig=sigOf(classData(TU()));}
+    if(was!==j.status){changed=true;save();}}
+   else if(me.co){const old=me.co;delete me.co;S.profiles=S.profiles.filter(p=>p.cls!==old.id);me.cdu=0;me.csig=sigOf(classData(me));changed=true;save();}
+   if(!me.co||me.co.st!=='approved'){const l=await rpc('co_list',{},true);const sg=JSON.stringify(l||[]);if(sg!==JSON.stringify(me.cos||[])){me.cos=l||[];changed=true;save();}}
+  }catch(e){if(isNetErr(e))throw e;}
+  const cm=TU(),cid=cm.id;
+  const rows=await cfetch('/rest/v1/teachers?select=id,cls,name,school,acct,data,data_upd&id=eq.'+encodeURIComponent(cid),{},true);const t=rows&&rows[0];
+  if(!t){if(cid===me.id)await tCreateRow(me);else throw {quiet:1};}
   else{
    if((me.upd||0)>(me.cupd||0)){await cfetch('/rest/v1/teachers?id=eq.'+encodeURIComponent(me.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:{name:me.name,school:me.school||'',cls:me.cls,acct:acctPublic(me)}},true);me.cupd=me.upd;changed=true;}
-   const cd=classData(me);const sig=sigOf(cd);
-   if(sig!==me.csig){if((t.data_upd||0)>(me.cdu||0)&&me.csig){applyClassData(t,t.data);me.cdu=t.data_upd;me.csig=sigOf(classData(me));changed=true;}
-    else{const du=Date.now();await cfetch('/rest/v1/teachers?id=eq.'+encodeURIComponent(me.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:{data:cd,data_upd:du}},true);me.cdu=du;me.csig=sig;}}
-   else if((t.data_upd||0)>(me.cdu||0)){applyClassData(t,t.data);me.cdu=t.data_upd;me.csig=sigOf(classData(me));changed=true;}}
+   const cd=classData(cm);const sig=sigOf(cd);
+   if(sig!==me.csig){if((t.data_upd||0)>(me.cdu||0)&&me.csig){applyClassData(t,t.data);me.cdu=t.data_upd;me.csig=sigOf(classData(cm));changed=true;}
+    else{const du=Date.now();await cfetch('/rest/v1/teachers?id=eq.'+encodeURIComponent(cid),{method:'PATCH',headers:{Prefer:'return=minimal'},body:{data:cd,data_upd:du}},true);me.cdu=du;me.csig=sig;}}
+   else if((t.data_upd||0)>(me.cdu||0)){applyClassData(t,t.data);me.cdu=t.data_upd;me.csig=sigOf(classData(cm));changed=true;}}
   /* send the teacher's decisions (admit, refuse, new photo, PIN reset, delete) */
   const q=TD().cq||{};for(const id of Object.keys(q)){const f=q[id];
    try{if(f&&f.del)await cfetch('/rest/v1/students?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}},true);
@@ -9400,11 +9431,11 @@ async function tSync(){const me=TU();if(!tCloudReady()||tSync.busy)return;tSync.
    catch(e){if(isNetErr(e))throw e;if(String(e.message).includes('class_full')){toast('The class is full online (50 students). The student was not admitted.',4500);const p=S.profiles.find(x=>x.id===id);if(p){p.status='pending';}}delete q[id];changed=true;}}
   /* get every student of my class (approved teachers only) */
   if(me.appr&&me.appr!=='approved'){CERR='';CLAST=Date.now();save();throw {quiet:1};}
-  const R=await cfetch('/rest/v1/students?select=*&cls=eq.'+encodeURIComponent(me.id),{},true)||[];const seen=new Set();
+  const R=await cfetch('/rest/v1/students?select=*&cls=eq.'+encodeURIComponent(cid),{},true)||[];const seen=new Set();
   R.forEach(r=>{seen.add(r.id);if(deletedList()[r.id])return;let p=S.profiles.find(x=>x.id===r.id);
    if(!p){p={};S.profiles.push(p);rowToProfile(r,p,true);changed=true;return;}
    const before=JSON.stringify([p.status,p.cls,p.photoStatus,!!p.photo,p.upd]);rowToProfile(r,p,false,true);if(JSON.stringify([p.status,p.cls,p.photoStatus,!!p.photo,p.upd])!==before)changed=true;});
-  const gone=S.profiles.filter(p=>p.cls===me.id&&p.cl&&!seen.has(p.id)&&!(TD().cq||{})[p.id]);
+  const gone=S.profiles.filter(p=>p.cls===cid&&p.cl&&!seen.has(p.id)&&!(TD().cq||{})[p.id]);
   if(gone.length){S.profiles=S.profiles.filter(p=>!gone.includes(p));changed=true;}
   CERR='';CLAST=Date.now();save();
  }catch(e){if(!e||!e.quiet)CERR=e&&e.nosess?'login':'offline';}
@@ -9573,7 +9604,7 @@ async function coachLogin(){const u=$('klu').value,p=$('klp').value;busy(true,'L
  try{await cSignIn(u,p);const ok=await coachAfterLogin();busy(false);if(!ok){cSignOut();$('klerr').textContent='This is not a coach account. Teachers log in on the teacher page.';}}
  catch(e){busy(false);$('klerr').textContent=isNetErr(e)?'No internet connection.':(e.status===400?'Wrong email or password.':cloudMsg(e));}}
 async function coachAfterLogin(){const me=await rpc('coach_me',{},true);if(!me||me.error)return false;
- if(!(CS.sess&&TU()&&CS.sess.tid===TU().id))TUN=false;CO.me=me;CS.sess.coach=me.id;csave();CO.tab='profile';go('coach');coachLoad(true);return true;}
+ if(!(CS.sess&&TUR()&&CS.sess.tid===TUR().id))TUN=false;CO.me=me;CS.sess.coach=me.id;csave();CO.tab='profile';go('coach');coachLoad(true);return true;}
 async function coachLoad(force){if(!coachReady()||CO.busy||(!force&&Date.now()-CO.at<15000))return;CO.busy=true;
  try{const me=await rpc('coach_me',{},true);if(me&&!me.error)CO.me=me;if(CO.me.status==='approved'){const b=await rpc('coach_board',{},true);if(b&&!b.error){CO.board=b;if(b.prices)PRICES=b.prices;}}CO.at=Date.now();}
  catch(e){if(e&&e.nosess){CO.me=null;go('clogin');}}
@@ -10194,6 +10225,7 @@ function refreshNow(){try{if(navigator.serviceWorker&&navigator.serviceWorker.ge
  refreshBell();toast('🔄 '+(S.settings.lang==='rw'?'Byavuguruwe':'Refreshed'),1800);}
 /* ---------- notifications ---------- */
 function notifs(){const o=[];
+ if(SCREEN==='teacher'&&TUR()&&(TUR().cos||[]).some(c=>c.status!=='approved')){const w=TUR().cos.filter(c=>c.status!=='approved').length;o.push({ic:'🤝',tx:w+' teacher'+(w>1?'s':'')+' asking to share your class',act:"TTAB='acct';TDET=null;go('teacher')"});}
  if(SCREEN==='teacher'&&typeof TU==='function'&&TU()){const me=TU();
   if(me.owner&&cloudOn()&&typeof ownWaiting==='function'){const w=ownWaiting();if(w)o.push({ic:'👑',tx:w+' waiting for your approval',act:"TTAB='owner';TDET=null;go('teacher')"});}
   if(me.cls){const pend=S.profiles.filter(p=>p.cls===me.id&&p.status==='pending').length;if(pend)o.push({ic:'⏳',tx:pend+' student'+(pend>1?'s':'')+' waiting to join your class',act:"TTAB='class';TDET=null;go('teacher')"});
