@@ -10346,12 +10346,15 @@ function vTStrong(r){const sg=topStrong(r);const ta=tyAcc(r);const st=QTYPES.fil
  return `<div class="card"><h2 style="margin-top:0">💪 Strengths</h2>${items.length?items.map(t=>`<div style="padding:5px 0">✅ ${t}</div>`).join(''):'<p class="muted" style="margin:0">Strengths appear here as soon as the student masters a topic (70% or more).</p>'}</div>`;}
 /* teacher: see a student's marked work (green right, red wrong, correct answer, feedback) */
 let TWK=null;
-function vTWorkCard(r){const L=(r.hist||[]).map((h,i)=>({h,i})).filter(x=>x.h.det&&x.h.det.length).reverse().slice(0,15);
+function vTWorkCard(r){const L=(r.hist||[]).map((h,i)=>({h,i})).filter(x=>(x.h.det&&x.h.det.length)||(x.h.ow&&x.h.ow.length)).reverse().slice(0,15);
  if(!L.length)return `<div class="card"><h2 style="margin-top:0">📋 Marked work</h2><p class="muted" style="margin:0">When this student finishes a practice or an assignment, you will see every answer here, marked green or red, with the correct answers and feedback. Work done before this update does not have the answers saved.</p></div>`;
  return `<div class="card"><h2 style="margin-top:0">📋 Marked work</h2><p class="muted" style="font-size:14px;margin-top:0">Tap a piece of work to see every answer the student gave.</p><div class="tw"><table class="tt"><tr><th>Date</th><th>Work</th><th>Marks</th><th>%</th><th class="noprint"></th></tr>${L.map(({h,i})=>`<tr><td>${h.date}</td><td>${esc(h.title)}</td><td>${fmtM(h.g)} / ${fmtM(h.m)}</td><td>${pcell(h.m?Math.round(h.g/h.m*100):null)}</td><td class="noprint"><button class="btn small gold" onclick="twOpen('${r.id}',${i})">👁️ View answers</button></td></tr>`).join('')}</table></div></div>`;}
 function twOpen(rid,i){TWK={rid,i,fromStu:TTAB==='stu'&&STU_ID===rid};TDET=rid;render();window.scrollTo(0,0);}
 function twRec(){if(!TWK)return null;return classRecs().find(x=>x.id===TWK.rid)||allRecs().find(x=>x.id===TWK.rid)||null;}
-function vTWork(){const r=twRec();const h=r&&(r.hist||[])[TWK.i];if(!h||!h.det){TWK=null;return vTDetail();}
+function vTOutWork(h){const back=`<button class="btn small ghost" onclick="TWK=null;render()">← Back</button>`;
+ return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">📄 ${esc(h.title)}</h2>${back}</div><p class="muted" style="margin:6px 0 10px">${h.date} · ${fmtM(h.g)} / ${fmtM(h.m)} (${h.m?Math.round(h.g/h.m*100):0}%). Work done outside the app. A green question counts towards mastered, a red one goes to not mastered.</p>
+ ${h.ow.map(x=>{const f=x.m?x.g/x.m:0;const col=f>=1?'var(--ok)':f>0?'#d9a400':'var(--bad)';const bg=f>=1?'#f1faf4':f>0?'#fffbe6':'#fff5f4';return `<div style="border-left:6px solid ${col};background:${bg};border-radius:8px;padding:8px 10px;margin:6px 0"><b>${x.n}.</b> ${esc(x.q||'')}<div style="margin-top:4px">✍️ ${esc(x.a||'(blank or unreadable)')}</div><div style="margin-top:4px"><b>${fmtM(x.g)} / ${fmtM(x.m)}</b> ${x.id?(f>=1?'<span class="tag tg3">✅ mastered progress</span>':'<span class="tag" style="background:#fde2e0;color:#b42318">🎯 not mastered yet</span>'):''}</div></div>`;}).join('')}</div>`;}
+function vTWork(){const r=twRec();const h=r&&(r.hist||[])[TWK.i];if(h&&h.ow&&!h.det)return vTOutWork(h);if(!h||!h.det){TWK=null;return vTDetail();}
  let out='';let right=0,wrong=0,partial=0,skip=0;const strip=[];
  withSubj(h.sid||S.subj,()=>{h.det.forEach((d,ix)=>{const q=BANK.find(x=>x.id===d.id)||(typeof tqs==='function'?tqs().find(x=>x.id===d.id):null);if(!q){out+=`<div class="card"><span class="muted">A question that was removed from the app.</span></div>`;return;}
   const it={q,resp:d.resp,got:d.g,final:d.g,done:true,skipped:!!d.sk,hinted:!!d.h,marked:!!d.mk};if(d.ord)it.ord=d.ord;else if(q.t==='mc'||q.t==='ms'||q.t==='or')it.ord=(q.o||q.i||[]).map((_,i)=>i);if(d.iord)it.iord=d.iord;if(d.ck)it.checks=d.ck;
@@ -12359,9 +12362,23 @@ async function qkRead(){if(!OPS.stu){toast('Choose the student first.',3000);ret
  catch(e){busy(false);OPS.wait=false;render();toast('⚠️ '+((e.body&&e.body.error)||e.message||'Could not read'),6000);}}
 function opAdj(i,d){const it=OPS.res.items[i];const base=it.mark==null?0:it.mark;it.mark=Math.max(0,Math.min(it.max||99,base+d));it.unsure=false;render();}
 function opTot(items){let g=0,m=0;items.forEach(x=>{g+=x.mark||0;m+=x.max||0;});return {g,m};}
+
+function opQLine(o,n){return ((o.paper||'').split('\n').find(l=>new RegExp('^\\s*'+n+'[.)]').test(l))||'').replace(/^\s*\d+[.)]\s*/,'').replace(/\[\s*\d+(\.\d+)?\s*marks?\s*\]/i,'').trim();}
+function opMatchQ(line){const w=norm(line).split(' ').filter(x=>x.length>3);if(w.length<2)return null;let best=null,bs=0;
+ BANK.forEach(b=>{const t=norm(String(b.q||'').replace(/<[^>]+>/g,' '));let n=0;w.forEach(x=>{if(t.includes(x))n++;});const sc=n/w.length;if(n>=2&&sc>=.7&&sc>bs){bs=sc;best=b;}});return best;}
+/* save an outside paper result into the student's own record: topics, mastered / not mastered, and marked work */
+function opRecord(r,o,items){r.sheets=r.sheets||{};const old=r.sheets[o.id];r.topic=r.topic||{};r.qr=qrOf(r);r.seen=r.seen||{};r.wrong=r.wrong||{};r.hist=r.hist||[];
+ const by={};let g=0,m=0;const ow=[];let matched=0;
+ items.forEach(it=>{const max=it.max||0,got=it.mark==null?0:it.mark;if(it.mark==null)return;const line=opQLine(o,it.n);const q=opMatchQ(line);g+=got;m+=max;
+  if(q){matched++;const f=max?got/max:0;const t=by[q.tp]||(by[q.tp]=[0,0]);t[0]+=got;t[1]+=max;r.qr[q.id]=f;if(!old)r.seen[q.id]=(r.seen[q.id]||0)+1;if(f<1)r.wrong[q.id]=1;else delete r.wrong[q.id];if(!old)qmRecord(r,{q:{id:q.id,m:max||q.m},got:f>=1?(max||q.m):0,hinted:false});}
+  ow.push({n:it.n,q:line.slice(0,220),a:String(it.student||'').slice(0,300),g:got,m:max,id:q?q.id:''});});
+ if(old){Object.keys(old.by||{}).forEach(tp=>{const t=r.topic[tp];if(t){t.g-=old.by[tp][0];t.m-=old.by[tp][1];}});r.stars=(r.stars||0)-(old.g||0);}
+ Object.keys(by).forEach(tp=>{const t=r.topic[tp]||(r.topic[tp]={g:0,m:0});t.g+=by[tp][0];t.m+=by[tp][1];});r.stars=(r.stars||0)+g;
+ r.hist=r.hist.filter(h=>h.sid!==o.id);r.hist.push({mode:'outside',sid:o.id,n:items.length,title:o.title||'Outside work',g,m,date:today(),min:0,by,ow});r.sheets[o.id]={date:today(),g,m,by};r.upd=Date.now();
+ if(typeof MODE_NAMES!=='undefined')MODE_NAMES.outside=MODE_NAMES.outside||'Work done outside';return {matched,total:items.length};}
 function opSave(){const o=opCur();if(!o||!OPS.res)return;const nm=OPS.stu?((classRecs().find(x=>x.id===OPS.stu)||{}).name||''):(($('op_nm')||{}).value||OPS.nm||'').trim();if(!nm){toast('Choose or write the student name.',3500);return;}
- const key=OPS.stu||('n:'+nm.toLowerCase());const t=opTot(OPS.res.items);o.res[key]={name:nm,sid:OPS.stu||'',items:OPS.res.items.map(x=>({n:x.n,student:x.student,mark:x.mark||0,max:x.max,note:x.note})),g:t.g,m:t.m,at:today()};save();
- OPS.ph.forEach(p=>URL.revokeObjectURL(p.url));OPS.ph=[];OPS.res=null;OPS.stu='';OPS.nm='';render();toast('💾 Saved. Next student.',2500);}
+ const key=OPS.stu||('n:'+nm.toLowerCase());const t=opTot(OPS.res.items);o.res[key]={name:nm,sid:OPS.stu||'',items:OPS.res.items.map(x=>({n:x.n,student:x.student,mark:x.mark||0,max:x.max,note:x.note})),g:t.g,m:t.m,at:today()};let rec=null;if(OPS.stu){const lv=ckLive(OPS.stu);if(lv){try{rec=opRecord(lv,o,OPS.res.items);}catch(e){console.error(e);}}}save();
+ OPS.ph.forEach(p=>URL.revokeObjectURL(p.url));OPS.ph=[];OPS.res=null;OPS.stu='';OPS.nm='';render();toast(rec?'💾 Saved in '+esc(nm)+'\'s work. '+rec.matched+' of '+rec.total+' questions counted as mastered or not mastered.':'💾 Saved. Next student.',5000);}
 async function opFlag(){const me=TU();const o=opCur();const U=(OPS.res&&OPS.res.items||[]).filter(x=>x.unsure);if(!U.length)return;let n=0;
  for(const x of U){try{await cfetch('/rest/v1/answer_reviews',{method:'POST',headers:{Prefer:'return=minimal'},body:{subj:S.subj,qid:'pp'+Date.now().toString(36)+x.n,owner:me.id,owner_name:tnick(me),question:((o.title||'Paper')+' Q'+x.n+': '+((o.paper.split('\n').find(l=>new RegExp('^\\s*'+x.n+'[.)]').test(l))||'')).slice(0,300)),qtype:'paper',teacher_answer:('Student wrote: '+(x.student||'(blank or unreadable)')).slice(0,600),app_answer:'The marking guide does not cover this, or it could not be read.',status:'flagged'},},true);n++;}catch(e){}}
  LIB.stale=true;toast(n?'📨 '+n+' question(s) sent to the admin.':'Could not send.',3500);}
