@@ -9837,7 +9837,7 @@ function assignMistakes(id){const r=allRecs().find(x=>x.id===id);mkAsg({title:'F
 function assignAllWeak(){let n=0;classRecs().forEach(r=>{const w=weakTopics(r);if(w.length){mkAsg({title:'Weak topics: '+w.map(t=>SHORT[t]).join(', '),topics:w,to:[{id:r.id,name:r.name}]});n++;}});toast('📌 Created '+n+' personal assignment(s).',3200);render();}
 function assignClassWeak(i){const t=TOPICS[i];mkAsg({title:t.en,topics:[t.id],to:'all'});toast('📌 '+t.en+' assigned to all students.',3200);render();}
 /* ============== TEACHER: ASSIGN QUESTIONS ============== */
-function newAF(){AF={title:'',lv:'',more:false,diff:false,redo:'student',topics:[],types:QTYPES.map(x=>x[0]),focus:'all',n:10,asgtype:'practice',style:'practice',min:0,target:70,due:addDays(7),dueT:'17:00',to:'all',sel:[]};}
+function newAF(){AF={title:'',lv:'',more:false,diff:false,ind:false,redo:'student',topics:[],types:QTYPES.map(x=>x[0]),focus:'all',n:10,asgtype:'practice',style:'practice',min:0,target:70,due:addDays(7),dueT:'17:00',to:'all',sel:[]};}
 function tgl(arr,v){const i=arr.indexOf(v);if(i>=0)arr.splice(i,1);else arr.push(v);}
 function poolCount(){return asgPool({topics:AF.topics,types:AF.types,lv:AF.lv}).length;}
 let AL=null;
@@ -9999,7 +9999,7 @@ function asgOk(needDue){if(!AF.topics.length){toast('Choose at least one topic.'
  if(!asgPool({topics:AF.topics,types:AF.types,lv:AF.lv}).length){toast('No questions match. Choose more topics or types, or another class.',3500);return false;}
  if(AF.to==='sel'&&!AF.sel.length){toast('Choose at least one student.');return false;}
  if(needDue){if(!AF.due||!AF.dueT){toast('Choose the due date and time.');return false;}if(dueTs(AF)<=Date.now()){toast('This deadline has already passed. Choose a later date or time.',3500);return false;}}return true;}
-async function saveAsg(mode){mode=mode||'online';if(!asgOk(mode!=='print'))return;if(AF.diff){return asgPerStudent(mode);}
+async function saveAsg(mode){mode=mode||'online';if(!asgOk(mode!=='print'))return;if(AF.ind&&AF.to==='sel')AF.diff=true;if(AF.to==='all')AF.ind=false;if(AF.diff){return asgPerStudent(mode);}
  const R=classRecs();const tps=TOPICS.map(t=>t.id).filter(t=>AF.topics.includes(t));const tys=QTYPES.map(x=>x[0]).filter(k=>AF.types.includes(k));
  const o={title:asgAuto(),topics:tps,types:tys,focus:AF.focus,n:AF.n,asgtype:AF.asgtype,style:AF.asgtype==='test'?'exam':'practice',min:AF.min,target:AF.target,due:AF.due,dueT:AF.dueT,lv:AF.lv||'',redo:AF.redo,to:AF.to==='all'?'all':AF.sel.map(id=>({id,name:(R.find(r=>r.id===id)||{}).name||''}))};
  if(mode==='print'){asgPrint();return;}
@@ -10030,9 +10030,9 @@ function vTQuick(){const base=asgBase();const lvs=CLVS.filter(l=>BANK.some(q=>lv
  <p style="margin:10px 0 4px"><b>How many questions</b></p><div class="chips">${[5,10,15,20,30,50].map(v=>chip(AF.n===v,`AF.n=${v};render()`,v)).join('')}</div>
  <p style="margin:10px 0 4px"><b>Due</b> ${due} ${dueTs(AF)<=Date.now()?'<span class="no">(already past)</span>':''}</p><div class="chips">${[['1h','In 1 hour'],['2h','In 2 hours'],['today','Today 17:00'],['tom','Tomorrow 17:00'],['week','In 1 week']].map(([k,l])=>`<button class="ochip" onclick="setDue('${k}')">${l}</button>`).join('')}</div>
  <p class="${pc?'':'no'}" style="margin:12px 0 4px"><b>${pc}</b> questions match.${AF.to==='sel'?' For '+AF.sel.length+' chosen student'+(AF.sel.length===1?'':'s')+'.':' For all my students.'} <span class="muted" style="font-size:13px">Pass mark, time limit and students: see More options below.</span></p>
-<p style="margin:10px 0 4px"><b>Who gets it?</b></p><div class="chips">${chip(AF.to==='all',"AF.to='all';render()",'👥 All my students')}${chip(AF.to==='sel',"AF.to='sel';render()",'✅ Choose students')}</div>
+<p style="margin:10px 0 4px"><b>Who gets it?</b></p><div class="chips">${chip(AF.to==='all',"AF.to='all';AF.ind=false;render()",'👥 All my students')}${chip(AF.to==='sel'&&!AF.ind,"AF.to='sel';AF.ind=false;render()",'✅ Choose students')}${chip(AF.to==='sel'&&AF.ind,"AF.to='sel';AF.ind=true;AF.diff=true;render()",'👤 Individual: each student gets their own')}</div>${AF.ind&&AF.to==='sel'?'<div class="muted" style="font-size:13px;margin-top:4px">Each ticked student gets a separate assignment with their own questions, shown only to that student. Questions are matched to each student's class level.</div>':''}
  ${AF.to==='sel'?`<div class="tgrid" style="margin-top:6px">${classRecs().map(r=>`<label class="ck ntile" style="padding:8px 10px;flex-direction:row;align-items:center"><input type="checkbox" ${AF.sel.includes(r.id)?'checked':''} onchange="tgl(AF.sel,'${r.id}');render()"> ${r.av||''} ${esc(r.name)}</label>`).join('')}</div>`:''}
- <p style="margin:10px 0 4px"><b>Same or different?</b></p><div class="chips">${chip(!AF.diff,"AF.diff=false;render()",'📄 Same questions for everyone')}${chip(AF.diff,"AF.diff=true;render()",'🎲 Different questions for each student')}</div>
+ ${AF.ind&&AF.to==='sel'?'':'<p style="margin:10px 0 4px"><b>Same or different?</b></p>'}<div class="chips" ${AF.ind&&AF.to==='sel'?'style="display:none"':''}>${chip(!AF.diff,"AF.diff=false;render()",'📄 Same questions for everyone')}${chip(AF.diff,"AF.diff=true;render()",'🎲 Different questions for each student')}</div>
  <p style="margin:10px 0 4px"><b>After they finish</b></p><div class="chips">${chip(AF.redo!=='teacher',"AF.redo='student';render()",'🔁 Students may redo their mistakes')}${chip(AF.redo==='teacher',"AF.redo='teacher';render()",'🔒 Only I assign the redo')}</div>
  <p style="margin:10px 0 4px"><b>How will the students do it?</b></p>
  <div class="grid g3 tight"><button class="btn gold" onclick="saveAsg('online')">📲 Assign online</button><button class="btn" onclick="saveAsg('work')">📝 Work on them</button><button class="btn ghost" onclick="asgPrint()">🖨️ Print</button></div>
