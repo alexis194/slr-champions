@@ -9152,7 +9152,7 @@ function vMyAsg(p){let my=asgs().filter(a=>asgFor(a,p));if(!my.length)return '';
 function asgDesc(a){const typeBadge=a.revise?'🔁 Revision':a.work?'📝 Work page (paper)':a.asgtype==='test'?'📋 Test':'📝 Practice';if(a.kind==='learn'){const sl=a.sec==='exam'?'exam lesson':a.sec==='master'?'Master the skills':'exam lesson and Master the skills';return `📖 Lesson: ${TP[a.topics[0]]?TP[a.topics[0]].ic+' '+TP[a.topics[0]].en:''} · ${sl}${(a.qids||[]).length?' · '+a.qids.length+' of your parent/teacher\'s questions, pass mark '+a.target+'%':''}${a.due?' · '+dueTxt(a):''}${a.note?' · 📝 '+esc(a.note):''}`;}if(a.kind==='words')return `🔤 Key words ${a.topics.map(t=>TP[t].ic).join(' ')} · ${a.n} words · pass mark ${a.target}%${a.due?' · '+dueTxt(a):''}`;const ty=a.types&&a.types.length&&a.types.length<QTYPES.length?' · '+a.types.map(k=>QTN[k][2]+' '+QTN[k][1]).join(', '):'';
  return `${typeBadge} · ${a.qids?'Chosen questions':a.topics.map(t=>TP[t].ic).join(' ')}${ty} · ${a.n} questions${a.focus&&a.focus!=='all'?' · '+FOCUS[a.focus].toLowerCase():''} · pass mark ${a.target}%${a.min?' · '+a.min+' min':''}${a.due?' · '+dueTxt(a):''}`;}
 function qById(id){return BANK.find(q=>q.id===id)||tqs().find(q=>q.id===id);}
-function asgPool(a){if(a.qids)return a.qids.map(qById).filter(Boolean);const ty=a.types&&a.types.length?a.types:QTYPES.map(x=>x[0]);return BANK.filter(q=>a.topics.includes(q.tp)&&ty.includes(tgrp(q.t))&&(!a.lv||lvKey(q.lv)===a.lv));}
+function asgPool(a){if(a.qids)return a.qids.map(qById).filter(Boolean);const ty=a.types&&a.types.length?a.types:QTYPES.map(x=>x[0]);let L=BANK.filter(q=>a.topics.includes(q.tp)&&ty.includes(tgrp(q.t))&&(!a.lv||lvKey(q.lv)===a.lv));if(a.nomast){try{const pp=P();if(pp){const f=L.filter(q=>!isQM(pp,q.id));if(f.length)L=f;}}catch(e){}}return L;}
 function pickPool(pool,n){const seen=(P()||{}).seen||{};const g={};pool.forEach(q=>(g[q.tp]=g[q.tp]||[]).push({q,k:(seen[q.id]||0)+Math.random()*1.6-(q.cq?1.3:0)}));Object.values(g).forEach(a=>a.sort((x,y)=>x.k-y.k));
  const keys=shuffle(Object.keys(g));const out=[];let i=0;while(out.length<n&&keys.some(k=>g[k].length)){const k=keys[i%keys.length];if(g[k].length)out.push(g[k].shift().q);i++;}
  const ord=TOPICS.map(t=>t.id);return out.sort((a,b)=>ord.indexOf(a.tp)-ord.indexOf(b.tp));}
@@ -9837,7 +9837,7 @@ function assignMistakes(id){const r=allRecs().find(x=>x.id===id);mkAsg({title:'F
 function assignAllWeak(){let n=0;classRecs().forEach(r=>{const w=weakTopics(r);if(w.length){mkAsg({title:'Weak topics: '+w.map(t=>SHORT[t]).join(', '),topics:w,to:[{id:r.id,name:r.name}]});n++;}});toast('📌 Created '+n+' personal assignment(s).',3200);render();}
 function assignClassWeak(i){const t=TOPICS[i];mkAsg({title:t.en,topics:[t.id],to:'all'});toast('📌 '+t.en+' assigned to all students.',3200);render();}
 /* ============== TEACHER: ASSIGN QUESTIONS ============== */
-function newAF(){AF={title:'',lv:'',more:false,diff:false,ind:false,redo:'student',topics:[],types:QTYPES.map(x=>x[0]),focus:'all',n:10,asgtype:'practice',style:'practice',min:0,target:70,due:addDays(7),dueT:'17:00',to:'all',sel:[]};}
+function newAF(){AF={title:'',lv:'',more:false,diff:false,ind:false,nomast:false,redo:'student',topics:[],types:QTYPES.map(x=>x[0]),focus:'all',n:10,asgtype:'practice',style:'practice',min:0,target:70,due:addDays(7),dueT:'17:00',to:'all',sel:[]};}
 function tgl(arr,v){const i=arr.indexOf(v);if(i>=0)arr.splice(i,1);else arr.push(v);}
 function poolCount(){return asgPool({topics:AF.topics,types:AF.types,lv:AF.lv}).length;}
 let AL=null;
@@ -9992,7 +9992,9 @@ function exportHeatmapExcel(){
 
 function reassignAsg(aid){const a=asgs().find(x=>x.id===aid);if(!a)return;if(!confirm('Re-assign this to the same students? Their previous results will stay, but the deadline will be extended by 7 days.'))return;a.due=addDays(7);a.dueT='17:00';save();toast('📌 Assignment deadline extended by 7 days.',3000);render();}
 function asgBase(){return BANK.filter(q=>!AF.lv||lvKey(q.lv)===AF.lv);}
-function asgPick(){const pool=asgPool({topics:AF.topics,types:AF.types,lv:AF.lv});return pickPool(pool,AF.n);}
+function asgTargets(){const all=classRecs();return AF.to==='sel'?all.filter(r=>AF.sel.includes(r.id)):all;}
+function asgNoMast(pool,R){if(!AF.nomast||!R||!R.length)return pool;const f=pool.filter(q=>!R.every(r=>{try{return isQM(r,q.id);}catch(e){return false;}}));return f.length?f:pool;}
+function asgPick(){const pool=asgNoMast(asgPool({topics:AF.topics,types:AF.types,lv:AF.lv}),asgTargets());return pickPool(pool,AF.n);}
 function asgAuto(){const tps=TOPICS.map(t=>t.id).filter(t=>AF.topics.includes(t));const tys=QTYPES.map(x=>x[0]).filter(k=>AF.types.includes(k));
  return AF.title.trim()||((tps.length>=TOPICS.length?'All topics':tps.map(t=>SHORT[t]).join(', '))+(tys.length<QTYPES.length?' ('+tys.map(k=>QTN[k][1]).join(', ')+')':''));}
 function asgOk(needDue){if(!AF.topics.length){toast('Choose at least one topic.');return false;}if(!AF.types.length){toast('Choose at least one type of question.');return false;}
@@ -10001,14 +10003,14 @@ function asgOk(needDue){if(!AF.topics.length){toast('Choose at least one topic.'
  if(needDue){if(!AF.due||!AF.dueT){toast('Choose the due date and time.');return false;}if(dueTs(AF)<=Date.now()){toast('This deadline has already passed. Choose a later date or time.',3500);return false;}}return true;}
 async function saveAsg(mode){mode=mode||'online';if(!asgOk(mode!=='print'))return;if(AF.ind&&AF.to==='sel')AF.diff=true;if(AF.to==='all')AF.ind=false;if(AF.diff){return asgPerStudent(mode);}
  const R=classRecs();const tps=TOPICS.map(t=>t.id).filter(t=>AF.topics.includes(t));const tys=QTYPES.map(x=>x[0]).filter(k=>AF.types.includes(k));
- const o={title:asgAuto(),topics:tps,types:tys,focus:AF.focus,n:AF.n,asgtype:AF.asgtype,style:AF.asgtype==='test'?'exam':'practice',min:AF.min,target:AF.target,due:AF.due,dueT:AF.dueT,lv:AF.lv||'',redo:AF.redo,to:AF.to==='all'?'all':AF.sel.map(id=>({id,name:(R.find(r=>r.id===id)||{}).name||''}))};
+ const o={title:asgAuto(),topics:tps,types:tys,focus:AF.focus,n:AF.n,asgtype:AF.asgtype,style:AF.asgtype==='test'?'exam':'practice',min:AF.min,target:AF.target,due:AF.due,dueT:AF.dueT,lv:AF.lv||'',nomast:AF.nomast?1:0,redo:AF.redo,to:AF.to==='all'?'all':AF.sel.map(id=>({id,name:(R.find(r=>r.id===id)||{}).name||''}))};
  if(mode==='print'){asgPrint();return;}
  if(mode==='work'){const qs=asgPick();o.qids=qs.map(q=>q.id);o.n=qs.length;o.work=1;o.asgtype='test';o.style='exam';}
  mkAsg(o);newAF();toast(mode==='work'?'📝 Work page assignment created. Students scroll the questions, write on paper and upload a photo.':'📲 Assignment sent online.',3600);render();}
 async function asgPerStudent(mode){const all=classRecs();const R=AF.to==='sel'?all.filter(r=>AF.sel.includes(r.id)):all;if(!R.length){toast('Choose at least one student.');return;}
  const tps=TOPICS.map(t=>t.id).filter(t=>AF.topics.includes(t));const tys=QTYPES.map(x=>x[0]).filter(k=>AF.types.includes(k));const base=asgAuto();let made=0,short=[];busy(true,'Making a different assignment for each student...');
  for(const r of R){let inf=null;try{inf=r.cls?lvInfo(r):null;}catch(e){}
-  let pool=asgPool({topics:tps,types:tys,lv:AF.lv}).filter(q=>!inf||qLvOK(q,inf));pool=revShuffle(pool,wsHash(r.id+base+today()+AF.n));const qs=pool.slice(0,AF.n);if(!qs.length){short.push(r.name);continue;}
+  let pool=asgPool({topics:tps,types:tys,lv:AF.lv}).filter(q=>!inf||qLvOK(q,inf));if(AF.nomast){const f=pool.filter(q=>{try{return !isQM(r,q.id);}catch(e){return true;}});if(f.length)pool=f;}pool=revShuffle(pool,wsHash(r.id+base+today()+AF.n));const qs=pool.slice(0,AF.n);if(!qs.length){short.push(r.name);continue;}
   const first=(r.name||'').split(' ')[0];const title=base+' ('+first+')';
   if(mode==='print'){try{wsMakeNow(qs,title);made++;}catch(e){short.push(r.name);}await new Promise(z=>setTimeout(z,30));continue;}
   mkAsg({title,topics:tps,types:tys,qids:qs.map(q=>q.id),n:qs.length,focus:AF.focus,asgtype:mode==='work'?'test':AF.asgtype,style:(mode==='work'||AF.asgtype==='test')?'exam':'practice',work:mode==='work'?1:0,min:AF.min,target:AF.target,due:AF.due,dueT:AF.dueT,lv:AF.lv||'',redo:AF.redo,to:[{id:r.id,name:r.name}]});made++;}
@@ -10033,6 +10035,7 @@ function vTQuick(){const base=asgBase();const lvs=CLVS.filter(l=>BANK.some(q=>lv
 <p style="margin:10px 0 4px"><b>Who gets it?</b></p><div class="chips">${chip(AF.to==='all',"AF.to='all';AF.ind=false;render()",'👥 All my students')}${chip(AF.to==='sel'&&!AF.ind,"AF.to='sel';AF.ind=false;render()",'✅ Choose students')}${chip(AF.to==='sel'&&AF.ind,"AF.to='sel';AF.ind=true;AF.diff=true;render()",'👤 Individual: each student gets their own')}</div>${AF.ind&&AF.to==='sel'?'<div class="muted" style="font-size:13px;margin-top:4px">Each ticked student gets a separate assignment with their own questions, shown only to that student. Questions are matched to the class level of each student.</div>':''}
  ${AF.to==='sel'?`<div class="tgrid" style="margin-top:6px">${classRecs().map(r=>`<label class="ck ntile" style="padding:8px 10px;flex-direction:row;align-items:center"><input type="checkbox" ${AF.sel.includes(r.id)?'checked':''} onchange="tgl(AF.sel,'${r.id}');render()"> ${r.av||''} ${esc(r.name)}</label>`).join('')}</div>`:''}
  ${AF.ind&&AF.to==='sel'?'':'<p style="margin:10px 0 4px"><b>Same or different?</b></p>'}<div class="chips" ${AF.ind&&AF.to==='sel'?'style="display:none"':''}>${chip(!AF.diff,"AF.diff=false;render()",'📄 Same questions for everyone')}${chip(AF.diff,"AF.diff=true;render()",'🎲 Different questions for each student')}</div>
+ <p style="margin:10px 0 4px"><b>Mastered questions</b></p><div class="chips">${chip(!AF.nomast,"AF.nomast=false;render()",'⭐ Include mastered questions')}${chip(AF.nomast,"AF.nomast=true;render()",'🚫 Remove mastered questions')}</div><div class="muted" style="font-size:13px;margin-top:4px">${AF.nomast?'Questions a student already mastered are left out (for a shared assignment, only those mastered by every chosen student).':'Mastered questions can appear again, so students can revise them.'}</div>
  <p style="margin:10px 0 4px"><b>After they finish</b></p><div class="chips">${chip(AF.redo!=='teacher',"AF.redo='student';render()",'🔁 Students may redo their mistakes')}${chip(AF.redo==='teacher',"AF.redo='teacher';render()",'🔒 Only I assign the redo')}</div>
  <p style="margin:10px 0 4px"><b>How will the students do it?</b></p>
  <div class="grid g3 tight"><button class="btn gold" onclick="saveAsg('online')">📲 Assign online</button><button class="btn" onclick="saveAsg('work')">📝 Work on them</button><button class="btn ghost" onclick="asgPrint()">🖨️ Print</button></div>
