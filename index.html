@@ -347,7 +347,7 @@ ol.steps li{margin:6px 0}
 .wshd{position:absolute;left:19mm;right:19mm;top:9mm}
 .wsh1{display:flex;align-items:center;gap:4mm;margin-bottom:3mm}
 .wslogo svg{width:13mm;height:13mm;display:block}
-.wsles{flex:1}.wsles small{display:block;font-size:8pt;color:#555;text-transform:uppercase}.wsles b{font-size:14pt}
+.wsles{flex:1;min-width:0}.wsles small{display:block;font-size:8pt;color:#555;text-transform:uppercase}.wsles b{font-size:14pt}
 .wsname{display:flex;align-items:flex-end;gap:3mm;font-size:12pt;margin-bottom:2mm}
 .wsnl{display:inline-block;border-bottom:.4mm solid #000;height:7mm;line-height:7mm;font-weight:700;padding-left:2mm;box-sizing:border-box;white-space:nowrap;overflow:hidden}
 .wstitle{font-size:19pt;font-weight:800;color:#1B2A52;margin-top:2mm}.wssub{font-size:10pt;color:#555}
@@ -11868,15 +11868,16 @@ function wsQ(ws,q,n){const P=(ws.perm||{})[q.id];const fm=s=>typeof fmtx==='func
 function wsPieces(ws){const qs=wsQs(ws),seen={},out=[];qs.forEach((q,i)=>{if(ws.pass&&q.ps&&!seen[q.ps]&&typeof PASS!=='undefined'&&PASS[q.ps]){seen[q.ps]=1;out.push({html:`<div class="wsb"><div class="wsps"><b>${PASS[q.ps].t||''}</b><div>${PASS[q.ps].x||''}</div></div></div>`,keep:true});}out.push({html:`<div class="wsb">${wsQ(ws,q,i+1)}</div>`,q,n:i+1});});return out;}
 function wsOff(html){const d=document.createElement('div');d.style.cssText='position:fixed;left:-10000px;top:0;width:210mm';d.innerHTML=html;document.body.appendChild(d);return d;}
 function wsPaginate(ws){const pcs=wsPieces(ws);const d=wsOff(`<div class="wsbody" style="position:static;width:172mm">${pcs.map(p=>`<div class="wsm">${p.html}</div>`).join('')}</div>`);const hs=[...d.querySelectorAll('.wsm')].map(e=>e.offsetHeight/WS_MM);d.remove();
- const A1=224,AN=246,pg=[[]];let y=0,cap=A1;
+ const A1=222,AN=246,pg=[[]];let y=0,cap=A1;
  pcs.forEach((p,i)=>{const h=hs[i],nx=p.keep?(hs[i+1]||0):0;if(pg[pg.length-1].length&&(y+h>cap||(p.keep&&y+h+nx>cap&&h+nx<=AN))){pg.push([]);y=0;cap=AN;}pg[pg.length-1].push(i);y+=h;});return pg;}
+function wsLesTxt(ws){try{const n=new Set(wsQs(ws).map(q=>q.tp)).size;if(n>2)return 'Mixed revision: '+n+' lessons';}catch(e){}return ws.lesson||'';}
 function wsTch(ws){const a=accts().find(x=>x.id===ws.cls);return a?tnick(a):'';}
 function wsPage(ws,pi,html,name,np){const lg=(document.querySelector('.brand svg')||{}).outerHTML||'';const tch=wsTch(ws);
  return `<div class="wsp" data-pg="${pi}">
- <div class="wshd">${pi===0?`<div class="wsh1"><span class="wslogo">${lg}</span><div class="wsles"><small>Lesson</small><b>${esc(ws.lesson)}</b>${tch?`<small style="display:block;margin-top:1mm">Teacher: <b>${esc(tch)}</b></small>`:''}</div><div class="wsdt">Date: <span class="wsnl" style="width:34mm"></span></div></div>`:''}
+ <div class="wshd">${pi===0?`<div class="wsh1"><span class="wslogo">${lg}</span><div class="wsles"><small>Lesson</small><b style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(wsLesTxt(ws))}</b>${tch?`<small style="display:block;margin-top:1mm">Teacher: <b>${esc(tch)}</b></small>`:''}</div><div class="wsdt">Date: <span class="wsnl" style="width:34mm"></span></div></div>`:''}
  <div class="wsname"><b>Name:</b> <span class="wsnl" style="width:${pi?100:128}mm">${esc(name||'')}</span>${pi?'<span class="wsdt">Date: <span class="wsnl" style="width:30mm"></span></span>':''}</div>
  <div class="${pi?'wssub':'wstitle'}">${esc(ws.title)}</div></div>
- <div class="wsbody" style="top:${pi?27:50}mm">${html}</div><div class="wsft">${tch?'Teacher: '+esc(tch)+' · ':''}Page ${pi+1} of ${np}</div></div>`;}
+ <div class="wsbody" style="top:${pi?27:52}mm">${html}</div><div class="wsft">${tch?'Teacher: '+esc(tch)+' · ':''}Page ${pi+1} of ${np}</div></div>`;}
 function wsPages(ws,name){const pcs=wsPieces(ws),np=ws.pg.length;return ws.pg.map((idx,pi)=>wsPage(ws,pi,idx.map(i=>pcs[i].html).join(''),name,np)).join('');}
 function wsSave(){if(!PQ.sel.length){toast('Choose at least one question first.',3000);return;}const me=TU(),all=pqAll();const qs=PQ.sel.map(id=>all.find(q=>q.id===id)).filter(Boolean);
  const lessons=[...new Set(qs.map(q=>TP[q.tp]?TP[q.tp].en:'').filter(Boolean))];
