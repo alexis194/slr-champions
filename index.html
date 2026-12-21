@@ -6636,14 +6636,52 @@ async function installApp(){if(INSTALLP){INSTALLP.prompt();try{await INSTALLP.us
 function installCard(){if(!canInstall())return '';return `<div class="card noprint" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px;border:2px solid var(--gold)"><img src="icon-192.png" alt="" style="width:54px;height:54px;border-radius:12px;flex:none"><div style="flex:1;min-width:200px"><b>${B('Install Champions as an app','Shyira Champions muri telefoni cyangwa mudasobwa')}</b><div class="muted" style="font-size:14px">Get an icon on your phone or computer. It opens like an app and keeps working without internet.</div></div><button class="btn gold" onclick="installApp()">📲 ${B('Install','Shyiramo')}</button></div>`;}
 function sjReady(x){try{return !!(SUBCFG[x.id]&&PACKS[x.id]&&PACKS[x.id].bank&&PACKS[x.id].bank.length);}catch(e){return false;}}
 function sjCount(x){const k=PACKS[x.id];return k.bank.length+' questions · '+k.words.length+' key words · '+SUBCFG[x.id].topics.length+' topics';}
-function vSubjects(){return `<div class="card hello" style="justify-content:center;text-align:center"><div><h1 style="color:#fff;margin:0 0 6px">${B('Welcome to Champions! 🎉','Murakaza neza! 🎉')}</h1><div>Choose The Subject to Master And Practice For Your National Exam</div><div class="rw">Hitamo isomo ushaka kwitoza.</div></div></div>
+function vSubjects0(){return `<div class="card hello" style="justify-content:center;text-align:center"><div><h1 style="color:#fff;margin:0 0 6px">${B('Welcome to Champions! 🎉','Murakaza neza! 🎉')}</h1><div>Choose The Subject to Master And Practice For Your National Exam</div><div class="rw">Hitamo isomo ushaka kwitoza.</div></div></div>
+ ${natTabs()}<!--SJREST-->
  ${(typeof P==='function'&&P()&&!subjAllowed('chem'))?`<div class="notice" style="margin:10px 0">🧪 ${B('Chemistry and Biology are for Senior 3 (S3) students. If you are in S3, ask your parent/teacher to set your class to S3 and they will appear here.','Chimie na Biologie ni iby\'abanyeshuri ba S3. Niba uri muri S3, saba mwarimu washyire ishuri ryawe kuri S3.')}</div>`:''}
  <div class="sjgrid">${['P6','S3'].map(L=>`<h3 class="sjh">${L==='S3'?'Senior 3 (Secondary 3) subjects':'Primary 6 subjects'}</h3>`+SUBJECTS.filter(x=>(x.lv||'P6')===L).map(x=>{const ok=sjReady(x);return ok
   ?`<button class="mode sj ${x.cl}" style="${(P()&&!subjAllowed(x.id))?'opacity:.55':''}" onclick="pickSubject('${x.id}')"><span class="ic">${x.ic}</span><span class="mt">${x.name}</span><span class="md">${x.full} · ${x.lv==='S3'?'S3':'P6'}</span><span class="cnt">${(P()&&!subjAllowed(x.id))?'🔒 '+(x.lv==='S3'?B('Not on your class list. Ask your parent/teacher.','Ntiri ku rutonde rw\'ishuri ryawe.'):B('For primary classes only','Ni iby\'abanyeshuri b\'amashuri abanza')):sjCount(x)+' ›'}</span></button>`
   :`<div class="mode sj ${x.cl} locked" aria-disabled="true" title="This subject is not loaded yet"><span class="soon">🔒 ${B('Coming soon','Biraza vuba')}</span><span class="ic">${x.ic}</span><span class="mt">${x.name}</span><span class="md">${x.full} · ${x.lv==='S3'?'S3':'P6'}</span><span class="cnt">Opens when its lessons and questions are loaded</span></div>`;}).join('')).join('')}</div>${installCard()}`;}
-function pickSubject(id){const x=SUBJECTS.find(s=>s.id===id);if(!x||!sjReady(x))return;if(!subjAllowed(id)){toast(subjLv(id)==='S3'?'This subject is for Senior 3 students. Ask your parent/teacher if you should practise it.':'This subject is for primary students.',4500);return;}if(!setSubject(id))return;go(P()?'home':'gate');}
+
+/* ============== SENIOR 3 NATIONAL EXAMINATION: Senior 1, 2 and 3 topics blended, set like the latest paper ============== */
+let NATX=false,SJTAB='subj';
+function natOff(){if(NATX){NATX=false;try{rebuildBank();}catch(e){}}}
+function vSubjects(){if(NATX&&!(SES&&!SES.finished))natOff();const h=vSubjects0();if(SJTAB!=='nat')return h;return h.slice(0,h.indexOf('<!--SJREST-->'))+vNatExam();}
+function natTabs(){return `<div class="row noprint" style="gap:8px;margin:12px 0;flex-wrap:wrap"><button class="btn ${SJTAB==='subj'?'gold':'ghost'}" onclick="SJTAB='subj';render()">📚 Subjects</button><button class="btn ${SJTAB==='nat'?'gold':'ghost'}" onclick="SJTAB='nat';render()">🎓 Senior 3 National Examination</button></div>`;}
+function natBlend(k){const c=SUBCFG[k],bank=(PACKS[k]||{}).bank||[];const o={S1:0,S2:0,S3:0};
+ (c.blue||[]).forEach(([tp,mk])=>{let L=bank.filter(q=>q.tp===tp&&q.m===mk);if(!L.length)L=bank.filter(q=>q.tp===tp);if(!L.length)return;const n={S1:0,S2:0,S3:0};L.forEach(q=>{if(n[q.lv]!=null)n[q.lv]++;});Object.keys(o).forEach(g=>o[g]+=mk*n[g]/L.length);});
+ const t=(o.S1+o.S2+o.S3)||1;const a=Math.round(o.S1/t*100),b=Math.round(o.S2/t*100);return {S1:a,S2:b,S3:100-a-b};}
+function vNatExam(){const ids=['m3','phy3','chem','bio'];const p=typeof P==='function'?P():null;
+ const col={S1:'#2f9e6e',S2:'#e0a020',S3:'#1B2A52'};
+ return `<div class="card" style="border:3px solid var(--gold)"><h2 style="margin-top:0">🎓 Senior 3 National Examination</h2>
+ <p style="margin:0 0 8px">A full national exam paper that <b>blends Senior 1, Senior 2 and Senior 3 topics</b>, because the Senior 3 national exam tests all three years. Each paper is set like the most recent national exam of its subject: the same sections, the same number of questions, the same marks and the same time. Questions come from past papers and their marking guides.</p>
+ <div class="row" style="gap:12px;flex-wrap:wrap;font-size:14px"><span><i style="display:inline-block;width:12px;height:12px;background:${col.S1};border-radius:3px"></i> Senior 1 topics</span><span><i style="display:inline-block;width:12px;height:12px;background:${col.S2};border-radius:3px"></i> Senior 2 topics</span><span><i style="display:inline-block;width:12px;height:12px;background:${col.S3};border-radius:3px"></i> Senior 3 topics</span></div></div>
+ <div class="grid g2" style="margin-top:12px">${ids.map(id=>{const c=SUBCFG[id],x=SUBJECTS.find(s=>s.id===id);if(!c||!x||!sjReady(x))return `<div class="card muted">${c?c.ic+' '+esc(c.name):id}: coming soon</div>`;const bl=natBlend(id);const ok=!p||subjAllowed(id);
+  return `<div class="card" style="margin:0"><div style="font-size:34px">${c.ic}</div><h3 style="margin:2px 0">${esc(c.full)}</h3><div class="muted" style="font-size:14px">Set like the <b>${c.year}</b> national exam · ${c.fq} questions · 100 marks · ${c.fmin/60} hours</div>
+  <div style="display:flex;height:16px;border-radius:8px;overflow:hidden;margin:10px 0 4px"><i style="width:${bl.S1}%;background:${col.S1}" title="Senior 1"></i><i style="width:${bl.S2}%;background:${col.S2}" title="Senior 2"></i><i style="width:${bl.S3}%;background:${col.S3}" title="Senior 3"></i></div>
+  <div class="muted" style="font-size:13px">Marks: Senior 1 ${bl.S1}% · Senior 2 ${bl.S2}% · Senior 3 ${bl.S3}%</div>
+  <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">${ok?`<button class="btn gold" onclick="natStart('${id}',false)">🏆 Full exam (${c.fmin/60} hours)</button><button class="btn" onclick="natStart('${id}',true)">📘 Mini exam (1 hour)</button>`:`<span class="muted">🔒 For Senior students. Ask your teacher to set your class.</span>`}</div></div>`;}).join('')}</div>
+ <p class="muted" style="font-size:13px">Your results from these exams count in your full exam record and in the teacher's report.</p>`;}
+function natTrim(qs,half){if(!half)return qs;const keep=[];qs.forEach((q,i)=>{if(i%2===0)keep.push(i);});const out=keep.map(i=>qs[i]);const secs={};Object.entries(qs.secs||{}).forEach(([i,l])=>{const j=keep.findIndex(k=>k>=+i);if(j>=0&&secs[j]==null)secs[j]=l;});out.secs=secs;return out;}
+function natFill(qs,target){const seen=P().seen||{};let marks=qs.reduce((t,q)=>t+q.m,0);if(marks>=target-1)return qs;
+ const rows=qs.map((q,i)=>({q,sec:(qs.secs||{})[i]||null}));const used=new Set(qs.map(q=>q.id));const tps=[...new Set(rows.map(r=>r.q.tp))];
+ let guard=0;while(marks<target-0.5&&guard++<80){const need=target-marks;
+  let c=BANK.filter(q=>tps.includes(q.tp)&&!used.has(q.id)&&!q.cq&&q.t!=='wr'&&q.m<=need);if(!c.length)break;
+  const big=c.filter(q=>q.m>=Math.min(3,need));if(big.length&&need>=3)c=big;
+  c=c.map(q=>({q,k:(seen[q.id]||0)+Math.random()*1.6})).sort((a,b)=>a.k-b.k);const q=c[0].q;used.add(q.id);marks+=q.m;
+  let at=-1;rows.forEach((r,i)=>{if(r.q.tp===q.tp)at=i;});rows.splice(at+1,0,{q,sec:null});}
+ const out=rows.map(r=>r.q);out.secs={};rows.forEach((r,i)=>{if(r.sec)out.secs[i]=r.sec;});return out;}
+function natStart(id,half){const x=SUBJECTS.find(s=>s.id===id);if(!x||!sjReady(x))return;
+ if(!P()){setSubject(id);go('gate');toast('Sign in as a student to start the national exam.',4000);return;}
+ if(!subjAllowed(id)){toast('This is for Senior students. Ask your teacher to set your class.',4500);return;}
+ NATX=true;if(!setSubject(id)){NATX=false;return;}rebuildBank();
+ const c=SJ();let qs;try{qs=c.full2?c.full2(new Set()):[];}catch(e){qs=[];}qs=natTrim(qs,half);try{qs=natFill(qs,half?50:100);}catch(e){}
+ if(!qs||!qs.length){natOff();toast('There are not enough questions for this exam yet.',4000);return;}
+ const g={S1:0,S2:0,S3:0};qs.forEach(q=>{if(g[q.lv]!=null)g[q.lv]+=q.m;});
+ startSession(half?'m60':'m120','exam',qs,'🎓 Senior 3 National Exam'+(half?' (mini)':'')+': '+c.short,{limit:(half?60:(c.fmin||180))*60,nat:1,natMix:g});}
+function pickSubject(id){natOff();const x=SUBJECTS.find(s=>s.id===id);if(!x||!sjReady(x))return;if(!subjAllowed(id)){toast(subjLv(id)==='S3'?'This subject is for Senior 3 students. Ask your parent/teacher if you should practise it.':'This subject is for primary students.',4500);return;}if(!setSubject(id))return;go(P()?'home':'gate');}
 function go(s){SCREEN=s;render();window.scrollTo(0,0);}
-function goHome(){if(SES&&!SES.finished&&!confirm('Leave this practice? Answers you have not checked will not be saved.'))return;stopTimer();SES=null;stopLight();HT='';if(SCREEN==='teacher'&&TU()){TTAB='menu';TDET=null;go('teacher');return;}go(P()?'home':'gate');}
+function goHome(){if(SES&&!SES.finished&&!confirm('Leave this practice? Answers you have not checked will not be saved.'))return;stopTimer();SES=null;natOff();stopLight();HT='';if(SCREEN==='teacher'&&TU()){TTAB='menu';TDET=null;go('teacher');return;}go(P()?'home':'gate');}
 const OPEN_SCREENS=['subjects','gate','slogin','senroll','swait','teacher','tlogin','coach','clogin'];
 function render(){if(P()&&SCREEN!=='subjects'&&S.subj&&!subjAllowed(S.subj)&&!(SES&&!SES.finished)){const ok=Object.keys(SUBCFG).find(id=>PACKS[id]&&PACKS[id].bank.length&&subjAllowed(id));if(ok){switchData(ok);toast('That subject is not on your list, so we opened '+SUBCFG[ok].name+'.',4500);}}
  if(typeof bankCheck==='function')bankCheck();refreshHeader();const a=$('app');if(SCREEN!=='game')stopGameTimer();
@@ -7557,7 +7595,7 @@ function updAnswered(){if(!SES||SCREEN!=='session')return;const n=SES.items.leng
 function vExam(){const tot=SES.items.reduce((s,it)=>s+it.q.m,0);const mn=SES.limit?Math.round(SES.limit/60):0;const dur=!mn?'No time limit':mn===180?'Three hours':mn===120?'Two hours':mn===60?'One hour':mn+' minutes';
  return sbar()+`<div class="paper"><div class="phead"><div class="pbox"><b>${SJ().full}</b><div class="big">${SJ().code}</div><div>${new Date().toLocaleDateString('en-GB')}</div><div>Practice paper</div></div><div class="pbox" style="text-align:left"><b><u>Pupil's name</u></b><div style="margin-top:8px">${esc(P().name)} ${P().av}</div><div class="muted" style="font-size:14px;margin-top:8px">${SJ().name} practice. ${SES.lvExam?'Questions for '+SES.lvExam.l.replace('+',' and ')+'.':'Modelled on the '+SJ().year+(SJ().lvl==='S3'?' Ordinary Level National Examination.':' Primary Leaving National Examination.')}</div></div></div>
  <div class="ptitle"><div class="l1">${SES.lvExam?SES.lvExam.lab.toUpperCase()+' EXAMINATION (PRACTICE)':(SJ().lvl==='S3'?'ORDINARY LEVEL NATIONAL EXAMINATIONS (PRACTICE)':'PRIMARY LEAVING NATIONAL EXAMINATIONS (PRACTICE)')}</div><div class="l2">${SJ().upper}</div><div class="l3">Duration: ${dur}</div><div class="mbox">Marks: &nbsp;&nbsp;&nbsp; /${fmtM(tot)}</div></div>
- <div class="instr"><b>Instructions to candidates:</b><br>1) ${SES.k==='m120'&&!SES.lvExam?SJ().instr:'This paper has <b>one section</b>.'}<br>2) All questions are compulsory and must be answered as instructed.<br>3) Read each question carefully before answering it.<br>4) Answer the questions on this page. Click to choose, type to write, and use the mouse to draw.<br>5) Click <b>Submit my paper</b> at the end when you finish.</div>
+ <div class="instr"><b>Instructions to candidates:</b><br>1) ${(SES.k==='m120'||SES.nat)&&!SES.lvExam?SJ().instr:'This paper has <b>one section</b>.'}<br>2) All questions are compulsory and must be answered as instructed.<br>3) Read each question carefully before answering it.<br>4) Answer the questions on this page. Click to choose, type to write, and use the mouse to draw.<br>5) Click <b>Submit my paper</b> at the end when you finish.</div>
  <div class="att">Attempt ALL questions.</div>
  ${SES.items.map((it,ix)=>`${it.sec?`<div class="att" style="margin-top:22px">${it.sec}</div>`:''}${it.q.ps&&(ix===0||SES.items[ix-1].q.ps!==it.q.ps)?passHTML(it.q,true):''}<div class="q" id="q${ix}">${qHead(it,ix+1)}<div class="qb" id="qb${ix}">${body(it,ix,'answer')}</div></div>`).join('')}
  <div class="center" style="margin:26px 0 6px;font-weight:700">-END-</div>
@@ -10099,9 +10137,9 @@ function lvExamQs(k,peek){const p=P();if(!p||!p.cls)return null;const i=lvInfo(p
 function lvExamNote(k){const x=lvExamQs(k,true);if(!x||!x.qs.length)return '';
  const short=x.mins<x.full;return `<div class="notice">📚 <b>Your ${x.l.replace('+',' and ')} exam.</b> It has ${x.qs.length} question${x.qs.length>1?'s':''} from ${x.l.replace('+',' and ')}, <b>${fmtM(x.marks)} marks</b>. Time: <b>${x.mins>=60?(x.mins/60)+' hour'+(x.mins>60?'s':''):x.mins+' minutes'}</b>${short?' (shorter than the full '+(x.full/60)+' hour'+(x.full>60?'s':'')+', because there are fewer questions)':''}. When your parent/teacher adds more questions, the exam grows to the full time.</div>`;}
 function viewCls(){if(SCREEN==='teacher'&&typeof TU==='function'&&TU())return TU().id;const p=P();return p?p.cls:null;}
-function bankKey(){const p=viewStu();const i=p&&p.cls?lvInfo(p):null;return S.subj+'|'+viewCls()+'|'+TQV+'|'+tqs().length+'|'+(i?i.v.join()+p.id:'');}
+function bankKey(){const p=viewStu();const i=p&&p.cls?lvInfo(p):null;return (NATX?'N|':'')+S.subj+'|'+viewCls()+'|'+TQV+'|'+tqs().length+'|'+(i?i.v.join()+p.id:'');}
 function rebuildBank(){const c=SUBCFG[S.subj]||SUBCFG.set,pk=PACKS[c.id]||{};const cls=viewCls();
- const sp=viewStu(),inf=sp&&sp.cls?lvInfo(sp):null;BANK=(pk.bank||[]).concat(cls?tqs().filter(q=>q.cls===cls&&!q.arch&&!q.draft):[]).filter(q=>!inf||qLvOK(q,inf));BYTP={};TOPICS.forEach(t=>BYTP[t.id]=BANK.filter(q=>q.tp===t.id));BANKKEY=bankKey();}
+ const sp=viewStu(),inf=!NATX&&sp&&sp.cls?lvInfo(sp):null;BANK=(pk.bank||[]).concat(cls?tqs().filter(q=>q.cls===cls&&!q.arch&&!q.draft):[]).filter(q=>!inf||qLvOK(q,inf));BYTP={};TOPICS.forEach(t=>BYTP[t.id]=BANK.filter(q=>q.tp===t.id));BANKKEY=bankKey();}
 function bankCheck(){if(BANKKEY!==bankKey())rebuildBank();}
 function tqChanged(){TQV++;rebuildBank();save();if(typeof tSync==='function')setTimeout(tSync,300);}
 
