@@ -7996,10 +7996,11 @@ async function doLogin(){const u=$('lu').value,p=$('lp').value;const a=localAcct
  if(a&&hpw(a.salt,p)===a.hash){loginAs(a);if(cloudOn())tGoOnline(a,p).catch(e=>{CERR=isNetErr(e)?'offline':'login';updCloudTag();});return;}
  if(!cloudOn()){$('lgerr').textContent='Wrong email or password. Try again.';$('lp').value='';$('lp').focus();return;}
  busy(true,'Logging in...');
- try{await cSignIn(u,p);const rows=await cfetch('/rest/v1/teachers?select=id,username,cls,name,school,acct,data,data_upd,status&auth_uid=eq.'+encodeURIComponent((CS.sess&&CS.sess.uid)||''),{},true);const t=rows&&rows[0];busy(false);
+ try{await cSignIn(u,p);const rows=await cfetch('/rest/v1/teachers?select=id,username,cls,name,school,acct,data,data_upd,status,parent_acct&auth_uid=eq.'+encodeURIComponent((CS.sess&&CS.sess.uid)||''),{},true);const t=rows&&(rows.find(r=>!r.parent_acct)||rows[0]);const xr=(rows||[]).filter(r=>r.parent_acct&&t&&r.id!==t.id);busy(false);
   if(!t){CS.sess=null;csave();$('lgerr').textContent='This account has no class online. Register again.';return;}
   const ac=t.acct||{};const salt=rsalt();let b=accts().find(x=>x.id===t.id);if(!b){b={id:t.id};accts().push(b);}
   Object.assign(b,{name:t.name,school:t.school,cls:t.cls,user:t.username,salt,hash:hpw(salt,p),q:ac.q||QS[0],asalt:ac.asalt||'',ahash:ac.ahash||'',role:ac.role||'teacher',created:ac.created||today(),gset:ac.gset||b.gset,mset:ac.mset||b.mset,last:'',upd:0,cupd:0,pwd:Date.now(),cloud:1,cdu:0,csig:''});delete b.remote;
+  xr.forEach(r=>{let x=accts().find(y=>y.id===r.id);if(!x){x={id:r.id};accts().push(x);}Object.assign(x,{name:r.name,school:r.school,cls:r.cls,user:r.username,salt:b.salt,hash:b.hash,q:b.q,asalt:'',ahash:'',role:'teacher',created:b.created,parent:t.id,lv:x.lv||{d:'P6',s:{}},appr:'approved',cloud:1,cdu:0,csig:'',last:''});delete x.remote;});
   CS.sess.tid=t.id;csave();try{const st=await rpc('my_status',{},true);if(st){b.appr=st.status;b.owner=!!st.owner;}}catch(e){}save();loginAs(b);if(b.owner)ownLoad(true).then(()=>{if(ownWaiting()&&TU()===b){TTAB='owner';render();}});if(t.data)applyClassData(t,t.data);b.cdu=t.data_upd||0;b.csig=sigOf(classData(b));save();tSync();}
  catch(e){busy(false);$('lgerr').textContent=isNetErr(e)?'No internet connection. Teachers who have used this computer before can log in offline.':(e.status===400?'Wrong email or password. Try again.':cloudMsg(e));$('lp').value='';$('lp').focus();}}
 async function sendReset(em){em=nuser(em);if(!EMRX.test(em)){toast('Write the email you registered with.');return false;}if(!cloudOn()){toast('Password reset by email needs internet.');return false;}
@@ -8126,7 +8127,22 @@ function vTAccount(){const me=TUR();const A=localAccts();const admin=me.role==='
  <div class="card"><h2 style="margin-top:0">Teachers and classes on this computer (${A.length})</h2>
  <table class="tt"><tr><th>Parent/Teacher</th><th>Class</th><th>Students</th><th>Email</th><th>Last log in</th><th></th></tr>${A.map(a=>`<tr><td>${esc(a.name)}${a.role==='admin'?' <span class="tag tg3">first teacher</span>':''}${a.id===me.id?' <span class="tag tg0">you</span>':''}</td><td><b>${esc(a.cls||'-')}</b></td><td>${seatCount(a.id)} / ${MAXC}</td><td>${esc(a.user)}</td><td>${a.last||'-'}</td><td>${admin&&a.id!==me.id?`<button class="btn small ghost" onclick="delAcct('${a.id}')">Remove</button>`:''}</td></tr>`).join('')}</table>
  <p class="muted" style="font-size:14px">${cloudOn()?'Your account and class are saved online, so you can log in with the same username and password on any computer or phone.':'Teacher accounts and classes are copied to student computers inside the class file, so you can log in with the same username and password on every computer.'}</p></div>`;}
-function coCard(me){if(!cloudOn())return '';
+function famOf(me){const pid=me.parent||me.id;const pr=accts().find(a=>a.id===pid)||me;return [pr].concat(accts().filter(a=>a.parent===pid));}
+function classSwitch(){const me=TUR();if(!me||!cloudOn())return '';const L=famOf(me);const sh=me.co&&me.co.st==='approved';
+ if(L.length<2&&sh)return '';
+ return `<select aria-label="Class" onchange="switchClass(this.value)" style="padding:8px 10px;border-radius:10px;font-size:15px;font-weight:700;max-width:200px">${L.map(a=>`<option value="${a.id}"${a.id===me.id?' selected':''}>🏫 ${esc((sh&&a.id===me.id?a.co.cls:a.cls)||'My class')}</option>`).join('')}${sh?'':'<option value="__add">➕ Add another class</option>'}</select>`;}
+function switchClass(id){if(id==='__add'){addClassModal();render();return;}const a=accts().find(x=>x.id===id);if(!a)return;loginAs(a);tSync();}
+function addClassModal(){const me=TUR();const pr=famOf(me)[0];
+ if(pr.co){toast('You share another teacher\'s class. Stop sharing first to add your own classes.',4500);return;}
+ if(!tCloudReady()){toast('Connect online first. Adding a class needs internet.',4000);return;}
+ modal(`<h2 style="margin-top:0">➕ Add another class</h2><p class="muted">Each class has its own students, results, assignments and worksheets. Students pick the class name to join it. You can switch between your classes at the top of this page.</p>${fld('acn','Class name (2 to 20 letters or numbers, for example S12027)','text','','maxlength="20" style="text-transform:uppercase"')}<div class="row" style="justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn gold" onclick="addClassGo()">Add class</button></div>`);}
+async function addClassGo(){const me=TUR();const pr=famOf(me)[0];const c=($('acn').value||'').trim().toUpperCase();const ce=clsOk(c,'');if(ce){toast(ce,3500);return;}
+ if(!tCloudReady()){toast('Connect online first.',3500);return;}
+ let k=2;while(accts().some(a=>nuser(a.user)===nuser(pr.user)+'+c'+k))k++;
+ const a={id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:pr.name,school:pr.school||'',cls:c,user:pr.user+'+c'+k,salt:pr.salt,hash:pr.hash,q:pr.q||'',asalt:'',ahash:'',role:'teacher',created:today(),last:'',upd:Date.now(),pwd:pr.pwd,lv:{d:'P6',s:{}},parent:pr.id,appr:'approved',cloud:1,gset:pr.gset?{nick:(pr.gset.nick||'')}:undefined};
+ busy(true,'Adding your class...');try{await tCreateRow(a);}catch(e){busy(false);toast(/too_many_classes/.test(String(e.message||''))?'You can have up to 10 classes.':cloudMsg(e),5000);return;}busy(false);
+ accts().push(a);save();closeModal();loginAs(a);toast('🎉 Class '+esc(c)+' added. Share its name or link with the students.',5000);tSync();}
+function coCard(me){if(!cloudOn()||me.parent||accts().some(a=>a.parent===me.id))return '';
  const cos=me.cos||[];
  if(me.co){const st=me.co.st;return `<div class="card"><h2 style="margin-top:0">🤝 Shared class</h2>${st==='approved'?`<p>You share the class <b>${esc(me.co.cls)}</b> with <b>${esc(me.co.name||'the first teacher')}</b>. You both see the same students, results, assignments and worksheets, and you can both admit students and mark.</p>`:`<p class="notice">⏳ Waiting for <b>${esc(me.co.name||'the teacher')}</b> (class <b>${esc(me.co.cls)}</b>) to approve you. They will see your request in My account.</p>`}<p><button class="btn small ghost" onclick="coLeave()">${st==='approved'?'Stop sharing this class':'Cancel the request'}</button></p></div>`;}
  const list=cos.length?`<div style="margin-bottom:10px">${cos.map(c=>`<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0"><span><b>${esc(c.name)}</b> <span class="muted">${esc(c.user)}</span> ${c.status==='approved'?'<span class="tag tg3">sharing your class</span>':'<span class="tag tg2">waiting for you</span>'}</span>${c.status==='approved'?'':`<button class="btn small gold" onclick="coDecide('${c.id}',true)">✅ Approve</button>`}<button class="btn small ghost" onclick="coDecide('${c.id}',false)">${c.status==='approved'?'Remove':'Refuse'}</button></div>`).join('')}</div>`:'';
@@ -8134,7 +8150,7 @@ function coCard(me){if(!cloudOn())return '';
  <div class="row" style="gap:8px;flex-wrap:wrap"><input type="text" id="cjn" maxlength="20" placeholder="Class name of the other teacher" style="text-transform:uppercase;flex:1;min-width:200px"><button class="btn small gold" onclick="coJoin()">🤝 Ask to share</button></div></div>`;}
 async function coJoin(){const me=TUR();if(!tCloudReady()){toast('Connect online first. You need internet to share a class.',4000);return;}const c=($('cjn').value||'').trim();if(!c){toast('Write the class name of the other teacher.');return;}
  busy(true,'Sending your request...');try{const r=await rpc('join_class',{p_cls:c},true);busy(false);
-  if(!r||r.error){toast({not_found:'No class with this name was found. Check the spelling with the other teacher.',has_students:'You already have students in your own class. Remove them first.',has_co:'Another teacher already shares your class.',no_account:'Your account is not online yet.'}[r&&r.error]||'Could not send the request.',5500);return;}
+  if(!r||r.error){toast({not_found:'No class with this name was found. Check the spelling with the other teacher.',has_students:'You already have students in your own class. Remove them first.',has_co:'Another teacher already shares your class.',has_extra:'You have more than one class. Sharing works only for a teacher with one class.',no_account:'Your account is not online yet.'}[r&&r.error]||'Could not send the request.',5500);return;}
   me.co={id:r.owner.id,cls:r.owner.cls,name:r.owner.name,st:'pending'};save();render();toast('📨 Request sent to '+esc(r.owner.name||'the teacher')+'. Wait for their approval.',5000);}
  catch(e){busy(false);toast(cloudMsg(e),4500);}}
 async function coLeave(){const me=TUR();if(!confirm(me.co&&me.co.st==='approved'?'Stop sharing this class? You will no longer see its students.':'Cancel your request?'))return;
@@ -8149,7 +8165,7 @@ function saveMe(){const me=TUR();const co=me.co&&me.co.st==='approved';const c=c
 function changePw(){const me=TU();if(hpw(me.salt,$('cp0').value)!==me.hash){toast('The current password is not correct.');return;}const p1=$('cp1').value,p2=$('cp2').value;
  if(p1.length<6){toast('The password must have at least 6 characters.');return;}if(p1!==p2){toast('The two passwords are not the same.');return;}
  if(tCloudReady()){cfetch('/auth/v1/user',{method:'PUT',body:{password:p1}},true).then(()=>toast('🔑 Password changed here and online.')).catch(e=>toast(isNetErr(e)?'Changed on this computer. No internet: change it again later to update it online.':cloudMsg(e),4500));}
- me.salt=rsalt();me.hash=hpw(me.salt,p1);me.pwd=Date.now();save();toast('🔑 Password changed.');render();}
+ me.salt=rsalt();me.hash=hpw(me.salt,p1);me.pwd=Date.now();accts().forEach(a=>{if(a.parent===(me.parent||me.id)||a.id===me.parent){a.salt=me.salt;a.hash=me.hash;a.pwd=me.pwd;}});save();toast('🔑 Password changed.');render();}
 function setCode(){const a=$('sk1').value,b=$('sk2').value;if(a.length<4){toast('The school code must have at least 4 characters.');return;}if(a!==b){toast('The two codes are not the same.');return;}const s=rsalt();TD().code={salt:s,hash:hpw(s,a),upd:Date.now()};save();toast('🔐 School code saved.');render();}
 function delAcct(id){const a=accts().find(x=>x.id===id);if(!a||!confirm('Remove the teacher account of '+a.name+'? Students of class '+(a.cls||'')+' on this computer will have no class.'))return;
  TD().accounts=accts().filter(x=>x.id!==id);S.profiles.forEach(p=>{if(p.cls===id){p.cls=null;p.status='none';}});S.assigns=asgs().filter(x=>x.cls!==id);S.tqs=tqs().filter(x=>x.cls!==id);save();render();}
@@ -8193,7 +8209,7 @@ function vTQuickDash(me){
 function teacherNav(tabs){return `<div class="noprint" style="overflow-x:auto;white-space:nowrap;padding:10px 14px 0;border-bottom:2px solid var(--line);margin-bottom:4px">${tabs.map(([k,label])=>`<button class="btn small${TTAB===k?' gold':' ghost'}" style="margin:0 4px 8px 0;white-space:nowrap" onclick="TTAB='${k}';TDET=null;render()">${label}</button>`).join('')}</div>`;}
 function vTeacher(){const me=TU();
  const head=`<div class="card noprint" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 18px;background:linear-gradient(120deg,var(--navy),#334c8a);color:#fff">
- <div style="font-size:40px">👩‍🏫</div><div style="flex:1;min-width:200px"><div style="font-size:21px;font-weight:800">Welcome, ${esc(me.name)}</div><div style="color:#c9d2ea;font-size:14px">Class <b style="color:var(--gold)">${esc(me.cls||'not created')}</b>${me.school?' · '+esc(me.school):''} · logged in as ${esc(me.user)} · <b style="color:#fff">${SJ().ic} ${SJ().name}</b></div></div>${subjBtns()}
+ <div style="font-size:40px">👩‍🏫</div><div style="flex:1;min-width:200px"><div style="font-size:21px;font-weight:800">Welcome, ${esc(me.name)}</div><div style="color:#c9d2ea;font-size:14px">Class <b style="color:var(--gold)">${esc(me.cls||'not created')}</b>${me.school?' · '+esc(me.school):''} · logged in as ${esc(String(me.user).replace(/\+c\d+$/,''))} · <b style="color:#fff">${SJ().ic} ${SJ().name}</b></div></div>${classSwitch()}${subjBtns()}
  <button class="btn small gold" onclick="lockTeacher()">🚪 Log out</button></div>`;
  if(cloudOn()&&me.cloud&&me.appr&&me.appr!=='approved')return head.replace(subjBtns(),'')+vTWaiting(me);
  if(!me.cls)return head+`<div class="card" style="max-width:560px"><h2 style="margin-top:0">Create your class</h2><p>Each teacher has one class of up to ${MAXC} students. Give your class a name.</p>${fld('nc','Class name (letters and numbers, no spaces)','text','For example: P62026','maxlength="20" style="text-transform:uppercase"')}<button class="btn gold" onclick="const c=$('nc').value.trim().toUpperCase();const e=clsOk(c,TU().id);if(e){toast(e,3500);return;}TU().cls=c;TU().upd=Date.now();save();render()">Create class</button></div>`;
@@ -9402,19 +9418,19 @@ async function stuCloudGo(cid){const nm=$('cln').value.trim().replace(/\s+/g,' '
  if(p.status==='active'){S.cur=p.id;save();go('home');toast('👋 Welcome, '+esc(p.name)+'!');}else{SWID=p.id;go('swait');}}
 /* ---------- TEACHER SIDE ---------- */
 function cq(id,f){const q=TD().cq||(TD().cq={});q[id]=f===null?null:Object.assign(q[id]||{},f);save();setTimeout(()=>tSync(),50);}
-function tCloudReady(){const me=TUR();return !!(me&&cloudOn()&&CS.sess&&CS.sess.tid===me.id);}
+function tCloudReady(){const me=TUR();return !!(me&&cloudOn()&&CS.sess&&(CS.sess.tid===me.id||(me.parent&&CS.sess.tid===me.parent)));}
 async function tSync(){const me=TUR();if(!tCloudReady()||tSync.busy)return;tSync.busy=true;let changed=false;
  if(Date.now()-(tSync.fl||0)>60000){tSync.fl=Date.now();featLoad();}
  try{
   const st=await rpc('my_status',{},true);if(st&&st.status){if(me.appr!==st.status||!!me.owner!==!!st.owner){me.appr=st.status;me.owner=!!st.owner;changed=true;save();}}
   /* sharing a class with another teacher */
-  try{const j=await rpc('my_join',{},true);
+  try{if(me.parent)throw {skip:1};const j=await rpc('my_join',{},true);
    if(j&&j.co&&j.owner){const was=me.co&&me.co.st,wid=me.co&&me.co.id;me.co={id:j.owner.id,cls:j.owner.cls,name:j.owner.name,st:j.status};
     if(j.status==='approved'&&(was!=='approved'||wid!==j.owner.id)){me.cdu=0;me.csig=sigOf(classData(TU()));}
     if(was!==j.status){changed=true;save();}}
    else if(me.co){const old=me.co;delete me.co;S.profiles=S.profiles.filter(p=>p.cls!==old.id);me.cdu=0;me.csig=sigOf(classData(me));changed=true;save();}
    if(!me.co||me.co.st!=='approved'){const l=await rpc('co_list',{},true);const sg=JSON.stringify(l||[]);if(sg!==JSON.stringify(me.cos||[])){me.cos=l||[];changed=true;save();}}
-  }catch(e){if(isNetErr(e))throw e;}
+  }catch(e){if(e&&e.skip){}else if(isNetErr(e))throw e;}
   const cm=TU(),cid=cm.id;
   const rows=await cfetch('/rest/v1/teachers?select=id,cls,name,school,acct,data,data_upd&id=eq.'+encodeURIComponent(cid),{},true);const t=rows&&rows[0];
   if(!t){if(cid===me.id)await tCreateRow(me);else throw {quiet:1};}
@@ -9441,7 +9457,7 @@ async function tSync(){const me=TUR();if(!tCloudReady()||tSync.busy)return;tSync
  }catch(e){if(!e||!e.quiet)CERR=e&&e.nosess?'login':'offline';}
  finally{tSync.busy=false;}
  if(changed&&SCREEN==='teacher'&&!document.querySelector('.modal'))render();else updCloudTag();}
-async function tCreateRow(me){await cfetch('/rest/v1/teachers',{method:'POST',headers:{Prefer:'return=minimal'},body:{id:me.id,username:nuser(me.user),cls:me.cls,name:me.name,school:me.school||'',acct:acctPublic(me),data:classData(me),data_upd:Date.now()}},true);me.cupd=me.upd;me.cloud=1;save();}
+async function tCreateRow(me){await cfetch('/rest/v1/teachers',{method:'POST',headers:{Prefer:'return=minimal'},body:{id:me.id,username:nuser(me.user),parent_acct:me.parent||null,cls:me.cls,name:me.name,school:me.school||'',acct:acctPublic(me),data:classData(me),data_upd:Date.now()}},true);me.cupd=me.upd;me.cloud=1;save();}
 function cloudTag(){if(!cloudOn())return '';const me=TU();if(me&&!tCloudReady())return `<span class="tag tg2" id="ctag">📴 Saved on this computer only. <a href="#" onclick="tReconnect();return false">Connect online</a></span>`;
  return `<span class="tag ${CERR?'tg2':'tg3'}" id="ctag">${CERR==='offline'?'📴 No internet: saved on this computer, will go online later':CLAST?'☁️ Saved online at '+hhmm(new Date(CLAST)):'☁️ Connecting...'}</span>`;}
 function updCloudTag(){const e=$('ctag');if(e)e.outerHTML=cloudTag();}
