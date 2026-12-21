@@ -6654,7 +6654,7 @@ function natBlend(k){const c=SUBCFG[k],bank=(PACKS[k]||{}).bank||[];const o={S1:
 function vNatExam(){const ids=['m3','phy3','chem','bio'];const p=typeof P==='function'?P():null;
  const col={S1:'#2f9e6e',S2:'#e0a020',S3:'#1B2A52'};
  return `<div class="card" style="border:3px solid var(--gold)"><h2 style="margin-top:0">🎓 Senior 3 National Examination</h2>
- <p style="margin:0 0 8px">A full national exam paper that <b>blends Senior 1, Senior 2 and Senior 3 topics</b>, because the Senior 3 national exam tests all three years. Each paper is set like the most recent national exam of its subject: the same sections, the same number of questions, the same marks and the same time. Questions come from past papers and their marking guides. Questions you have already <b>mastered</b> are left out, so every exam is mixed up and focuses on what you still need to master.</p>
+ <p style="margin:0 0 8px">A full national exam paper that <b>blends Senior 1, Senior 2 and Senior 3 topics</b>, because the Senior 3 national exam tests all three years. Each paper is set like the most recent national exam of its subject: the same sections, the same number of questions, the same marks and the same time. Questions come from past papers and their marking guides. Questions you have already <b>mastered</b> still appear, mixed in with the ones you are still learning, just like the real exam. Every paper is mixed up, and answering them keeps your mastery up to date.</p>
  <div class="row" style="gap:12px;flex-wrap:wrap;font-size:14px"><span><i style="display:inline-block;width:12px;height:12px;background:${col.S1};border-radius:3px"></i> Senior 1 topics</span><span><i style="display:inline-block;width:12px;height:12px;background:${col.S2};border-radius:3px"></i> Senior 2 topics</span><span><i style="display:inline-block;width:12px;height:12px;background:${col.S3};border-radius:3px"></i> Senior 3 topics</span></div></div>
  <div class="grid g2" style="margin-top:12px">${ids.map(id=>{const c=SUBCFG[id],x=SUBJECTS.find(s=>s.id===id);if(!c||!x||!sjReady(x))return `<div class="card muted">${c?c.ic+' '+esc(c.name):id}: coming soon</div>`;const bl=natBlend(id);const ok=!p||subjAllowed(id);const obj=!p?null:(id===S.subj?p:((p.sd&&p.sd[id])||{}));const ms=obj?mqStat(mqSetOf(obj,PACKS[id].bank),PACKS[id].bank):null;
   return `<div class="card" style="margin:0"><div style="font-size:34px">${c.ic}</div><h3 style="margin:2px 0">${esc(c.full)}</h3><div class="muted" style="font-size:14px">Set like the <b>${c.year}</b> national exam · ${c.fq} questions · 100 marks · ${c.fmin/60} hours</div>
@@ -6669,7 +6669,7 @@ function natFill(qs,target){const seen=P().seen||{};let marks=qs.reduce((t,q)=>t
  let guard=0;while(marks<target-0.5&&guard++<80){const need=target-marks;
   let c=BANK.filter(q=>tps.includes(q.tp)&&!used.has(q.id)&&!q.cq&&q.t!=='wr'&&q.m<=need);if(!c.length)break;
   const big=c.filter(q=>q.m>=Math.min(3,need));if(big.length&&need>=3)c=big;
-  const pp=P(),qrr=qrOf(pp);c=c.map(q=>({q,k:(seen[q.id]||0)+Math.random()*1.6+(isQM(pp,q.id,qrr)?50:0)})).sort((a,b)=>a.k-b.k);const q=c[0].q;used.add(q.id);marks+=q.m;
+  const pp=P(),qrr=qrOf(pp);c=c.map(q=>({q,k:(seen[q.id]||0)+Math.random()*1.6})).sort((a,b)=>a.k-b.k);const q=c[0].q;used.add(q.id);marks+=q.m;
   let at=-1;rows.forEach((r,i)=>{if(r.q.tp===q.tp)at=i;});rows.splice(at+1,0,{q,sec:null});}
  const out=rows.map(r=>r.q);out.secs={};rows.forEach((r,i)=>{if(r.sec)out.secs[i]=r.sec;});return out;}
 function natStart(id,half){const x=SUBJECTS.find(s=>s.id===id);if(!x||!sjReady(x))return;
@@ -6815,7 +6815,7 @@ ${faithPick()}
 /* ============== BUILD SESSIONS ============== */
 function pickFrom(tp,m,used,nc){const seen=P().seen;let c=BANK.filter(q=>q.tp===tp&&!used.has(q.id)&&!((nc||m!=null)&&q.cq)&&(m==null?q.t!=='wr':q.m===m));
  if(!c.length&&m!=null)return pickFrom(tp,null,used,true);if(!c.length)return null;
- const pp=P(),qrr=qrOf(pp);c=c.map(q=>({q,k:(seen[q.id]||0)+Math.random()*1.6-(q.cq?1.3:0)+(isQM(pp,q.id,qrr)?50:0)-(qrr[q.id]!=null&&qrr[q.id]<1?1.2:0)})).sort((a,b)=>a.k-b.k);used.add(c[0].q.id);return c[0].q;}
+ const pp=P(),qrr=qrOf(pp);c=c.map(q=>({q,k:(seen[q.id]||0)+Math.random()*1.6-(q.cq?1.3:0)+(!NATX&&isQM(pp,q.id,qrr)?50:0)-(qrr[q.id]!=null&&qrr[q.id]<1?1.2:0)})).sort((a,b)=>a.k-b.k);used.add(c[0].q.id);return c[0].q;}
 function buildQs(k){const m=MODES[k],used=new Set();let qs=[];
  if(m.full){if(SJ().full2)return SJ().full2(used);BLUE.forEach(([tp,mk])=>{const q=pickFrom(tp,mk,used);if(q)qs.push(q);});return qs;}
  const order=TOPICS.map(t=>t.id).filter(t=>t!==faithSkip());
