@@ -7524,6 +7524,198 @@ BANK.slice(_a17).forEach(q=>q.yr=2017);
 PACKS.phy3={bank:BANK,words:WORDS,lessons:LESSONS,figs:FIGS,master:MASTER};
 })();
 (function(){
+/* ===== GEOGRAPHY CHAMPIONS S3 (SENIOR 1 TO 3) QUESTION BANK: built from the Ordinary Level national exams 2010 to 2026 and their marking guides ===== */
+const BANK=[]; let CUR='phys', CPS=null; const _cnt={}; const PASS={}; let Y=0, CLV=null;
+function LV(l){CLV=l;}
+function T(t){CUR=t;CPS=null;CLV=null;}
+function PSG(id,t,x,y){PASS[id]={t,x:x.split('\n\n').map(p=>'<p>'+p.trim()+'</p>').join(''),y};CPS=id;}
+function add(o){o.tp=CUR;o.lv='S3';if(Y)o.yr=Y;if(CLV)o.lvf=CLV;if(CPS)o.ps=CPS;_cnt[CUR]=(_cnt[CUR]||0)+1;o.id='gs-'+CUR+'-'+_cnt[CUR];BANK.push(o);}
+function MC(m,q,o,a,w,x){add(Object.assign({t:'mc',m,q,o,a,w},x||{}));}
+function MS(m,q,o,a,w,x){add(Object.assign({t:'ms',m,q,o,a,w},x||{}));}
+function TF(m,s,w,q){add({t:'tf',m,q:q||'State whether the following statements are True or False.',s,w});}
+function MA(m,q,l,r,w,x){add(Object.assign({t:'ma',m,q,l,r,w},x||{}));}
+function FB(m,q,s,o,w,x){if(typeof o==='string'){x=w;w=o;o=undefined;}add(Object.assign({t:'fb',m,q,s,o,w},x||{}));}
+function CL(m,q,c,i,w,x){add(Object.assign({t:'cl',m,q,c,i,w},x||{}));}
+function OR(m,q,i,w){add({t:'or',m,q,i,w});}
+function WR(m,q,o){add(Object.assign({t:'wr',m,q,min:60,max:150},o||{}));}
+const _HASH=new Set(['red','g','no','one','two','six','war','tax','own','low','cut','eye']);
+function kfix(a){const s=a.trim().toLowerCase();if(a[0]==='#')return a;if(_HASH.has(s)||(/^[0-9][0-9 .,:\-]*$/.test(s)&&s.replace(/\D/g,'').length<=2))return '#'+a;return a;}
+function OP(m,q,k,ans,per,w,x){add(Object.assign({t:'op',m,q,k:k.map(g=>g.split('|').map(kfix).join('|')),ans,per:per||1,w},x||{}));}
+function NU(m,q,p,w,x){add(Object.assign({t:'nu',m,q,p,w},x||{}));}
+const FIGS={};
+/*@@add:q_geo1@@*/
+/* PHYS: Earth, rocks, landforms */
+T('phys');Y=2026;LV('S2');
+MC(2,'Which of the following is a key characteristic of a planet?',['It produces its own light.','It rotates on its own axis.','It has a tail like a comet.','It stops moving at night.'],1,'A planet is a heavenly body that rotates on its axis and revolves around the sun.');
+MC(2,'A planet is best described as a heavenly body that:',['Moves randomly in space','Is always oval in shape','Revolves around the sun'],2,'Planets revolve around the sun in fixed paths called orbits.');
+MC(2,'Lake Kivu was formed mainly as a result of:',['River deposition','Crustal warping','Faulting','Lava damming'],2,'Lake Kivu lies in the Western (Albertine) Rift Valley, formed by faulting.');
+MC(2,'Which of the following is a lake formed when lava blocks a river valley?',['Crater lake','Oxbow lake','Alluvial lake','Lava-dammed lake'],3,'Lava flows can block a river valley and form a lava-dammed lake (e.g. Lake Bunyonyi).');
+TF(4,[['Lakes formed by lava flows are called crater lakes.',false],['Rivers and lakes provide water for domestic and industrial purposes.',true],['Lake Victoria is the largest human-made lake in the world.',false],['Drainage refers to the natural removal of water from the land through rivers and streams.',true]],'Crater lakes form in volcanic craters; Lake Victoria is natural, a tectonic depression lake.','Write True or False.');
+LV('S3');
+FB(6,'Fill in the blanks with: faults, plateaus, a horst, folding, tensional forces, intrusive landforms.',[['The bending of rock layers due to compressional forces is known as ___ .','folding',['faults','plateaus','a horst','folding','tensional forces','intrusive landforms']],['The upward-thrown block formed between two faults is called ___ .','a horst',['faults','plateaus','a horst','folding','tensional forces','intrusive landforms']],['Faulting mainly occurs due to ___ , which cause the Earth’s crust to crack and move.','tensional forces',['faults','plateaus','a horst','folding','tensional forces','intrusive landforms']],['Large, gently raised or lowered areas of the Earth’s crust formed by warping are called ___ .','plateaus',['faults','plateaus','a horst','folding','tensional forces','intrusive landforms']],['Solidified magma that cools below the Earth’s surface forms ___ .','intrusive landforms',['faults','plateaus','a horst','folding','tensional forces','intrusive landforms']],['Earthquakes are mainly caused by sudden movements along ___ in the Earth’s crust.','faults',['faults','plateaus','a horst','folding','tensional forces','intrusive landforms']]],'Compression → folding; tension → faulting; warping → plateaus and basins.');
+LV('S2');
+MC(1,'If limestone changes into marble after heat and pressure, this shows that:',['Sedimentary rocks can be altered into metamorphic rocks.','Igneous rocks can turn into sedimentary rocks.','Metamorphic rocks are the oldest rocks.','Rocks cannot change once formed.'],0,'Limestone (sedimentary) becomes marble (metamorphic) through heat and pressure.');
+MC(2,'The importance of rocks in human activities is best demonstrated when:',['Rocks undergo weathering','Sediments are transported by rivers','Lava cools at the Earth’s surface','Granite is used for building and construction'],3,'Granite is used for building, roads and construction.');
+MC(2,'A diagram shows igneous rock weathered, deposited as sediment, and later compressed into rock. This represents:',['Rock deterioration','Soil formation','The rock cycle','Volcanicity'],2,'The rock cycle shows how rocks change from one type to another.');
+MC(2,'Sedimentary rocks are more likely to contain fossils than igneous rocks because they:',['Are formed under high temperature','Are deposited in layers at the Earth’s surface','Are composed mainly of crystals','Undergo intense pressure'],1,'Layers bury dead plants and animals gently; heat of igneous rocks destroys them.');
+LV('S3');
+OP(7,'Evaluate the impact of relief features on settlement.',['plain|gentle slope','steep|mountain|hillside|landslide|erosion','plateau|ridge','valley|swamp|flood|malaria','road|transport|accessib'],'Plains and gentle slopes attract dense settlement because it is easy to build houses and roads. Steep mountain slopes discourage settlement because of landslides and soil erosion. Plateaus and ridge tops attract settlement with cool temperatures and good drainage. Valley bottoms and swamps are avoided because of flooding and malaria. Flat relief makes roads and transport easier.',1.4);
+Y=2025;LV('S2');
+MC(2,'A group of stars forming a pattern in the sky is called a:',['Galaxy','Constellation','Comet','Meteor'],1,'A constellation is a group of stars that form a pattern.');
+MA(2,'Match the layer of the Earth’s crust with its other name.',['Continental crust','Oceanic crust'],['SIAL','SIMA'],'Continental crust is SIAL (silica and aluminium); oceanic crust is SIMA (silica and magnesium).');
+MC(2,'Which type of rock is formed from the remains of organisms, such as coal?',['Organically formed sedimentary rocks','Igneous rocks','Metamorphic rocks'],0,'Coal and some limestone come from organic remains.');
+MC(2,'The process that changes rocks by intense heat and pressure is:',['Deposition','Metamorphism','Erosion','Weathering'],1,'Metamorphism changes existing rocks into metamorphic rocks.');
+
+/* WEA: weather, climate, vegetation, environment */
+T('wea');Y=2026;LV('S2');
+MC(2,'One major effect of ozone depletion is:',['Increase in skin cancer','Stopping volcanic activities','Earthquakes','Soil erosion'],0,'Less ozone lets more harmful ultraviolet rays reach Earth, causing skin cancer.');
+MC(2,'Which of the following best describes environmental degradation?',['Deterioration of the environment due to human activities','Improvement in environmental quality','Planting trees mixed with crops','Protection of wildlife and the environment'],0,'Degradation means the environment gets worse, for example by deforestation and pollution.');
+MC(2,'How does rainfall influence vegetation distribution in Rwanda?',['Areas with low rainfall have dense forests.','Rainfall has no effect on plant growth.','Areas with high rainfall support thick vegetation.','Rainfall only affects animals, not plants.'],2,'High rainfall supports thick vegetation such as forests (e.g. Nyungwe).');
+MC(2,'How do human activities influence vegetation in Rwanda?',['Humans can both destroy and conserve vegetation.','Humans always protect vegetation.','Human activities have no effect on vegetation.','Humans only affect planted vegetation.'],0,'People cut trees but can also plant and protect them.');
+MA(7,'Match each weather element with its measuring instrument.',['Atmospheric pressure','Temperature','Rainfall','Wind speed','Wind direction','Relative humidity','Sunshine'],['Barometer','Thermometer','Rain gauge','Anemometer','Wind vane','Hygrometer','Sunshine recorder'],'Weather elements are measured with instruments at a weather station.');
+Y=2024;LV('S2');
+MC(2,'Which layer of the atmosphere is closest to the Earth and contains weather?',['Stratosphere','Mesosphere','Troposphere','Exosphere'],2,'The troposphere is where clouds, rain and weather occur.');
+MC(2,'The best way to control soil erosion on steep slopes is:',['Contour farming and terracing','Burning bushes','Cutting trees','Overgrazing'],0,'Terraces and contours slow water runoff.');
+MC(2,'How do forests help reduce global warming?',['By increasing the absorption of carbon dioxide from the atmosphere.','By releasing more carbon dioxide.','By blocking rainfall.'],0,'Trees absorb carbon dioxide during photosynthesis.');
+MC(2,'Which factors determine the type of vegetation in an area?',['Temperature, rainfall and soil type','Religion and language','Population only','Roads and buildings'],0,'Climate and soil control the type of vegetation.');
+MC(2,'Savanna vegetation is described as:',['Wide open areas with scattered trees and shrubs','Dense forest with many layers','Bare desert sand','Mountain snow'],0,'Savanna: grasses with scattered trees, in areas with a dry season.');
+Y=2026;LV('S3');
+OP(4,'Give any four characteristics of the equatorial forest.',['evergreen','layer|canopy|emergent|understorey','diversity|many species','undergrowth|liana|climber|epiphyte','hardwood|mahogany|ebony|buttress'],'Evergreen trees; layered structure of emergent trees, canopy and understorey; high species diversity; dense undergrowth with lianas and epiphytes; hardwood trees such as mahogany with buttress roots.',1);
+OP(1,'Name the type of vegetation in a photograph that shows wide grassland with scattered trees and grazing cattle.',['savannah|savanna|grassland'],'Savannah grassland.',1);
+OP(1,'What type of photograph is taken with the camera held horizontally from the ground?',['ground|horizontal'],'A ground (horizontal) photograph.',1);
+
+/* POP: population, settlement, migration */
+T('pop');Y=2026;LV('S2');
+MC(1,'Which of the following is a characteristic of a nucleated settlement?',['Houses scattered widely apart.','Houses concentrated in one place.','Houses arranged along a road.','A single isolated house.'],1,'Nucleated (clustered) settlement: houses grouped around a centre.');
+MC(2,'Why are some areas of Africa sparsely populated?',['Due to harsh climates, such as deserts and arid regions.','Due to abundant rainfall and fertile soils.','Due to high levels of urbanization.','Due to government policies encouraging population growth.'],0,'Deserts and arid areas have little water and poor soil.');
+MA(4,'Match the terms with their descriptions.',['Fertility rate','Population density','Birth rate','Death rate'],['The average number of children born to a woman during her reproductive years.','The number of people per square kilometre.','The number of live births per 1000 people per year.','The number of deaths per 1000 people per year.'],'Fertility rate = children per woman; density = people per km²; birth rate = births per 1000; death rate = deaths per 1000.');
+LV('S3');
+MC(1,'To reduce rural-urban migration caused by unemployment, the most effective strategy is:',['Increasing taxes in rural areas','Building more prisons in towns','Establishing agro-processing industries in rural areas','Discouraging population censuses'],2,'Jobs in rural areas keep people from moving to towns.');
+MC(2,'A district has high population pressure and land shortage. Which policy best addresses migration and environmental degradation?',['Encouraging large families','Land consolidation programmes','Forcing people to leave that district','Promoting informal settlements'],1,'Land consolidation makes land use efficient and reduces pressure.');
+MC(2,'If Rwanda receives more skilled professionals, the most likely new outcome is:',['Increased depopulation','Reduced demand for services','Increased political instability','Improved service delivery'],3,'Skilled workers improve health, education and other services.');
+MC(2,'If climate change increases droughts in the Eastern Province, the most likely movement is:',['Leisure migration with the family','External tourism with fewer tourists','Internal migration in search of pasture and water','None of the above'],2,'People and animals move to find pasture and water.');
+Y=2025;LV('S1');
+MC(2,'What is a population census?',['A study of population preferences','An official count of a population.','A prediction of future population growth','A way of controlling population growth.'],1,'A census is an official count of people.');
+MC(2,'Which is NOT a physical factor influencing population distribution?',['Climate','Soil fertility','Religion','Relief'],2,'Religion is a human (social) factor.');
+MC(2,'Why do many people settle near transport routes?',['Along transportation routes like roads','In deserts','On steep cliffs','In swamps'],0,'Roads bring trade, services and easy movement.');
+MC(2,'Which of the following is an advantage of urban areas?',['It offers employment opportunities.','It has no pollution.','It has no traffic.'],0,'Towns have industries, offices and services.');
+
+/* AGR: farming, forestry, fishing */
+T('agr');Y=2026;LV('S2');
+MC(2,'The main characteristic of subsistence farming in Rwanda is:',['Production for export','Use of modern machinery','Production mainly for family consumption','Large-scale farming'],2,'Subsistence farmers grow food mainly for their own family.');
+MC(2,'Irrigation farming is best described as:',['Farming that depends only on rainfall.','Farming done in dry areas without water.','Growing crops on steep slopes.','Artificial supply of water to crops.'],3,'Irrigation = supplying water to crops by canals, sprinklers or pipes.');
+MC(2,'Which of the following is an effect of deforestation?',['Floods','Landslides','Soil erosion','All of the above'],3,'Without trees, soil is exposed and water runs fast.');
+MC(2,'What role do forests play in water conservation?',['Increase evaporation rates','Prevent water from flowing into rivers','Protect water catchment areas','Block rainfall completely'],2,'Forests protect water sources.');
+MC(2,'The main objective of fish conservation programmes in Rwanda is:',['To increase fish imports','To boost tourism in fishing areas','To develop new fishing technology','To protect endangered fish species'],3,'Conservation keeps fish populations from disappearing.');
+MC(2,'Why is fish considered highly perishable?',['It grows quickly.','It deteriorates soon after being caught.','It is difficult to cook.','It has low demand.'],1,'Fish rots quickly; it needs cooling, drying or smoking.');
+LV('S3');
+OP(7,'Considering economic benefits and environmental costs, which type of farming is generally more beneficial for Rwanda’s development? Justify your answer.',['modern|climate-smart|improved','productivity|seeds|fertili[sz]er|irrigation|mechani','food security','employment|jobs','income|export|revenue','erosion|terrac|contour|mulch|agroforest','biodiversity|forest|water'],'Modern climate-smart farming is more beneficial. It gives higher productivity through improved seeds, fertilizers and irrigation; improves food security; creates employment; increases incomes and exports; reduces soil erosion through terracing, contour farming and mulching; and protects forests and biodiversity by producing more on existing land.',1);
+Y=2025;LV('S2');
+MC(2,'What is irrigation?',['The lake reclamation','The application of water to land for agriculture','The rearing of animals','The clearing of forests for farming'],1,'Irrigation supplies water to crops.');
+MC(2,'How does subsistence farming differ from commercial farming?',['Subsistence farming is small-scale and for personal use, while commercial farming is large-scale and for profit.','Commercial farming is mainly for home use while subsistence is for selling.','Subsistence farming is on large land, commercial on small land.','There is no difference.'],0,'Subsistence: small, home use. Commercial: large, for sale.');
+MC(2,'What is the term for rearing fish in artificial water bodies or ponds?',['Aquaculture','Pisciculture','Horticulture','Agriculture'],1,'Pisciculture is fish farming in ponds.');
+MC(2,'What is a common traditional fishing method in Africa?',['Spearing','Trawling','Seining','Drifting'],0,'Traditional fishermen use spears, baskets and hooks.');
+FB(5,'Fill in the blanks: natural, tropical rainforests, reforestation, afforestation, exploitation.',[['Forestry is the industry that deals with the preservation and ___ of trees.','exploitation',['natural','tropical rainforests','reforestation','afforestation','exploitation']],['Planting trees in an area that previously had no forest is called ___ .','afforestation',['natural','tropical rainforests','reforestation','afforestation','exploitation']],['___ is the planting of trees where a forest has been destroyed.','reforestation',['natural','tropical rainforests','reforestation','afforestation','exploitation']],['Nyungwe Forest is an example of a ___ forest in Rwanda.','natural',['natural','tropical rainforests','reforestation','afforestation','exploitation']],['Hardwood trees, a continuous canopy and thick undergrowth are characteristics of ___ .','tropical rainforests',['natural','tropical rainforests','reforestation','afforestation','exploitation']]],'Afforestation = new forest; reforestation = replant.');
+
+/* MIN: mining, industry, energy */
+T('min');Y=2026;LV('S2');
+MC(2,'The main difference between mining and quarrying is:',['Mining is more dangerous than quarrying.','Quarrying is for construction materials while mining is for minerals.','Mining extracts rocks while quarrying extracts minerals.','Mining uses only manual labour.'],1,'Quarrying gets stone, sand and clay; mining gets minerals like gold and tin.');
+MC(2,'Which factor is most important in deciding where to mine?',['Population density in mining areas','Climate patterns in Rwanda','Availability of mineral deposits','Education level of all Rwandans'],2,'Mining happens where the mineral is found.');
+MC(2,'Gold, diamond and silver are mainly used for:',['Fertilizers','Jewellery making','Cement production','Bricks and tiles'],1,'These precious minerals make jewellery.');
+LV('S3');
+FB(5,'Fill in the blanks: economy, secondary, markets, landlocked, transport costs.',[['Processing raw materials into finished goods, like canned fish or cars, is the role of the ___ industry.','secondary',['economy','secondary','markets','landlocked','transport costs']],['Locating industries near raw materials helps to reduce ___ .','transport costs',['economy','secondary','markets','landlocked','transport costs']],['A large population in urban centres influences industrial location due to the presence of ___ .','markets',['economy','secondary','markets','landlocked','transport costs']],['Industrial development also leads to the diversification of the ___ .','economy',['economy','secondary','markets','landlocked','transport costs']],['One problem affecting industrial development in Rwanda is its status as a ___ country.','landlocked',['economy','secondary','markets','landlocked','transport costs']]],'Secondary industries process; raw materials near factory cut costs.');
+Y=2025;LV('S2');
+MC(2,'Why is a railway or road useful at a mine?',['Facilitate the transport of mined minerals.','Reduce mineral deposits.','Destroy the mine.'],0,'Transport carries minerals to factories and ports.');
+MC(2,'Which energy source is widely available and naturally distributed?',['Fuelwood','Nuclear','Oil'],0,'Fuelwood is widely available but must be used sustainably.');
+OP(5,'State the importance of power and energy in Africa.',['employment|jobs','industr','urban|town','agricultur|irrigation','domestic|home|cooking','transport','revenue|foreign exchange'],'Energy creates employment, develops industries, grows urban centres, improves agricultural production, supplies domestic use, expands transport, and earns government revenue and foreign exchange.',1);
+
+/* TRA: transport, trade, tourism */
+T('tra');Y=2026;LV('S2');
+MC(2,'Which type of tourism is shown when visitors watch chimpanzees and cross the canopy walkway in Nyungwe Forest?',['Religious tourism','Eco-tourism','Cultural tourism','Domestic tourism'],1,'Eco-tourism is about enjoying nature while protecting it.');
+MC(2,'Which factor attracts tourists most to Nyungwe National Park?',['Availability of local hotels','Political instability in neighbouring countries','Biodiversity and natural beauty of the park','Historical artefacts of the park'],2,'Biodiversity and scenery are the main attractions.');
+MC(2,'The major challenge affecting trade in Africa is:',['Low tariffs on exports','Inadequate transport infrastructure','Favourable government regulation','Uncompetitive local industries'],1,'Poor roads, railways and ports raise costs.');
+LV('S3');
+OP(7,'Explain the contribution of tourism to the national economic development of your country and its citizens.',['foreign exchange|foreign currency','job|employment','infrastructure|road|airport|hotel','market|local product|craft','conservation|park|gorilla','community|revenue shar|school|water','culture|heritage'],'Tourism earns foreign exchange, creates jobs for guides and hotel staff, develops infrastructure, provides markets for local products and crafts, funds conservation through park revenue, shares revenue with communities for schools and water, and promotes culture.',1);
+OP(3,'Name the economic activity shown in a photograph of giraffes and zebras in a national park.',['tourism|wildlife'],'Tourism (wildlife viewing).',3);
+Y=2025;LV('S2');
+MC(2,'Which of the following is an example of modern communication?',['Internet','Drums','Smoke signals','Whistles'],0,'The internet allows fast communication.');
+MC(2,'A major problem of road transport is:',['Traffic congestion and accidents','No jobs','No cars'],0,'Congestion and accidents are common on roads.');
+MA(3,'Match the transport type with its meaning.',['Air transport','Water transport','Land transport'],['Use of aircraft to carry people and goods quickly across long distances.','Movement of people and goods using water bodies.','Movement of people and goods using roads and railways.'],'Air = aircraft; water = boats and ships; land = roads and railways.');
+OP(4,'How does Rwanda reduce the problems of being landlocked?',['transit|transport agreement','EAC|AfCFTA|COMESA|member','corridor|central|northern','road|rail|air|rwandair|energy|internet'],'Rwanda signs transit agreements, belongs to EAC, AfCFTA and COMESA, develops the Central and Northern corridors, improves roads, energy and internet, and expands RwandAir.',1);
+/*@@end:q_geo1@@*/
+/*@@add:content_geo@@*/
+const WORDS=[];const _wc={};
+function W(tp,w,m,ex,ic,al){_wc[tp]=(_wc[tp]||0)+1;WORDS.push({id:'gw-'+tp+'-'+_wc[tp],tp,w,m,ex,ic:ic||'',al:al||[],rw:''});}
+W('phys','planet','A heavenly body that revolves around the sun.','Earth is a planet that rotates on its axis.','🪐');
+W('phys','faulting','Cracking and movement of the Earth’s crust caused by tensional forces.','Lake Kivu was formed by faulting.','🌋',['fault']);
+W('phys','folding','Bending of rock layers by compressional forces.','Fold mountains are formed by folding.','🏔️');
+W('phys','horst','The block of land that is thrown upwards between two faults.','A horst is a raised block.','⬆️');
+W('phys','rock cycle','The way rocks change from one type to another over time.','Igneous rock weathers into sediment and becomes sedimentary rock.','🔄');
+W('phys','sedimentary rock','A rock formed from layers of sediments, often with fossils.','Limestone is a sedimentary rock.','🪨');
+W('phys','metamorphic rock','A rock changed by heat and pressure.','Limestone changes to marble.','💎');
+W('phys','intrusive landform','A landform formed when magma cools under the Earth’s surface.','Batholiths are intrusive landforms.','🌋');
+W('wea','weather','The state of the atmosphere in a place at a given time.','Today the weather is rainy.','🌦️');
+W('wea','climate','The average weather of a place over many years (30 years or more).','Rwanda has a tropical highland climate.','🌍');
+W('wea','ozone depletion','The thinning of the ozone layer that protects us from ultraviolet rays.','Ozone depletion can cause skin cancer.','☀️');
+W('wea','vegetation','All the plants that grow naturally in an area.','Rainfall affects vegetation distribution.','🌳');
+W('wea','savanna','Grassland with scattered trees and a dry season.','Akagera has savanna vegetation.','🦒');
+W('wea','environmental degradation','The worsening of the environment due to human activities.','Deforestation causes environmental degradation.','🌍');
+W('pop','nucleated settlement','Houses grouped closely together in one place.','A trading centre is a nucleated settlement.','🏘️');
+W('pop','population density','The number of people per square kilometre.','Rwanda has a high population density.','👥');
+W('pop','birth rate','The number of live births per 1000 people per year.','A high birth rate increases population.','👶');
+W('pop','migration','The movement of people from one place to another.','Rural-urban migration is caused by unemployment.','🚶');
+W('pop','census','An official count of the population.','Rwanda holds a population census every ten years.','📋');
+W('agr','subsistence farming','Small-scale farming mainly for family food.','Subsistence farming feeds the family.','🌽');
+W('agr','irrigation','Supplying water to crops artificially.','Irrigation helps farming in dry areas.','💧');
+W('agr','afforestation','Planting trees where there was no forest before.','Afforestation increases forest cover.','🌱');
+W('agr','reforestation','Planting trees where a forest was destroyed.','Reforestation restores Nyungwe’s edges.','🌲');
+W('agr','pisciculture','Fish farming in ponds.','Pisciculture provides fish to markets.','🐟');
+W('min','quarrying','Taking stone, sand or clay from the ground for construction.','Quarrying provides building materials.','⛏️');
+W('min','mining','Taking minerals from the ground.','Rwanda mines tin, tungsten and coltan.','💎');
+W('min','secondary industry','An industry that processes raw materials into finished goods.','Canning fish is a secondary industry.','🏭');
+W('min','landlocked','A country with no sea coast.','Rwanda is a landlocked country.','🧭');
+W('tra','eco-tourism','Tourism that enjoys nature while protecting it.','Visiting Nyungwe is eco-tourism.','🦍');
+W('tra','foreign exchange','Money from other countries earned by selling goods and services.','Tourists bring foreign exchange.','💵');
+W('tra','transport corridor','A main route that links a country to a sea port.','The Central Corridor links Rwanda to Dar es Salaam.','🛣️');
+const LESSONS={
+phys:[
+ {t:'The Earth and the rock cycle',b:['A planet rotates on its axis and revolves around the sun. The Earth’s crust has SIAL (continents) and SIMA (oceans).','There are three rock types: igneous (from cooled magma), sedimentary (from layers, with fossils) and metamorphic (changed by heat and pressure).','The rock cycle shows how one rock can become another: weathering, deposition, compaction, heat and pressure.']},
+ {t:'Folding, faulting and lakes',b:['Compression makes folding (fold mountains). Tension makes faulting: horsts, rift valleys and rift valley lakes like Lake Kivu.','Lava can block a river valley and make a lava-dammed lake. Volcanoes make crater lakes.','Warping makes large plateaus and basins.']},
+ {t:'Relief and settlement',b:['Gentle slopes and plains attract settlement. Steep slopes and swamps discourage it.','Plateaus and ridge tops are cooler with fewer pests.','Flat relief makes roads easy to build.']}
+],
+wea:[
+ {t:'Weather and instruments',b:['Barometer: pressure. Thermometer: temperature. Rain gauge: rainfall. Anemometer: wind speed. Wind vane: direction. Hygrometer: humidity.','Weather is short-term; climate is the average over years.','The troposphere is the layer closest to the Earth, where weather happens.']},
+ {t:'Vegetation and environment',b:['Rainfall, temperature and soil decide vegetation: equatorial forest (evergreen, layered), savanna (grass and scattered trees).','Humans destroy vegetation by cutting trees but can also conserve it.','Ozone depletion increases skin cancer; forests absorb carbon dioxide.']}
+],
+pop:[
+ {t:'Population and settlement',b:['Population density is people per square kilometre; birth rate and death rate are per 1000 people.','Nucleated settlement: houses in one place. Dispersed: houses far apart. Linear: along a road.','Harsh climates make some areas sparsely populated.']},
+ {t:'Migration and policy',b:['Rural-urban migration is caused by unemployment, so agro-processing industries in rural areas can reduce it.','Land consolidation reduces land shortage and erosion.','Droughts cause internal migration for pasture and water.']}
+],
+agr:[
+ {t:'Types of farming',b:['Subsistence farming: small and for the family. Commercial farming: large and for profit.','Irrigation supplies water to crops. Modern climate-smart farming raises yields and protects soil.','Terracing, contour farming, mulching and agroforestry reduce soil erosion.']},
+ {t:'Forestry and fishing',b:['Afforestation: new forests. Reforestation: replanting destroyed forests.','Deforestation causes floods, landslides and soil erosion. Forests protect water catchment areas.','Fish is perishable, so it is dried, smoked or cooled. Pisciculture is fish farming.']}
+],
+min:[
+ {t:'Mining and quarrying',b:['Mining takes minerals (gold, tin). Quarrying takes building materials (stone, sand).','Mining happens where the minerals are found.','Gold and diamond are used for jewellery.']},
+ {t:'Industry and energy',b:['Secondary industries process raw materials into finished goods.','Industries are placed near raw materials (low transport cost) or near markets.','Energy creates jobs, grows industries and towns and improves farming and transport.']}
+],
+tra:[
+ {t:'Transport and trade',b:['Air, water and land transport. Poor infrastructure is a major challenge for trade in Africa.','Rwanda is landlocked, so it uses the Central and Northern corridors and belongs to EAC, COMESA and AfCFTA.','Modern communication such as the internet speeds up trade.']},
+ {t:'Tourism',b:['Tourism earns foreign exchange, creates jobs and builds infrastructure.','Eco-tourism (Nyungwe, Akagera, Volcanoes) pays for conservation and shares revenue with communities.','Wildlife, culture and scenery attract tourists.']}
+]
+};
+const MASTER={};
+const _mk=(em,t,b,use,st,tt,pq,pa)=>[{k:'🌍 See it',em,t,b,use},{k:'🔬 Try it',t:tt,steps:st},{k:'🔮 Think',t:'Think about it',pred:{q:pq,a:pa}}];
+MASTER.phys=_mk('🪨🌋🔄🏔️','Rocks tell a story',['Every rock has a story: cooled lava, layers of mud, or changed by heat.','Sedimentary rocks keep fossils; igneous rocks do not.','The rock cycle never stops.'],['Granite is used to build houses.','Limestone makes cement.','Marble is used for floors and statues.'],['Collect three small stones.','Look at colour, layers and crystals.','Decide: igneous, sedimentary or metamorphic.','Say it: layers and fossils mean sedimentary.'],'Sort your stones','Why can you find fossils in sedimentary rocks but not in igneous rocks?','Sediment settles in layers and buries plants and animals gently. The heat of igneous rocks destroys them.');
+MASTER.wea=_mk('🌦️🌡️💧🌳','Weather around you',['Weather changes daily; climate is the long-term average.','Each element has an instrument.','Rainfall and temperature decide vegetation.'],['Farmers use forecasts to plant.','Airports use wind data.','Tourists choose when to visit parks.'],['Look at the sky each morning for one week.','Write temperature, rain and wind in a table.','Match each with its instrument.','Say it: weather is today, climate is the average.'],'Weather diary','What happens to vegetation if rainfall decreases?','Thick forest changes to savanna grass and then to scrub, because plants need water.');
+MASTER.pop=_mk('👥🏘️🚶📋','People and places',['More people live where it is safe, flat and has water.','Migration moves people for jobs, land or safety.','Density is people per square kilometre.'],['Governments plan schools with census data.','Towns grow when people migrate.','Land consolidation reduces pressure.'],['Count the houses on your street.','Draw them: clustered, scattered or in a line.','Name the settlement type.','Say it: nucleated means one place.'],'Map your village','Why do young people move to towns?','They look for jobs, schools and services; agro-industries in rural areas can reduce this.');
+MASTER.agr=_mk('🌽💧🌳🐟','Food from the land',['Farming feeds a country.','Modern farming gives more food and protects the soil.','Forests protect water.'],['Terraces stop soil erosion.','Irrigation grows crops in dry seasons.','Fish ponds give protein.'],['Visit a field or garden.','Look for terraces, mulch or irrigation.','Write one benefit of each.','Say it: more food, less erosion.'],'Farm walk','Why does cutting trees cause floods?','Without trees, rain runs quickly into rivers and the soil is washed away.');
+MASTER.min=_mk('⛏️🏭💎⚡','Minerals and factories',['Minerals are mined; stone is quarried.','Factories process raw materials.','Energy powers industry.'],['Cement from limestone builds houses.','Gold makes jewellery.','Fish is canned in factories.'],['List five things made in a factory.','Write their raw materials.','Say where the factory should be.','Say it: near raw materials or markets.'],'Where to build a factory?','Why is Rwanda’s landlocked position a problem for industry?','Goods travel far to ports, so transport costs are high.');
+MASTER.tra=_mk('✈️🦍🛣️💵','Moving and visiting',['Roads, railways, air and water carry goods and people.','Rwanda trades through corridors to the sea.','Tourism brings money, jobs and conservation.'],['Gorilla permits fund parks.','Corridors reduce transport costs.','Hotels create jobs.'],['Name three tourist places in Rwanda.','Write what attracts tourists to each.','Write one benefit to local people.','Say it: wildlife, culture and scenery attract tourists.'],'Plan a tourist visit','How do tourist parks help local communities?','Through revenue sharing: schools, roads and water facilities, and jobs for guides.');
+/*@@end:content_geo@@*/
+PACKS.geo3={bank:BANK,words:WORDS,lessons:LESSONS,passages:PASS,figs:FIGS,master:MASTER};
+})();
+(function(){
 /* ===== KINYARWANDA CHAMPIONS S3 (SENIOR 1 TO 3) QUESTION BANK: built from the Ordinary Level national exams 2010 to 2026 and their marking guides ===== */
 const BANK=[]; let CUR='umw', CPS=null; const _cnt={}; const PASS={}; let Y=0, CLV=null;
 function LV(l){CLV=l;}
@@ -8299,6 +8491,23 @@ const SUBCFG={
    {"id": "ihan", "ic": "✉️", "en": "Ihangamwandiko n’amabaruwa", "rw": "Ihangamwandiko", "c": "#db2777"}],
   blue:[["umw", 1], ["umw", 1], ["umw", 1], ["umw", 1], ["umw", 1], ["umw", 3], ["ikib", 1], ["ikib", 1], ["ikib", 1], ["ikib", 1], ["ikib", 1], ["amag", 1], ["amag", 1], ["amag", 1], ["ubuv", 1], ["ubuv", 1], ["ihin", 10], ["ihan", 15]],
   full2(used){return s3Full2(this,used);}}
+ ,geo3:{id:'geo3',name:'Geography Champions S3',short:'GEO',full:'Geography and Environment (Senior 1 to 3)',upper:'GEOGRAPHY AND ENVIRONMENT',code:'S3 GEO',year:2026,ic:'🌍',lvl:'S3',fmin:180,fq:22,nA:9,nB:7,nC:4,
+  desc:"Practise <b>Geography and Environment</b> for Senior 1, 2 and 3: physical geography, weather and vegetation, population, farming, minerals and industry, transport and tourism, set like the 2026 national exam.",
+  rwdesc:"Witoze Ubumenyi bw'Isi (Geography) witegura ikizamini cya Leta cya S3.",
+  fullD:"full paper set like the 2026 exam, three hours",
+  fullNote:"This paper follows the 2026 O-Level Geography and Environment exam, three hours: Part I Physical Geography (50 marks) and Part II Human and Economic Geography (50 marks). Questions come from the past papers and their marking guides.",
+  instr:"This paper has <b>two parts</b>: Part I Physical Geography (50 marks) and Part II Human and Economic Geography (50 marks). Use only a blue or black pen.",
+  secA:"PART I: PHYSICAL GEOGRAPHY (50 marks)",secB:"PART II: HUMAN AND ECONOMIC GEOGRAPHY, SECTION A (29 marks)",secC:"PART II: SECTION B (21 marks)",secD:"PART II: SECTION B (21 marks)",
+  short10:{"phys": "Earth", "wea": "Weather", "pop": "Population", "agr": "Farming", "min": "Industry", "tra": "Trade"},
+  topics:[
+   {"id": "phys", "ic": "🪨", "en": "Earth, rocks and landforms", "rw": "Isi, ibitare n’imiterere y’ubutaka", "c": "#78350f"},
+   {"id": "wea", "ic": "🌦️", "en": "Weather, vegetation and environment", "rw": "Ikirere, ibimera n’ibidukikije", "c": "#0369a1"},
+   {"id": "pop", "ic": "👥", "en": "Population, settlement and migration", "rw": "Abaturage, imiturire n’ubwimukira", "c": "#7c3aed"},
+   {"id": "agr", "ic": "🌽", "en": "Farming, forestry and fishing", "rw": "Ubuhinzi, amashyamba n’uburobyi", "c": "#15803d"},
+   {"id": "min", "ic": "⛏️", "en": "Mining, industry and energy", "rw": "Ubucukuzi, inganda n’ingufu", "c": "#b45309"},
+   {"id": "tra", "ic": "✈️", "en": "Transport, trade and tourism", "rw": "Ubwikorezi, ubucuruzi n’ubukerarugendo", "c": "#db2777"}],
+  blue:[["phys", 2], ["phys", 2], ["phys", 2], ["wea", 2], ["wea", 2], ["wea", 2], ["phys", 4], ["wea", 4], ["phys", 7], ["pop", 2], ["pop", 2], ["agr", 2], ["agr", 2], ["pop", 4], ["min", 2], ["min", 2], ["tra", 2], ["tra", 2], ["agr", 7], ["min", 5], ["tra", 7], ["pop", 2]],
+  full2(used){return s3Full2(this,used);}}
  ,bio:{id:'bio',name:'Biology Champions',short:'BIO',full:'Biology and Health Sciences',upper:'BIOLOGY AND HEALTH SCIENCES',code:'S3 BIO',year:2026,ic:'🧬',lvl:'S3',fmin:180,fq:22,nA:15,nB:5,
   desc:'Practise <b>Biology and Health Sciences</b> for the Senior 3 (Ordinary Level) national exam: cells, classification, nutrition, transport, respiration, reproduction, genetics, ecology and health, set the same way as the 2023 exam.',
   rwdesc:"Witoze Ibinyabuzima (Biology) witegura ikizamini cya Leta cya S3.",
@@ -8479,6 +8688,7 @@ const SUBJECTS=[
  {id:'phy3',name:'Physics Champions',full:'Physics (Senior 3)',ic:'⚡',cl:'sjc',lv:'S3'},
  {id:'eng3',name:'English Champions S3',full:'English (Senior 1 to 3)',ic:'📖',cl:'sje',lv:'S3'},
  {id:'kin3',name:'Kinyarwanda Champions S3',full:'Kinyarwanda (Senior 1 to 3)',ic:'🇷🇼',cl:'sje',lv:'S3'},
+ {id:'geo3',name:'Geography Champions S3',full:'Geography and Environment (Senior 1 to 3)',ic:'🌍',cl:'sje',lv:'S3'},
  {id:'m3',name:'Maths Champions S3',full:'Mathematics (Senior 3)',ic:'➗',cl:'sjb',lv:'S3'}];
 function subjLv(id){const x=SUBJECTS.find(s=>s.id===id);return x&&x.lv||'P6';}
 function lvText(id){return subjLv(id)==='S3'?'S3':'P6';}
@@ -11998,6 +12208,8 @@ const CLVS=['P1','P2','P3','P4','P5','P6','S1','S2','S3','S4','S5','S6'];
    The built-in Senior questions are written for the Senior 3 national exam, which also tests Senior 1 and Senior 2 work.
    Each question gets the grade whose syllabus teaches its topic: S1 and S2 classes practise their own topics, S3 practises all three. */
 const SENG={
+ geo3:{def:{"phys": "S2", "wea": "S2", "pop": "S2", "agr": "S2", "min": "S2", "tra": "S2"},
+  rules:[["S3", "evaluate|justify|explain|assume|suppose|imagine"], ["S2", "which|describe|how"], ["S1", "name|match|define|true"]]},
  kin3:{def:{"umw": "S2", "ikib": "S3", "amag": "S2", "ubuv": "S2", "ihin": "S3", "ihan": "S2"},
   rules:[["S3", "inteko|ngenga|uturemajambo|igenamajwi|ruhamwa"], ["S2", "inshoberamahanga|igisakuzo|imigani"], ["S1", "impuzanyito|imbusane|izina"]]},
  eng3:{def:{"comp": "S2", "vocab": "S1", "gram": "S2", "sent": "S3", "spell": "S1", "summ": "S3", "writ": "S2"},
