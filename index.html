@@ -11540,6 +11540,13 @@ async function tSync(){const me=TUR();if(!tCloudReady()||tSync.busy)return;tSync
  if(Date.now()-(tSync.fl||0)>60000){tSync.fl=Date.now();featLoad();}
  try{
   const st=await rpc('my_status',{},true);if(st&&st.status){if(me.appr!==st.status||!!me.owner!==!!st.owner){me.appr=st.status;me.owner=!!st.owner;changed=true;save();}}
+  /* refresh my own class name and my other classes from the server (replaces old copies kept on this device) */
+  try{if(!me.parent){const rr=await cfetch('/rest/v1/teachers?select=id,username,cls,name,school,parent_acct&or=(id.eq.'+encodeURIComponent(me.id)+',parent_acct.eq.'+encodeURIComponent(me.id)+')',{},true)||[];
+   rr.forEach(r=>{if(r.id===me.id){if((me.upd||0)<=(me.cupd||0)&&r.cls&&r.cls!==me.cls){me.cls=r.cls;changed=true;save();}return;}
+    let x=accts().find(y=>y.id===r.id);if(!x){x={id:r.id};accts().push(x);changed=true;}
+    if(x.cls!==r.cls||x.name!==r.name){changed=true;}
+    Object.assign(x,{name:r.name,school:r.school,cls:r.cls,user:r.username,salt:me.salt,hash:me.hash,q:me.q,asalt:'',ahash:'',role:'teacher',created:me.created,parent:me.id,lv:x.lv||{d:'P6',s:{}},appr:'approved',cloud:1,cdu:x.cdu||0,csig:x.csig||'',last:x.last||''});delete x.remote;});
+   if(changed)save();}}catch(e){if(isNetErr(e))throw e;}
   /* classes of other teachers that I joined, and teachers asking to join mine */
   try{const pr=priOf(me);const L=await rpc('cm_list',{},true)||[];const jl=[],jj=[];
    L.forEach(m=>{jj.push({mid:m.mid,root:m.root_id,st:m.status,name:m.owner&&m.owner.name,cls:m.owner&&m.owner.cls});(m.classes||[]).forEach(c=>jl.push({id:c.id,cls:c.cls,root:m.root_id,name:m.owner&&m.owner.name}));});
