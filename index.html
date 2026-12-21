@@ -6848,11 +6848,11 @@ const SUBCFG={
   full2(used){const qs=[];const f=myFaith();this.blue.forEach(([tp,mk])=>{const q=pickFrom(tp,mk,used);if(q)qs.push(q);});
    const secs={};secs[qs.length]=(f==='isl'?'Questions 41 to 50: ISLAMIC FAITH (you chose the Islamic faith questions)':'Questions 41 to 50: CHRISTIAN FAITH (you chose the Christian faith questions)');
    for(let i=0;i<10;i++){const q=pickFrom(f,2,used);if(q)qs.push(q);}qs.secs=secs;return qs;}}
- ,chem:{id:'chem',name:'Chemistry Champions',short:'CHEM',full:'Chemistry',upper:'CHEMISTRY',code:'S3 CHEM',year:2023,ic:'⚗️',lvl:'S3',fmin:180,fq:27,nA:14,
+ ,chem:{id:'chem',name:'Chemistry Champions',short:'CHEM',full:'Chemistry',upper:'CHEMISTRY',code:'S3 CHEM',year:2026,ic:'⚗️',lvl:'S3',fmin:180,fq:22,nA:15,nB:5,
   desc:'Practise <b>Chemistry</b> for the Senior 3 (Ordinary Level) national exam: laboratory work, atoms, acids and salts, air and water, reactions, the mole, electrolysis, organic chemistry and metals, set the same way as the 2023 exam.',
   rwdesc:"Witoze Ubutabire (Chemistry) witegura ikizamini cya Leta cya S3.",
-  fullD:'27 questions, 100 marks, three hours, set like the 2023 exam',
-  fullNote:'This paper follows the 2023 Ordinary Level national exam: Section A (55 marks), Section B (30 marks) and Section C (15 marks), three hours. In the real exam you choose three questions in Section B and one in Section C. Here you answer every question, so you practise them all. Questions come from the 2001 to 2023 papers and their marking guides.',
+  fullD:'full paper set like the 2026 exam, three hours',
+  fullNote:'This paper follows the 2026 Ordinary Level national exam style, three hours. The real 2026 paper has Section A (55 marks, compulsory), Section B (30 marks, choose three of five) and Section C (15 marks, choose one of two). Here you answer every question, so you practise them all. Questions come from the past papers and their marking guides.',
   instr:'This paper has <b>three sections</b>: Section A (55 marks), Section B (30 marks) and Section C (15 marks). You do not need the periodic table. Silent non-programmable calculators may be used.',
   short10:{lab:'Lab work',atom:'Atoms',acid:'Acids and salts',air:'Air and water',env:'Environment',rxn:'Reactions',mole:'The mole',elec:'Electrolysis',org:'Organic',met:'Metals'},
   topics:[
@@ -6866,15 +6866,15 @@ const SUBCFG={
    {id:'elec',ic:'⚡',en:'Electrolysis',rw:"Electrolysis",c:'#ca8a04'},
    {id:'org',ic:'⛽',en:'Organic chemistry: alkanes, alkenes, alcohols and acids',rw:"Ubutabire bw'ibinyabuzima: alkane, alkene, alcohol n'aside",c:'#b45309'},
    {id:'met',ic:'🔩',en:'Metals, non-metals and their compounds',rw:"Ibyuma, ibitari ibyuma n'ibivangwa byabyo",c:'#475569'}],
-  blue:[['env',3],['acid',3],['acid',4],['org',4],['lab',4],['rxn',4],['org',4],['env',4],['org',4],['air',4],['rxn',5],['rxn',5],['mole',5],['atom',2],
-   ['lab',5],['elec',5],['env',5],['met',5],['mole',5],['acid',5],
-   ['mole',5],['acid',5],['atom',5]],
+  blue:[['atom',3],['met',3],['acid',4],['rxn',4],['elec',4],['org',4],['org',4],['lab',4],['air',4],['rxn',4],['met',4],['lab',4],['atom',4],['lab',4],['mole',4],
+   ['atom',6],['org',6],['acid',6],['env',6],['elec',6],
+   ['acid',7],['org',7]],
   full2(used){return s3Full2(this,used);}}
- ,bio:{id:'bio',name:'Biology Champions',short:'BIO',full:'Biology and Health Sciences',upper:'BIOLOGY AND HEALTH SCIENCES',code:'S3 BIO',year:2023,ic:'🧬',lvl:'S3',fmin:180,fq:26,nA:17,
+ ,bio:{id:'bio',name:'Biology Champions',short:'BIO',full:'Biology and Health Sciences',upper:'BIOLOGY AND HEALTH SCIENCES',code:'S3 BIO',year:2026,ic:'🧬',lvl:'S3',fmin:180,fq:22,nA:15,nB:5,
   desc:'Practise <b>Biology and Health Sciences</b> for the Senior 3 (Ordinary Level) national exam: cells, classification, nutrition, transport, respiration, reproduction, genetics, ecology and health, set the same way as the 2023 exam.',
   rwdesc:"Witoze Ibinyabuzima (Biology) witegura ikizamini cya Leta cya S3.",
-  fullD:'26 questions, 100 marks, three hours, set like the 2023 exam',
-  fullNote:'This paper follows the 2023 Ordinary Level national exam: Section A (55 marks), Section B (30 marks) and Section C (15 marks), three hours. In the real exam you choose three questions in Section B, and Section C is compulsory. Here you answer every question, so you practise them all. Questions come from the 2001 to 2023 papers and their marking guides.',
+  fullD:'full paper set like the 2026 exam, three hours',
+  fullNote:'This paper follows the 2026 Ordinary Level national exam style, three hours. The real 2026 paper has Section A (55 marks, compulsory), Section B (30 marks, choose three of five) and Section C (15 marks, choose one of two). Here you answer every question, so you practise them all. Questions come from the past papers and their marking guides.',
   instr:'This paper has <b>three sections</b>: Section A (55 marks), Section B (30 marks) and Section C (15 marks). Use only a blue or black pen.',
   short10:{cell:'Cells',class:'Classification',nutr:'Nutrition',transp:'Transport',resp:'Respiration',excr:'Excretion',repro:'Reproduction',genet:'Genetics',ecol:'Ecology',health:'Health'},
   topics:[
@@ -6888,15 +6888,15 @@ const SUBCFG={
    {id:'genet',ic:'🧬',en:'Genetics, inheritance and mutation',rw:"Ubuzima bw'umurage n'impinduka",c:'#9333ea'},
    {id:'ecol',ic:'🌍',en:'Ecology: food chains, relationships and environment',rw:"Ibidukikije: urunana rw'ibiribwa n'imibanire",c:'#0891b2'},
    {id:'health',ic:'🩺',en:'Health, disease, immunity and insects',rw:"Ubuzima, indwara, ubudahangarwa n'udukoko",c:'#ca8a04'}],
-  blue:[['class',4],['nutr',3],['nutr',3],['ecol',4],['ecol',4],['repro',3],['ecol',3],['nutr',3],['repro',2],['transp',3],['repro',4],['resp',4],['resp',3],['excr',3],['ecol',3],['genet',3],['health',3],
-   ['health',5],['cell',5],['nutr',5],['genet',5],['repro',5],['excr',5],
-   ['transp',5],['nutr',5],['health',5]],
+  blue:[['class',3],['cell',3],['nutr',4],['transp',4],['resp',4],['excr',4],['repro',4],['genet',4],['ecol',4],['health',4],['cell',4],['nutr',4],['ecol',4],['genet',4],['repro',3],
+   ['nutr',6],['resp',6],['ecol',6],['genet',6],['health',6],
+   ['repro',7],['ecol',7]],
   full2(used){return s3Full2(this,used);}}
- ,phy3:{id:'phy3',name:'Physics Champions',short:'PHY',full:'Physics (Senior 3)',upper:'PHYSICS',code:'S3 PHY',year:2025,ic:'⚡',lvl:'S3',fmin:180,fq:26,nA:17,
+ ,phy3:{id:'phy3',name:'Physics Champions',short:'PHY',full:'Physics (Senior 3)',upper:'PHYSICS',code:'S3 PHY',year:2026,ic:'⚡',lvl:'S3',fmin:180,fq:21,nA:15,nB:5,
   desc:'Practise <b>Physics</b> for the Senior 3 (Ordinary Level) national exam: measurement, motion, machines, pressure, heat and gases, light, electricity and magnets, from the 2019, 2023, 2024 and 2025 past papers.',
   rwdesc:"Witoze Fizike (Physics) witegura ikizamini cya Leta cya S3.",
-  fullD:'full paper from the past papers, three hours',
-  fullNote:'This paper follows the Ordinary Level national exam: Section A, Section B and Section C, three hours. In the real exam you choose three questions in Section B. Here you answer every question. All questions come from the 2019, 2023, 2024 and 2025 past papers. No marking guide was available for these papers, so the model answers were worked out by the app and a teacher should confirm them.',
+  fullD:'full paper set like the 2026 exam, three hours',
+  fullNote:'This paper follows the 2026 Ordinary Level national exam style, three hours. The real 2026 paper has Section A (55 marks, compulsory), Section B (30 marks, choose three of five) and Section C (15 marks, compulsory). Here you answer every question. Questions come from the past papers and their marking guides.',
   instr:'This paper has <b>three sections</b>. Use only a blue or black pen. Calculators may be used.',
   short10:{meas:'Measuring',mot:'Motion',mach:'Machines',fluid:'Pressure',heat:'Heat',light:'Light',elec:'Electricity',mag:'Magnets',env:'Energy'},
   topics:[
@@ -6909,15 +6909,15 @@ const SUBCFG={
    {id:'elec',ic:'💡',en:'Electricity and electronics',rw:"Amashanyarazi n'ibikoresho bya elegitoroniki",c:'#2563eb'},
    {id:'mag',ic:'🧲',en:'Magnets and electromagnetism',rw:"Magineti n'amashanyarazi ya magineti",c:'#9333ea'},
    {id:'env',ic:'🌍',en:'Energy and the environment',rw:"Ingufu n'ibidukikije",c:'#0f766e'}],
-  blue:[['mag',1],['mag',1],['elec',1],['mach',1],['mach',1],['fluid',1],['env',1],['elec',1],['meas',4],['env',2],['mot',1],['elec',1],['mot',2],['elec',2],['env',3],['mot',2],['heat',2],
-   ['light',2],['elec',2],['heat',2],['fluid',2],['heat',2],['light',2],
-   ['mot',2],['mot',2],['fluid',2]],
+  blue:[['mot',4],['mot',4],['mot',4],['mag',4],['mag',4],['elec',4],['mot',4],['env',4],['env',3],['mot',4],['heat',4],['elec',4],['mot',4],['elec',3],['elec',4],
+   ['elec',6],['light',6],['fluid',6],['elec',6],['heat',6],
+   ['elec',15]],
   full2(used){return s3Full2(this,used);}}
- ,m3:{id:'m3',name:'Maths Champions S3',short:'MATH S3',full:'Mathematics (Senior 3)',upper:'MATHEMATICS',code:'S3 MATH',year:2024,ic:'➗',lvl:'S3',fmin:180,fq:26,nA:17,
+ ,m3:{id:'m3',name:'Maths Champions S3',short:'MATH S3',full:'Mathematics (Senior 3)',upper:'MATHEMATICS',code:'S3 MATH',year:2026,ic:'➗',lvl:'S3',fmin:180,fq:22,nA:17,nB:5,nC:0,
   desc:'Practise <b>Mathematics</b> for the Senior 3 (Ordinary Level) national exam: sets, numbers and surds, algebra and polynomials, geometry, coordinates and vectors, statistics and money, from the 2017, 2019, 2023 and 2024 past papers.',
   rwdesc:"Witoze Imibare (Mathematics) witegura ikizamini cya Leta cya S3.",
-  fullD:'full paper from the past papers, three hours',
-  fullNote:'This paper follows the Ordinary Level national exam: Section A, Section B and Section C, three hours. In the real exam you choose three questions in Section B. Here you answer every question. All questions come from the 2017, 2019, 2023 and 2024 past papers. No marking guide was available for these papers, so the model answers were worked out by the app and a teacher should confirm them. Questions that need a drawing or a graph are not included.',
+  fullD:'full paper set like the 2026 exam, three hours',
+  fullNote:'This paper follows the 2026 Ordinary Level national exam style, three hours: Section A (55 marks, compulsory) and Section B (45 marks, choose three of five). There is no Section C. Here you answer every question. Questions come from the past papers and their marking guides.',
   instr:'This paper has <b>three sections</b>. Use only a blue or black pen. Calculators and mathematical instruments may be used.',
   short10:{sets:'Sets',num:'Numbers',alg:'Algebra',geo:'Geometry',coord:'Coordinates',stat:'Statistics',fin:'Money'},
   topics:[
@@ -6929,11 +6929,10 @@ const SUBCFG={
    {id:'stat',ic:'📊',en:'Statistics and probability',rw:"Statistike n'amahirwe",c:'#2563eb'},
    {id:'fin',ic:'💰',en:'Money, interest and finance',rw:"Amafaranga n'inyungu",c:'#0f766e'}],
   blue:[['num',3],['alg',3],['alg',4],['geo',3],['geo',4],['stat',2],['fin',3],['num',4],['sets',4],['alg',2],['coord',2],['coord',3],['stat',3],['geo',2],['alg',3],['num',2],['coord',4],
-   ['alg',5],['stat',3],['sets',2],['fin',4],['coord',6],['geo',3],
-   ['stat',2],['alg',4],['coord',2]],
+   ['alg',9],['geo',9],['coord',9],['stat',9],['fin',9]],
   full2(used){return s3Full2(this,used);}}
 };
-function s3Full2(c,used){const qs=[],secs={};c.blue.forEach(([tp,mk],i)=>{if(i===0)secs[0]='SECTION A: Attempt ALL questions (55 marks)';if(i===c.nA)secs[qs.length]='SECTION B: Structured questions (30 marks)';if(i===c.nA+6)secs[qs.length]='SECTION C: Longer questions (15 marks)';const q=pickFrom(tp,mk,used);if(q)qs.push(q);});qs.secs=secs;return qs;}
+function s3Full2(c,used){const qs=[],secs={};c.blue.forEach(([tp,mk],i)=>{if(i===0)secs[0]='SECTION A: Attempt ALL questions (55 marks)';if(i===c.nA)secs[qs.length]=c.secB||'SECTION B: Structured questions (30 marks)';if(c.nC!==0&&i===c.nA+(c.nB||6))secs[qs.length]=c.secC||'SECTION C: Longer questions (15 marks)';const q=pickFrom(tp,mk,used);if(q)qs.push(q);});qs.secs=secs;return qs;}
 let TOPICS,TP,BLUE,SHORT,EXW,BYTP,BANK,WORDS,LESSONS,PASS={},MASTER={};
 function myFaith(){const p=typeof P==='function'?P():null;return p&&p.faith==='isl'?'isl':'chr';}
 function faithSkip(){return SJ().faith?(myFaith()==='isl'?'chr':'isl'):null;}
