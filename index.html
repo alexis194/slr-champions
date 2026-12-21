@@ -7523,6 +7523,399 @@ BANK.slice(_a17).forEach(q=>q.yr=2017);
 /*@@end:phys17@@*/
 PACKS.phy3={bank:BANK,words:WORDS,lessons:LESSONS,figs:FIGS,master:MASTER};
 })();
+(function(){
+/* ===== ENGLISH CHAMPIONS S3 (SENIOR 1 TO 3) QUESTION BANK: built from the Ordinary Level national exams 2010 to 2026 and their marking guides ===== */
+const BANK=[]; let CUR='comp', CPS=null; const _cnt={}; const PASS={}; let Y=0, CLV=null;
+function LV(l){CLV=l;}
+function T(t){CUR=t;CPS=null;CLV=null;}
+function PSG(id,t,x,y){PASS[id]={t,x:x.split('\n\n').map(p=>'<p>'+p.trim()+'</p>').join(''),y};CPS=id;}
+function add(o){o.tp=CUR;o.lv='S3';if(Y)o.yr=Y;if(CLV)o.lvf=CLV;if(CPS)o.ps=CPS;_cnt[CUR]=(_cnt[CUR]||0)+1;o.id='es-'+CUR+'-'+_cnt[CUR];BANK.push(o);}
+function MC(m,q,o,a,w,x){add(Object.assign({t:'mc',m,q,o,a,w},x||{}));}
+function MS(m,q,o,a,w,x){add(Object.assign({t:'ms',m,q,o,a,w},x||{}));}
+function TF(m,s,w,q){add({t:'tf',m,q:q||'State whether the following statements are True or False.',s,w});}
+function MA(m,q,l,r,w,x){add(Object.assign({t:'ma',m,q,l,r,w},x||{}));}
+function FB(m,q,s,o,w,x){if(typeof o==='string'){x=w;w=o;o=undefined;}add(Object.assign({t:'fb',m,q,s,o,w},x||{}));}
+function CL(m,q,c,i,w,x){add(Object.assign({t:'cl',m,q,c,i,w},x||{}));}
+function OR(m,q,i,w){add({t:'or',m,q,i,w});}
+function WR(m,q,o){add(Object.assign({t:'wr',m,q,min:60,max:150},o||{}));}
+const _HASH=new Set(['red','g','no','one','two','six','war','tax','own','low','cut','eye']);
+function kfix(a){const s=a.trim().toLowerCase();if(a[0]==='#')return a;if(_HASH.has(s)||(/^[0-9][0-9 .,:\-]*$/.test(s)&&s.replace(/\D/g,'').length<=2))return '#'+a;return a;}
+function OP(m,q,k,ans,per,w,x){add(Object.assign({t:'op',m,q,k:k.map(g=>g.split('|').map(kfix).join('|')),ans,per:per||1,w},x||{}));}
+function NU(m,q,p,w,x){add(Object.assign({t:'nu',m,q,p,w},x||{}));}
+const FIGS={};
+/*@@add:q_en1@@*/
+/* ---------- COMP: reading comprehension, dialogues and notices ---------- */
+T('comp');Y=2026;
+LV('S2');PSG('e26a','Education and Learning',`Education helps young people understand the world around them and make good choices in life. At school, learners gain knowledge in subjects such as languages, mathematics and science. These subjects help them read clearly, solve problems and think carefully. Education also teaches learners how to ask questions and look for answers instead of guessing.
+
+Education is not only about passing exams. It also helps learners develop skills like teamwork, communication and responsibility. When students work together, they learn to respect different ideas and support one another. Teachers guide learners by explaining lessons, giving examples, and encouraging them to try even when work feels difficult.
+
+A good education prepares learners for the future. It helps them discover their talents and understand their interests. With education, learners can plan for different careers and become active members of their communities. Learning continues throughout life, and education gives learners the confidence to keep improving themselves.`);
+MC(1,'What is the main idea of the first paragraph?',['Education makes school subjects harder.','Education helps learners understand life.','Education reduces the need for teachers.','Education focuses only on reading skills.'],1,'The first paragraph says education helps young people understand the world and make good choices.');
+MC(1,'Why are subjects like mathematics and science important?',['They increase exam pressure.','They make school longer.','They replace other subjects.','They help learners think and solve problems.'],3,'The passage says these subjects help learners read clearly, solve problems and think carefully.');
+MC(1,'According to the text, what do learners gain by working together?',['Respect for other people’s ideas','Faster completion of lessons','Higher marks in exams','Fewer responsibilities at school'],0,'The text says: when students work together, they learn to respect different ideas.');
+MC(1,'How do teachers support learners in their learning?',['By testing them every day','By choosing subjects for them','By guiding and encouraging them','By reducing difficult activities'],2,'Teachers guide learners by explaining lessons, giving examples and encouraging them.');
+MC(1,'What does a good education help learners do for the future?',['Avoid making decisions','Plan for careers and roles','Depend fully on teachers','Focus only on school work'],1,'A good education helps learners plan for different careers and become active in their communities.');
+MC(1,'What message does the last sentence of the text give?',['Learning stops after school.','Education is only for children.','Improvement is unnecessary.','Learning continues throughout life.'],3,'The last paragraph says learning continues throughout life.');
+MC(1,'Which phrase is closest in meaning to “talents” as used in the text?',['Natural abilities','School rules','Written lessons','Daily activities'],0,'Talents are natural abilities or skills a person is good at.');
+MC(1,'Which word could best replace “guide” as used in the text?',['Control','Punish','Support','Examine'],2,'Teachers guide learners means they support and lead them.');
+MC(1,'The text mainly uses which tense?',['Past simple tense','Present simple tense','Future tense','Past continuous tense'],1,'The writer states general truths (“Education helps…”, “Teachers guide…”), which is the present simple tense.');
+MC(1,'Why does the writer say that education helps learners understand the world?',['To tell a story about one learner','To give an order to students','To explain the importance of education','To describe a school rule'],2,'The whole passage explains why education is important.');
+
+LV('S1');PSG('e26b','A dialogue about healthy living',`<b>Lina:</b> Hey Tom, I see you have an apple. Are you trying to eat healthy?<br><b>Tom:</b> Yes, Lina. I want to stay fit and have more energy for school and sports.<br><b>Lina:</b> That’s smart. Do you also drink enough water every day?<br><b>Tom:</b> I try to drink at least six glasses. Sometimes I drink more if I exercise a lot.<br><b>Lina:</b> What about physical activity?<br><b>Tom:</b> I run for 20 minutes every morning and sometimes play football after school. It helps me feel strong and active.`.replace(/<br>/g,'\n\n'));
+TF(3,[['Tom eats healthy food to have more energy for school and sports.',true],['Tom never drinks water even when he exercises.',false],['Running and playing football help Tom feel strong.',true]],'Tom eats an apple for energy, drinks at least six glasses of water and says running and football help him feel strong.');
+OP(1,'Why is drinking water important for Tom, especially when he exercises?',['hydrat|water|fluid|thirst','sweat|lose|replace|energy|exercise'],'It keeps him hydrated, replaces the fluids he loses through sweating and gives him energy when he exercises.',.5);
+OP(1,'Give two examples from the dialogue of how Tom keeps a healthy lifestyle.',['apple|fruit|eats healthy|eat healthy','water|glasses|drink','run|running|football|exercise'],'Any two: eating fruit (an apple); drinking at least six glasses of water a day; running every morning or playing football.',.5);
+
+LV('S1');PSG('e26c','Community services signpost',`A signpost in a park shows five community services, each with an arrow:\n\nFood Bank\n\nHealth Services\n\nJob Center\n\nHousing Assistance\n\nCounseling`);
+MC(1,'Which service on the signpost can help someone find a job?',['Food Bank','Job Center','Counseling','Housing Assistance'],1,'A job centre helps people look for work.');
+MC(1,'If a person is having trouble paying rent, which service would they most likely visit first?',['Health Services','Housing Assistance','Food Bank','Job Center'],1,'Housing assistance helps people with rent and accommodation.');
+MC(1,'What does “Counseling” most likely mean in this context?',['Asking for legal guidance','Receiving advice for personal issues','Seeking help to find a new home','Requesting assistance with getting food'],1,'Counseling is advice and support for personal problems.');
+MC(1,'Why do you think all these services are listed on one signpost in a park?',['To make people feel confused and not interested.','To help people find essential support in one location.','To promote different products for sale.','To indicate the path of a hiking trail.'],1,'A signpost shows people where to find help in one place.');
+MC(1,'Teta feels sick and needs a doctor. Which arrow should she follow?',['Food Bank','Job Center','Housing Assistance','Health Services'],3,'Health Services is where she can see a doctor.');
+
+LV('S1');PSG('e26d','Choosing clothes',`Every morning, Aline chooses her clothes carefully. She usually wears simple and comfortable outfits for school. Yesterday, she wore a blue dress because it was very hot. Her sister prefers bright colours, but Aline likes soft colours. Last weekend, they went shopping and bought new shoes. Aline has already worn her new shoes twice, and she is happy with them.`);
+OP(1,'What does the word “carefully” tell us about Aline?',['time|attention|thought|think|careful|not in a hurry|choose'],'It shows that she takes time, pays attention and is thoughtful when choosing her outfits.',1);
+MC(1,'In the sentence “Her sister prefers bright colours, but Aline likes soft colours”, what does the word “but” show?',['Addition','Difference','Time','Reason'],1,'“But” joins two ideas that are different (bright colours and soft colours).');
+OP(1,'Find one word in the paragraph that means “clothes”.',['outfit|outfits|dress'],'outfits (also accepted: dress).',1);
+OP(1,'What does the word “them” refer to in the last sentence?',['shoes'],'Her new shoes.',1);
+OP(1,'Which two adjectives describe Aline’s outfits for school?',['simple','comfortable'],'Simple and comfortable.',1);
+
+Y=2025;
+LV('S3');PSG('e25a','Ms Mukandoli’s business',`It started when second hand clothes were in fashion in Rwanda a few years ago. One day, Ms. Mukandoli, a busy mum and loving wife, went shopping for nice second hand clothes. After a few hours of searching, she came home exhausted and disappointed because everyone was struggling to pick nice ones.
+
+In 2016, the government of Rwanda increased the price of second hand clothes, so many found it hard to find the right outfit. “I will help them,” thought Ms. Mukandoli. She had very little money, no connections in the fashion world and a community who laughed at her idea and said it was not realistic. She persisted and decided to start up her own business.
+
+Ms. Mukandoli designed her first collection of twenty clothing items, bought suitable materials and a sewing machine. Ms. Mukandoli was a tailor herself. Her sitting room turned into a workshop. When the collection was ready, Ms. Mukandoli took them to fashion shops. To her surprise, they bought the whole collection at once.
+
+When they asked her about the name of her company, Ms. Mukandoli looked at them, smiled and said: “Inyarwanda”. Today many people have fallen in love with products from Ms. Mukandoli. She has hired other tailors and expanded her business. Other people have copied her and now clothes made in Rwanda are in high demand across the country.`);
+MC(1,'When did the government of Rwanda increase the price of second hand clothes?',['2015','A few years ago','2016','Last year'],2,'The passage says: “In 2016, the government of Rwanda increased the price of second hand clothes.”');
+MC(1,'What problem did Ms. Mukandoli have while shopping?',['She had no money','The clothes were too expensive','She could not find nice clothes','The shops were closed'],2,'She searched for hours because everyone was struggling to pick nice clothes.');
+MC(1,'Why was Ms. Mukandoli exhausted after shopping?',['High prices','Everyone struggled to find nice clothes','No stores','She was sick'],1,'She searched for a few hours and everyone was struggling to pick nice clothes.');
+MC(1,'How many items were in her first collection?',['10','20','30','50'],1,'She designed a first collection of twenty clothing items.');
+MC(1,'What did Ms. Mukandoli do with her first collection?',['Sold them at a market.','Took them to fashion shops.','Gave them away.','Kept them at home.'],1,'When the collection was ready she took it to fashion shops.');
+MC(1,'What did Ms. Mukandoli buy to start her business?',['A factory','Second-hand clothes','A delivery van','Materials and a sewing machine'],3,'She bought suitable materials and a sewing machine.');
+MC(1,'Where was her first workshop?',['Garage','Sitting room','Shop','Factory'],1,'Her sitting room turned into a workshop.');
+MC(1,'What is the name of Ms. Mukandoli’s company?',['Rwandan Fashion','Inyarwanda','Mukandoli Designs','Second Hand Chic'],1,'She told the shops the name of her company: “Inyarwanda”.');
+MC(1,'What happened to Ms. Mukandoli’s business over time?',['She closed it.','She only sold online.','She started importing clothes.','She expanded and hired more workers.'],3,'She hired other tailors and expanded her business.');
+MC(1,'How did the community react to her idea at first?',['They supported her.','They laughed and said it was unrealistic.','They ignored her.','They invested money.'],1,'A community laughed at her idea and said it was not realistic.');
+MC(1,'What effect did Ms. Mukandoli’s success have on others?',['It inspired others to make Rwandan clothes.','It made others afraid to start businesses.','It decreased the demand for local clothes.','It caused problems in fashion.'],0,'Other people copied her and clothes made in Rwanda are now in high demand.');
+
+LV('S3');PSG('e25b','Gender and equality',`‘Gender’ refers to the roles, behaviours and expectations society associates with being male, female or non-binary. Gender equality means ensuring fairness in opportunities regardless of identity. Stereotypes, like assuming boys shouldn’t cry or girls must like pink, can limit people. Discrimination based on gender harms individuals and communities. Inclusion involves respecting everyone’s identity and choices.`);
+MC(1,'Which term describes “fixed ideas about how genders should act”?',['Inclusion','Stereotypes','Discrimination','Identity'],1,'Stereotypes are fixed ideas, such as “boys shouldn’t cry”.');
+MC(1,'Which word means “unfair treatment based on gender”?',['Inclusion','Equality','Discrimination','Roles'],2,'Discrimination is unfair treatment of people.');
+MC(1,'In a gender context, “inclusion” means:',['Excluding certain groups.','Respecting and valuing all identities.','Enforcing traditional roles.','Ignoring individual choices.'],1,'The passage says inclusion involves respecting everyone’s identity and choices.');
+
+/* ---------- VOCAB: vocabulary and word study ---------- */
+T('vocab');Y=2026;LV('S1');
+FB(3,'Complete each sentence with the best word.',[['I want to stay ___, so I can play sports and study well.','fit',['fit','active','energy','drink']],['Playing football every day gives me a lot of ___.','energy',['fit','active','energy','sports']],['Morning jogging is a good form of ___ for your body.','exercise',['exercise','active','energy','fit']]],'“Stay fit”, “a lot of energy” and “a form of exercise” are the natural word combinations.');
+OP(2,'Make a sentence with each of these words: (a) hydrated (b) exercise.',['hydrated','exercise'],'Drinking enough water on a hot day keeps your body well hydrated. Doing physical exercise helps keep our bodies strong and healthy.',1);
+MA(5,'Match each business word with its meaning.',['Plan','Capital','Employees','Marketing','Bookkeeping'],['A guide to know what to do in a business','The cash you need to buy things for your business','People who work for a business','To get customers interested in your business','Keeping track of money coming in and going out'],'A business plan is a guide; capital is the cash for the business; employees are the workers; marketing attracts customers; bookkeeping records money in and out.');
+Y=2025;LV('S1');
+MC(1,'A flowing body of water is a ___.',['Lake','Liver','River','Hill'],2,'A river is a flowing body of water.');
+MC(1,'A large area filled with many trees is a ___.',['Forest','Desert','Mountain','Field'],0,'A forest is a large area covered with trees.');
+MC(1,'A place which is very dry and has very little water is called a ___.',['Desert','Plateau','Cliff','Valley'],0,'A desert is a very dry area.');
+MC(1,'A piece of land surrounded by water is called a(n) ___.',['Bay','Coast','Rift valley','Island'],3,'An island is land surrounded by water.');
+FB(6,'Complete the paragraph with the words: food, gatherers, fire, tools, hunters, survival.',[['Many early humans were both ___ and gatherers.','hunters',['food','gatherers','fire','tools','hunters','survival']],['They were hunters and ___, searching for plants.','gatherers',['food','gatherers','fire','tools','hunters','survival']],['They used simple ___ to catch small animals.','tools',['food','gatherers','fire','tools','hunters','survival']],['They discovered how to make ___, which helped them to stay warm and cook.','fire',['food','gatherers','fire','tools','hunters','survival']],['They used it to cook their ___.','food',['food','gatherers','fire','tools','hunters','survival']],['This way of life was important for their ___ in the prehistoric world.','survival',['food','gatherers','fire','tools','hunters','survival']]],'Hunters and gatherers used tools to catch animals, made fire to keep warm and cook food, and all of this helped their survival.');
+MA(3,'Match each word with its meaning.',['Majority','Election','Leader'],['More than half of the votes','The act of making a choice by voting','A person who guides or directs a group'],'The majority is more than half; an election is when people vote to choose; a leader guides a group.');
+FB(5,'Complete the paragraph with: scale, cup, measurement, difference, spoon.',[['In cooking, it is important to use the right ___ for each ingredient.','measurement',['scale','cup','measurement','difference','spoon']],['A common measurement is a ___, which is often used for liquids.','cup',['scale','cup','measurement','difference','spoon']],['For dry ingredients like flour, we might use a ___.','spoon',['scale','cup','measurement','difference','spoon']],['When baking, even a small ___ in measurement can affect the product.','difference',['scale','cup','measurement','difference','spoon']],['Always check your ___ before starting the recipe.','scale',['scale','cup','measurement','difference','spoon']]],'Use the right measurement for each ingredient; a cup measures liquids, a spoon measures dry ingredients; a small difference matters; check the scale first.');
+Y=2024;LV('S2');
+FB(5,'Fill in the gaps with: tourism, tour guide, excursion, waiter, foreign exchange.',[['The government gets ___ from visitors who come to Rwanda.','foreign exchange',['tourism','tour guide','excursion','waiter','foreign exchange']],['The act of people travelling to places of interest is called ___.','tourism',['tourism','tour guide','excursion','waiter','foreign exchange']],['A person who serves in a hotel is a ___.','waiter',['tourism','tour guide','excursion','waiter','foreign exchange']],['A person who takes tourists to places of interest is a ___.','tour guide',['tourism','tour guide','excursion','waiter','foreign exchange']],['This year’s annual ___ will be to Nyungwe National Park.','excursion',['tourism','tour guide','excursion','waiter','foreign exchange']]],'Tourism is travelling for pleasure; a tour guide leads tourists; a waiter serves; an excursion is a school trip; foreign exchange is money from other countries.');
+FB(5,'Choose the correct word to complete each sentence.',[['Our business needed money, so we had to ___.','borrow',['borrow','lend','owe','withdraw']],['We have repaid almost 50% of the loan. However, we still ___.','owe',['borrow','lend','owe','withdraw']],['Last Christmas, my friend ___ me 5,000 Frw because I had no money for presents.','lent',['borrow','lent','owe','withdraw']],['The verb that means to take money out of a savings account is to ___.','withdraw',['borrow','lend','owe','withdraw']],['They have lowered the price so that the average customer can ___ it.','afford',['borrow','owe','afford','withdraw']]],'Borrow = take money; lend = give it for a time; owe = have a debt; withdraw = take money from an account; afford = have enough money to buy.');
+FB(5,'Complete each sentence with the correct form of the word in brackets.',[['My suggestion was not ___ to others. (accept)','acceptable',['acceptable','accepted','acceptance','acceptably']],['She is a ___ old lady. (dignity)','dignified',['dignified','dignitary','dignify','dignifying']],['Smoking is not ___ in public places. (permit)','permitted',['permitted','permission','permitting','permits']],['His ___ helped him succeed. (determine)','determination',['determination','determined','determine','determining']],['The authority found his behaviour ___. (suspect)','suspicious',['suspicious','suspiciously','suspected','suspicion']]],'Change the word class to fit the sentence: adjective, noun or verb form.');
+FB(3,'Complete each sentence with the correct term.',[['In ancient Rwanda, the exchange of goods for other goods was called ___.','barter',['barter','trade union','tax','auction']],['A period of 1000 years is known as a ___.','millennium',['century','decade','millennium','jubilee']],['The anniversary of 50 years is called a golden ___.','jubilee',['jubilee','century','millennium','festival']]],'Barter is swapping goods for goods; a millennium is 1000 years; 50 years is a golden jubilee.');
+TF(4,[['We measure weight in kilograms.',true],['We measure area in metres.',false],['We measure length in square metres.',false],['We measure volume in litres.',true]],'Weight is in kilograms, area in square metres, length in metres and volume in litres.');
+/*@@end:q_en1@@*/
+/*@@add:q_en2@@*/
+Y=2024;T('comp');LV('S2');
+PSG('e24a','Clothes',`Clothing is something we all should wear in order to fit into society. The act of wearing clothing is a choice in some indigenous societies while in a more modern culture you could find yourself in trouble with the police if you choose not to wear clothes. Clothes are easily accessible and can be bought in most high street shops. Supermarkets are also beginning to sell clothes.
+
+Clothes are for keeping people warm or serving as protection from the strong burning sun. Certain items of clothing can be expensive, especially if it is made by a well-known brand or is a particular design. While clothing is affordable for most people, the price usually depends on the quality of material used to make the item and its brand name. In most countries clothing is taxed, while food is not. This is probably because clothing can be considered as a luxury item, especially if it is of very high quality.
+
+The type of clothing that is worn usually depends on the occasion. People that attend a wedding usually wear formal clothes. Men often wear suits and women wear dresses. Formal and smart clothing is often worn in times of celebration. People often wear different clothing at work. Some jobs require people to wear a special uniform which should be worn by all employees. A pilot, doctor or air hostess may be required to wear a uniform so that all the staff can be easily recognized. Other jobs are less strict and may allow people to wear casual clothes. Construction workers are usually asked to wear protective clothing, especially when the site is considered highly dangerous.
+
+People often choose to wear comfortable clothing inside their own home. This choice of clothing may be very different to the clothing they would normally wear outside. Some people even stay in their bedclothes all day on the weekend when they plan to relax and not go anywhere. People often wear clothing which matches their current state of health or their age. Pregnant women are likely to wear baggy clothes, while youths often wear tighter clothing to show their figure. Younger females often wear high heeled shoes while elderly people tend to wear more comfortable shoes which allow them to walk with ease.`);
+MC(2,'When can items of clothing be expensive?',['When they are from the supermarket.','When they are taxed too much.','When it is a well-known brand or design.','When they are in the sale.'],2,'The passage says certain items can be expensive, especially if made by a well-known brand or a particular design.');
+MC(2,'What kind of workers are required to wear protective clothing?',['Pilots','Construction workers','Doctors','Air hostesses'],1,'Construction workers are asked to wear protective clothing when the site is dangerous.');
+MC(2,'How do some youths usually like to wear their clothes?',['Baggy','Tight','Short','Long'],1,'Youths often wear tighter clothing to show their figure.');
+MC(2,'What type of clothing is worn in times of celebration?',['Formal','Casual','Protective','Bedclothes'],0,'Formal and smart clothing is often worn in times of celebration.');
+MC(2,'Who is more likely to wear baggy clothing?',['Youth','Workers','Pregnant ladies','Elderly people'],2,'Pregnant women are likely to wear baggy clothes.');
+OP(3,'Why is it a good thing for elderly people to wear more comfortable shoes?',['comfortable|comfort|ease','walk|walking','old|elderly|steady|balance|difficult|fall'],'Comfortable shoes allow them to walk with ease, as they are old and it is difficult for them to remain steady.',1);
+
+T('vocab');
+/* ---------- GRAM: grammar ---------- */
+T('gram');Y=2026;LV('S2');
+FB(5,'Fill each blank with the correct form of the word in brackets (comparatives and superlatives).',[['A good leader must be ___ (honest) than a leader who only cares about power.','more honest',['more honest','honester','most honest','honest']],['Citizens feel ___ (satisfied) when they can vote freely than when they cannot.','more satisfied',['more satisfied','satisfieder','most satisfied','satisfied']],['Among all the leaders, she acted ___ (brave) during the crisis.','the most bravely',['the most bravely','more brave','the bravest','braver']],['Democracy works ___ (efficient) when many people participate than when few do.','more efficiently',['more efficiently','more efficient','efficientlier','most efficient']],['This mayor is ___ (wise) than the previous mayor.','wiser',['wiser','more wise','wisest','most wise']]],'Short adjectives add -er (wiser). Long adjectives and adverbs use more (more honest, more efficiently). The superlative of an adverb uses the most (the most bravely).');
+MC(1,'You ___ stop at a red light.',['must','might','could','may'],0,'Must shows a rule or strong obligation.');
+MC(1,'___ I open the window, please?',['Must','May','Should','Might'],1,'May is used to ask for polite permission.');
+MC(1,'It is cloudy. It ___ rain later.',['must','should','might','had to'],2,'Might shows a possibility.');
+MC(1,'You look tired. You ___ go to bed early.',['should','must','might','will'],0,'Should gives advice.');
+MC(1,'When he was six, he ___ swim very well.',['can','could','must','may'],1,'Could shows ability in the past.');
+LV(null);MC(1,'She usually ___ online articles, but last night she ___ to a podcast instead.',['reads / listened','read / listens','reads / listens','read / listened'],0,'Usually shows a habit (present simple: reads). Last night shows the past (listened).');
+FB(3,'Complete each sentence with the correct form of the verb in brackets.',[['Many journalists ___ (write) about fake news this year. (present perfect)','have written',['have written','wrote','had written','are writing']],['By the time the live stream started, thousands of people ___ (join) the channel.','had joined',['had joined','joined','have joined','were joining']],['Next week, our school ___ (launch) a new website.','will launch',['will launch','launched','has launched','is launching']]],'Present perfect: have/has + past participle. Past perfect (had + past participle) shows an action finished before another past action. Will + verb is used for the future.');
+FB(2,'Complete each sentence with the correct form of the verb in brackets.',[['While we ___ (watch) the news online, the internet suddenly stopped.','were watching',['were watching','watched','had watched','are watching']],['Yesterday, I ___ a video on YouTube. (upload)','uploaded',['uploaded','upload','have uploaded','uploading']]],'While + a longer action in progress uses the past continuous (were watching). A finished action yesterday uses the simple past (uploaded).');
+OP(1,'Correct the mistake: “He has deleted his account last month.”',['deleted','#last month'],'He deleted his account last month. (A finished past time such as last month needs the simple past, not the present perfect.)',.5);
+
+Y=2025;LV('S2');
+FB(10,'Put each verb in brackets into the past continuous or the past simple.',[['While the RPF ___ (fight) for control, the country was suffering from violence.','was fighting',['was fighting','fought','fights','were fighting']],['The RPF was fighting while the country ___ (suffer) from violence.','was suffering',['was suffering','suffered','suffers','were suffering']],['Who ___ (lead) the Rwandan government after the genocide?','led',['led','was leading','leads','lead']],['A man of integrity ___ (be) chosen.','was',['was','were','is','been']],['When the RPF ___ (take) control of Rwanda, many people fled to neighbouring countries.','took',['took','was taking','take','taken']],['The international community ___ (provide) aid to Rwanda while the country was rebuilding.','provided',['provided','was providing','provides','provide']],['The international community provided aid while the country ___ (rebuild).','was rebuilding',['was rebuilding','rebuilt','rebuilds','were rebuilding']],['Different Rwandans ___ (give) their opinions while leaders were establishing laws.','gave',['gave','were giving','give','giving']]],'Use the past continuous for the longer background action (was rebuilding) and the simple past for the shorter action that interrupts it (took, gave, provided).');
+MC(1,'I ___ play three musical instruments: guitar, piano and drums.',['may','can','able to','need'],1,'Can shows present ability.');
+MC(1,'I won’t be going to Kigali with you tomorrow ___ I feel a lot better.',['unless','if not','as if','only if'],0,'Unless means “if not”: I will not go unless I feel better.');
+MC(1,'She ___ to drink filtered water as she is today’s speaker.',['can','needs','may','must'],1,'Needs to drink fits the sentence and agrees with the subject “she”.');
+MC(1,'They ___ not be able to attend the party tomorrow.',['can','may','must','have'],1,'May not shows possibility in the future.');
+MC(1,'If you want to feel better, you ___ not take a lot of time watching TV.',['can','may','must','be able'],2,'Must not expresses a strong warning or prohibition.');
+MC(1,'The Umuganura festival is held every August, ___ the rainy season ends.',['while','after','before','until'],1,'The festival takes place after the rainy season ends.');
+MC(1,'Traditional Rwandan songs are often performed ___ people gather for cultural ceremonies.',['since','as soon as','whenever','by the time'],2,'Whenever shows something that happens every time.');
+MC(1,'___ the introduction of Christianity in Rwanda, many people practised traditional beliefs and rituals.',['Since','Before','When','While'],1,'The traditional beliefs came before Christianity.');
+MC(1,'Many Rwandans join community dances ___ the evening arrives during major cultural festivals.',['as soon as','until','by the time','whenever'],0,'As soon as shows something that happens immediately when the evening arrives.');
+MC(1,'___ Rwandan communities adopted Christianity, they blended it with their traditional cultural practices.',['While','Before','After','By the time'],2,'After they adopted Christianity, they blended it with their traditions.');
+
+Y=2024;LV('S1');
+FB(5,'Choose the correct connector.',[['I slept ___ my grandmother finished telling the story.','after',['since','while','after','meanwhile']],['To encourage their leader, the animals cheered ___ he talked.','as',['since','as','then','meanwhile']],['Chameleon married the girl because it was assumed that he had arrived ___ Hare did.','before',['before','as','then','after']],['Hare left cheated ___ he lost the girl.','after',['while','as','after','before']],['The father agreed to give his daughter to Chameleon ___ he arrived first.','as',['before','as','after','while']]],'After, as and before show the order of events in a story: one thing happened after, as or before another.');
+FB(6,'Choose the correct present simple or present continuous form.',[['Ben still ___ about twenty cigarettes a day. (a habit)','smokes',['smokes','is smoking']],['Amy and her friend ___ in Cameroon at the moment.','are working',['work','are working']],['They ___ to stay there forever.','don’t want',['don’t want','are not wanting']],['They really ___ themselves for now.','are enjoying',['enjoy','are enjoying']],['He never usually ___ a tie.','wears',['wears','is wearing']],['He ___ with me for a couple of weeks.','is staying',['stays','is staying']]],'Use the present simple for habits and states (smokes, wears, don’t want). Use the present continuous for actions happening now or for a short time (are working, are enjoying, is staying).');
+FB(4,'Insert the correct preposition.',[['He asked his father ___ money.','for',['for','to','at','of']],['Most people in Africa depend ___ agriculture.','on',['in','on','at','by']],['They succeeded ___ escaping from the burning house.','in',['in','on','at','for']],['She gave him the wrong book ___ mistake.','by',['by','in','with','for']]],'Ask for, depend on, succeed in and by mistake are fixed phrases.');
+LV('S3');FB(5,'Choose the correct alternative.',[['He ate the ___ cake by himself. (whole / all)','whole',['whole','all']],['___ everyone ready to begin the exam? (Is / Are)','Is',['Is','Are']],['You must sign ___ of these letters. (every / each)','each',['every','each']],['I have never met ___ I like more than Jonathan. (no one / anyone)','anyone',['no one','anyone']],['I have been working hard ___ day and now I am exhausted. (all / every)','all',['all','every']]],'“The whole cake” and “all day” are the correct patterns. Everyone takes a singular verb (Is). Each is used for each one of a group. “Never … anyone” avoids a double negative.');
+FB(4,'Choose the best option to fill each blank.',[['No matter how hard she tried, her boss always ___ about her work.','complained',['complained','is complaining','complain','complains']],['He refused to take his medicine and ___ his illness has got worse.','consequently',['however','consequently','although','meanwhile']],['When Sir Richard Burton set out on his pilgrimage in 1854, no one knew ___ he would return alive.','whether',['whether','weather','which','what']],['___ , I have never understood why people rely on the leisure industry.','On the other hand',['On the other hand','As a result','For example','Since then']]],'Pick the word that keeps the logic of the sentence (cause, doubt, contrast).');
+
+/* ---------- SENT: rewriting and joining sentences ---------- */
+T('sent');Y=2026;LV('S2');
+OP(1,'Join the sentences using “because”: The fox tricked the crow. The crow dropped the cheese.',['because','crow dropped|dropped the cheese','fox tricked|tricked it|tricked the crow'],'The crow dropped the cheese because the fox tricked it.',.5);
+OP(1,'Rewrite using “although”: The king was poor. He was very wise.',['although','poor','wise'],'Although the king was poor, he was very wise.',.5);
+OP(1,'Join the sentences using “while”: The girl found the magic stone. She was walking in the forest.',['while','found the magic stone','walking'],'The girl found the magic stone while she was walking in the forest.',.5);
+OP(1,'Rewrite using “so that”: The villagers hid the treasure. Nobody could steal it.',['so that','hid the treasure','steal'],'The villagers hid the treasure so that nobody could steal it.',.5);
+OP(1,'Rewrite using “Despite”: My mother went out although it was raining.',['despite','rain','went out'],'Despite the rain, my mother went out.',.5);
+OP(1,'Write the sentence in the negative form: She hid the secret in her heart.',['did not|didn t|didnt','hide','secret'],'She did not hide the secret in her heart.',.5);
+OP(1,'Add a question tag: I am a good mother.',['aren t i|arent i|am i not'],'I am a good mother, aren’t I?',1);
+Y=2025;LV('S3');
+OP(1,'Join the sentences using “too … to”: This desk is very heavy. I can’t lift it.',['too','to lift|lift'],'This desk is too heavy for me to lift.',.5);
+OP(1,'Rewrite using “prefer … to”: Mary likes juice more than milk.',['prefer','juice','to milk|milk'],'Mary prefers juice to milk.',.5);
+OP(1,'Join the sentences using “because of”: My classmate has been absent. He has got an injury.',['because of','absent','injury'],'My classmate has been absent because of an injury.',.5);
+OP(1,'Complete with what, that or which: My mother told me ___ I could join the group.',['#that'],'My mother told me that I could join the group.',1);
+OP(1,'Rewrite as one sentence beginning “Chantal…”: Jane is beautiful. Chantal is not so beautiful.',['chantal','not as beautiful|not so beautiful','jane'],'Chantal is not as beautiful as Jane.',.5);
+Y=2024;
+OP(2,'Begin with “Neither”: The taxi driver did not know that such a situation could lead one to prison, and the passengers did not know it either.',['neither','nor','prison'],'Neither the taxi driver nor the passengers knew that such a situation could lead one to prison.',.5);
+OP(1,'Begin with “Every”: All flying birds have wings.',['every','bird','wings'],'Every flying bird has wings.',.5);
+OP(2,'Begin with “Henry”: People say Henry is 100 years old.',['henry','is said|said to be','100'],'Henry is said to be 100 years old.',.5);
+OP(2,'Join the sentences using “Not only … but also”: John is a hardworking man. He is also a loving father.',['not only','but also','hardworking','father'],'John is not only a hardworking man but also a loving father.',.5);
+
+/* ---------- SPELL: spelling, punctuation and phonology ---------- */
+T('spell');Y=2026;LV('S1');
+MC(1,'Choose the correct spelling.',['Kilograme','Kilogram','Kilogramm','Kilogrim'],1,'Kilogram is the correct spelling.');
+MC(1,'Choose the correct spelling of the unit of volume.',['Litter','Liter','Litr','Lietr'],1,'Liter (British: litre) is the unit for volume; litter means rubbish.');
+MC(1,'Choose the correct spelling.',['Sekond','Secund','Second','Secound'],2,'Second is the correct spelling.');
+MC(1,'Choose the correct spelling.',['Centimeter','Centimetr','Centimiater','Centimitre'],0,'Centimeter (British: centimetre) is the correct spelling.');
+OP(5,'The sentence has five wrong words. Rewrite it correctly: “In the folktale, the prince gived a magical sword to the heroe, and he fighted the dragonn to save the princesse.”',['gave','hero','fought','dragon','princess'],'In the folktale, the prince gave a magical sword to the hero, and he fought the dragon to save the princess.',1);
+Y=2025;LV('S2');
+FB(3,'Choose the correct word in each sentence.',[['I had no ___ until I gave the dog a piece of meat.','peace',['peace','piece']],['I gave the dog a ___ of meat.','piece',['peace','piece']],['I always ask Jane ___ or not we are going to have a storm.','whether',['weather','whether']]],'Peace is calm; a piece is a part. Whether = if; weather = rain, sun and wind.');
+MC(1,'Which word does NOT have the same underlined sound? food, good, blood, spoon',['food','good','blood','spoon'],2,'In food, good and spoon the oo sound is long or short “u”, but blood has the sound /ʌ/.');
+MC(1,'Which word does NOT have the same final sound? fly, entry, cry, try',['fly','entry','cry','try'],1,'Fly, cry and try end in /aɪ/; entry ends in /i/.');
+MC(1,'Which word does NOT have the same underlined sound? bat, cat, apple, bake',['bat','cat','apple','bake'],3,'Bat, cat and apple have the short a /æ/; bake has /eɪ/.');
+MC(1,'Which word does NOT have the same underlined sound? fight, fit, lit, knit',['fight','fit','lit','knit'],0,'Fit, lit and knit have the short i /ɪ/; fight has /aɪ/.');
+MC(1,'Which word does NOT begin with the same sound? king, cow, cake, know',['king','cow','cake','know'],3,'King, cow and cake start with /k/; the k in know is silent.');
+Y=2024;LV('S3');
+CL(5,'Put each regular verb in the column that matches the sound of its “-ed” ending.',['/t/','/d/','/ɪd/'],[['worked',0],['laughed',0],['judged',1],['started',2],['visited',2]],'After voiceless sounds (k, gh as f) -ed sounds /t/. After voiced sounds (judge) it is /d/. After t or d it is /ɪd/.');
+MC(1,'Which sentence is punctuated correctly?',['“Come here” said Mum.','“Come here,” said Mum.','“Come here”, said Mum','Come here, said Mum.'],1,'Direct speech: the comma goes inside the closing quotation mark: “Come here,” said Mum.');
+/*@@end:q_en2@@*/
+/*@@add:q_en3@@*/
+/* ---------- 2023 questions ---------- */
+T('vocab');Y=2023;LV('S2');
+MA(7,'Match each word or phrase with its meaning.',['To miss out on','Addiction','Constantly','To be cut off from','Social media','Ironically','Early adopters'],['Not to get the benefits of','Needing something too much, in an unhealthy way','All the time without a break','To have no access to','Websites and apps like Facebook, Twitter and Instagram','In a funny or strange way because it is unexpected','People who are the first to buy or use new technology'],'Miss out = not get the benefits; addiction = needing something too much; constantly = all the time; cut off = no access; social media = websites and apps; ironically = unexpectedly funny; early adopters = first to use new technology.');
+FB(5,'Choose the correct word to complete each sentence.',[['The manager wants his ___ to write the letter.','secretary',['novelist','secretary','journalist','writer']],['I think the ___ will repair my bike quickly.','mechanic',['postman','operator','cashier','mechanic']],['The ___ tested my eyes and said they were okay.','ophthalmologist',['clown','surgeon','ophthalmologist','driver']],['He is the general ___ of my company.','manager',['clerk','employee','manager','member']],['I gave it to the ___ to correct mistakes.','editor',['surgeon','waiter','editor','writer']]],'A secretary writes letters, a mechanic repairs, an ophthalmologist tests eyes, a manager runs a company and an editor corrects mistakes.');
+FB(5,'Fill the gaps with go, have, brush, wake or get (a word can be used more than once).',[['I usually ___ up at 6 a.m. when my alarm clock goes off.','wake',['go','have','brush','wake','get']],['In my family we usually ___ dinner at about 6:00 p.m.','have',['go','have','brush','wake','get']],['My school finishes at 3:00 p.m. and then I ___ home on foot.','go',['go','have','brush','wake','get']],['On weekends, I ___ to bed later than on weekdays.','go',['go','have','brush','wake','get']],['My alarm goes off at 8:00 a.m. on Sunday but I do not ___ up until 8:30.','get',['go','have','brush','wake','get']]],'Wake up / get up, have dinner, go home, go to bed.');
+T('gram');LV('S3');
+MC(1,'I don’t think we can make it ___ you pitch in.',['if','unless','and','and yet'],1,'Unless means “if you do not”.');
+MC(1,'___ night fell, the children packed their things and were ready to leave.',['Despite','Unless','As','For'],2,'As night fell means when night fell.');
+MC(1,'They did not do well in the physical test. ___, they were accepted.',['Yet','Consequently','Thus','Therefore'],0,'Yet shows a surprising contrast.');
+MC(1,'We mentioned it to him ___ we ran into him outside the school.',['when','whenever','where','wherever'],0,'When shows one particular time.');
+MC(1,'We never go there at all. ___',['Neither does she.','She neither does.','Neither she does.','She can’t either.'],0,'After a negative statement we use Neither + auxiliary + subject.');
+MC(1,'Jane always takes an extra inkpot with her ___ she runs out of ink.',['in case if','in case','if in case','in case not'],1,'In case means because it might happen.');
+MC(1,'I ___ the play if only I had known about it at the time.',['liked to have seen','should like to have seen','should like to see','would have liked to see'],3,'Third conditional: would have + past participle.');
+MC(1,'I was not sure ___.',['whose party was he supporting','of those party he was supporting','whose party he was supporting','the party of which was he supporting'],2,'In an indirect question the word order is normal: whose party he was supporting.');
+MC(1,'Choose the correct indirect speech: “Do you have a driving licence?” the policeman asked. “No.” I replied.',['The policeman asked me if I had had a driving licence and I answered, no.','The policeman asked me if I have a driving licence and I said, no.','The policeman asked me if I had a driving licence and I said I didn’t.','The policeman asked me if I had a driving licence and I said I hadn’t.'],2,'In reported speech the tense moves back: have → had and “No” → I didn’t.');
+MC(1,'Unfortunately, I have ___ talent for music although I have always wanted to be a famous singer.',['a few','little','plenty of','few'],1,'Talent is uncountable, so use little (not much).');
+MC(1,'___ his friends speaks English.',['Neither of','Some','Both of','None of these'],0,'Neither of + a singular verb (speaks).');
+MC(1,'Which word has a different vowel sound from the others? put, but, cut, hut',['put','but','cut','hut'],0,'But, cut and hut have /ʌ/; put has /ʊ/.');
+MC(1,'Which word has a different vowel sound from the others? bear, fear, wear, dare',['bear','fear','wear','dare'],1,'Bear, wear and dare have /eə/; fear has /ɪə/.');
+MC(1,'Which word has a different vowel sound from the others? head, heavy, easy, weather',['head','heavy','easy','weather'],2,'Head, heavy and weather have /e/; easy has /i:/.');
+MC(1,'Which word has a different vowel sound from the others? determine, mine, time, shine',['determine','mine','time','shine'],0,'Determine ends with /ɪn/; mine, time and shine have /aɪ/.');
+T('sent');LV('S3');
+OP(1,'Begin: “How much will you …?” How much will they pay you?',['paid|get paid|be paid'],'How much will you be paid (by them)? / How much will you get paid?',1);
+OP(1,'Begin with “Arriving…”: He arrived there and he met him immediately.',['arriving','met him|meeting him'],'Arriving there, he met him immediately.',.5);
+OP(1,'Rewrite using “despite”: Although he has got an English name, he is in fact German.',['despite','english name','german'],'Despite having an English name, he is in fact German.',.5);
+OP(1,'Begin “It is known that…” → rewrite: People know that drugs from traditional healers are dangerous.',['known|said','dangerous','traditional healers'],'It is known that drugs from traditional healers are dangerous.',.5);
+OP(1,'Begin “The darker…”: It got darker and the situation became worse.',['the darker','the worse'],'The darker it got, the worse the situation became.',.5);
+OP(1,'Begin “To his…”: He was surprised to find his name was left off the official list.',['to his surprise','name','list'],'To his surprise, he found his name left off the official list.',.5);
+OP(1,'Rewrite ending “ago”: It is nearly three years since he came to this school.',['ago','three years','came'],'He came to this school nearly three years ago.',.5);
+OP(1,'Rewrite using “hardly”: I found it very difficult to believe my brother’s story.',['hardly','believe','story'],'I could hardly believe my brother’s story.',.5);
+OP(1,'Begin “You ought…”: You should not drive too fast in this wet weather.',['ought not to|oughtn t to|ought not','drive','fast'],'You ought not to drive too fast in this wet weather.',.5);
+OP(1,'Begin “No sooner…”: As soon as Rashid left Dar, the storm began.',['no sooner','had','than'],'No sooner had Rashid left Dar than the storm began.',.5);
+T('spell');LV('S2');
+OP(10,'Correct the ten errors: “My little sister Lisa was practising how to riding a bicycle yesterday. Suddenly I hear a loud crash and ran to see what had happened. I saw that she was lying in the ground. I quickly pulled her up and bought her home. She was crying out loud. I quickly go inside the house and brought the first aid box. After cleaning the wound, I apply antiseptic to the wound. Lisa has scratches on her hand and knee. To calm her down, I took her to the nearby shop and brought her a big chocolate. Seeing her favourite chocolate, she immediately stop crying. Within two day, her wounds healed, and she went to play again.”',['ride','heard','on the ground|lying on','brought','went','applied','had','bought','stopped','days'],'riding → ride; hear → heard; in the ground → on the ground; bought her home → brought her home; go → went; apply → applied; has → had; brought her a chocolate → bought; stop → stopped; two day → two days.',1);
+
+/* ---------- SUMM: summary writing ---------- */
+T('summ');Y=2026;LV('S1');
+PSG('s26','Students’ Holiday Activities',`During school holidays, students enjoy a break from lessons and homework. Many spend their time with family, visiting relatives or going on trips. Some students like to travel to the countryside or the mountains to enjoy fresh air, play outdoor games and relax. Others stay at home, helping their parents with household chores, gardening or cooking. Children and teenagers also enjoy playing with friends, riding bicycles or reading their favourite books during this free time. Holidays give students the chance to rest and refresh their minds before returning to school.
+
+Many students also use the holidays to explore new places and learn new things. Some visit museums, historical sites or science centres to discover more about the world. Others go to the beach or nearby towns for short trips. Students often take photos, try new food and meet different people. Holidays are a good time to combine fun with learning because students can experience things outside the classroom that help them grow and think in new ways.
+
+At home, students enjoy quiet and creative activities. They watch movies, listen to music or play computer games. Some spend time drawing, writing stories or learning new skills like cooking, knitting or playing an instrument. Many families also cook special meals together or bake cakes and treats. Holidays give students time to enjoy both fun activities and family moments. They can rest, have fun, and return to school feeling happy, healthy and ready to learn again.`);
+WR(10,'Summarise the text in not more than 10 lines (about 80 words).',{min:50,max:90,tips:['Write a title','Use your own words, do not copy whole sentences','Do not number your points'],ideas:['Students rest and relax during holidays','Visit relatives or travel to the countryside','Help parents with chores, play with friends, read books','Visit museums, historical sites and science centres','Enjoy creative activities such as drawing, music, cooking','Holidays refresh the mind and students return ready to learn']});
+Y=2025;LV('S2');
+PSG('s25','Careers and Their Roles',`Jobs are an essential part of our lives, with each profession serving a unique purpose in society. Teachers play a vital role in shaping young minds, imparting knowledge, and guiding students toward a better future. Doctors dedicate themselves to diagnosing and treating illnesses, ensuring health and well-being of people. Engineers are innovators, designing and building structures, machines, and systems that improve our daily lives.
+
+In the hospitality and tourism sector, jobs like travel agents, hotel managers, and tour guides focus on providing excellent service to tourists and ensuring memorable experiences. Chefs, on the other hand, specialize in preparing delicious meals, often reflecting the cultural diversity of their regions. Creative careers such as writers, journalists, and graphic designers allow individuals to express ideas and stories that inform, entertain, or inspire others. Meanwhile, careers in public safety, like police officers and fire fighters, involve protecting communities and maintaining order.
+
+Each profession requires specific skills, dedication, and a willingness to contribute to society. Choosing the right job often depends on personal interests, strengths, and the desire to make a difference.`);
+WR(10,'Summarise the text in not more than 50 words.',{min:35,max:55,tips:['Give a short title','Name some careers and the role of each','Keep to 40 to 50 words'],ideas:['Teachers shape young minds and share knowledge','Doctors diagnose and treat illnesses','Engineers design and build structures and machines','Travel agents, hotel managers and guides serve tourists','Writers and journalists express ideas and stories','Police officers and firefighters protect communities']});
+Y=2023;LV('S3');
+PSG('s23','Owning a television',`With the invention of televisions, many forms of entertainments have been replaced. Lively programs like television serials and world news have removed from us the need to read books or papers, to listen to radios or even to watch movies. In fact, during the 1970s, when televisions were first introduced, cinema theatres suffered great losses as many people chose to stay in the comforts of their homes to watch their favourite programs.
+
+Indeed, the television brings the world into our house. Hence, by staying at home and pressing some buttons world happenings are immediately presented before us. Children nowadays develop faster in language, owing to the early exposure to television programs. Thus, television programs are a good source of learning for them. Furthermore, pronunciations by the newscasters, actors and actresses are usually standardized, hence young children watching these programs will learn the “right” pronunciations too.
+
+Owning a television is also extremely beneficial to working parents who are usually too busy or tired to take their kids out for entertainment. Surrounded by the comforts of their home, the family can have a chance to get together and watch their favourite television programs.
+
+Of course, we should not be too carried away by the advantages of the television and overlook its negative points. Watching television programs takes away our need to read. The lack of reading is unhealthy, especially to younger children, as they will grow up only with the ability to speak but not to write. Not only are the writing skills of children affected, their thinking capacities are also handicapped. Television programs remove the need to think. Exposure to such opinions and the lack of thinking opportunities will hinder the children’s analysing ability.
+
+Despite the disadvantages, choosing the “middle path”, which is to do selective television viewing and not over-indulging in the habit, should be the best solution.`);
+WR(10,'In not more than 120 words, summarise the advantages and disadvantages of owning a television.',{min:80,max:125,tips:['Title, then the advantages, then the disadvantages','Use your own words','Do not copy the whole text'],ideas:['Television is a source of learning','Television is a source of entertainment','Television brings the world into our home','Television removes the need to read books and papers','Television handicaps thinking and analysing ability']});
+
+/* ---------- WRIT: composition and letter writing ---------- */
+T('writ');Y=2026;LV('S1');
+WR(20,'Your friend lives in another town. You want to tell them about problems caused by some young people in your neighbourhood, such as making too much noise, throwing rubbish everywhere, or fighting and being rude. In not more than 120 words, write a letter to your friend to: describe what these young people are doing; explain how it affects you and others; share your ideas on how these problems could be solved. Use the name CYUSA ANDY from NGOMA district.',{letter:true,min:80,max:130,ideas:['Describe the noise, rubbish and rude behaviour','Explain how it affects you (cannot study) and your neighbours (feel unsafe)','Suggest solutions: community meetings with the youths','Suggest sports clubs or community projects','Address and date at the top, greeting, closing and signature']});
+Y=2025;LV('S2');
+WR(20,'Write a composition of about 200 words on what, according to you, is a person who is well dressed.',{min:150,max:250,tips:['Title, introduction, body (3 paragraphs), conclusion','Check your spelling and use a margin'],ideas:['Dressing according to the situation and event','Dressing according to culture, climate and age','Matching colours and accessories','Wearing clean and ironed clothes','Dressing according to profession and rules','Conclusion: a well dressed person respects himself and others']});
+Y=2024;LV('S3');
+WR(20,'Write a composition of about 200 words on your best economic activity, OR on the advantages and disadvantages of being self-employed.',{min:150,max:250,tips:['Choose one topic and give it a title','Introduction, three body paragraphs, conclusion'],ideas:['Provides jobs and money','Provides food and raw materials','Reduces poverty and increases family development','Being self-employed: you are the boss, flexible hours','Disadvantages: risk, loss is not shared, long working hours, failure without a good plan or capital']});
+WR(20,'Write a letter to a local leader explaining how an activity such as tourism or agriculture can help your area. (Use a made-up name, not yours.)',{letter:true,min:100,max:150,ideas:['Providing jobs','Reducing malnutrition and unemployment','Reducing poverty among citizens','Attracting tourists and improving the area’s development','Address, date, greeting, closing and signature']});
+Y=2023;
+WR(20,'COVID-19 was a very dangerous pandemic that affected the world from early 2020. Write a composition of about 250 words on its effects and on the measures taken to fight it in our country.',{min:180,max:280,ideas:['Many people got sick or died','Schools and businesses closed; people lost jobs','Measures: lockdown, handwashing, masks, social distancing, vaccination','Conclusion: what we learnt']});
+WR(20,'Use the words below to write a letter to the Ministry of Education advising on how to promote the use of the internet among women in your community: free internet access, increase coverage, special computer trainings, put women into social networks for business, sensitise husbands, give literacy and numeracy lessons.',{letter:true,min:120,max:200,ideas:['Free internet access and wider coverage','Special computer training for women','Put women into social networks for business','Sensitise husbands','Give literacy and numeracy lessons','Formal letter format: address, date, Dear Sir or Madam, Yours faithfully']});
+/*@@end:q_en3@@*/
+/*@@add:content_en@@*/
+const WORDS=[];const _wc={};
+function W(tp,w,m,ex,ic,al){_wc[tp]=(_wc[tp]||0)+1;WORDS.push({id:'ew-'+tp+'-'+_wc[tp],tp,w,m,ex,ic:ic||'',al:al||[],rw:''});}
+W('comp','main idea','The most important point of a text or a paragraph.','The main idea of the passage is that education helps learners.','💡');
+W('comp','infer','To work out something that the writer does not say directly.','We can infer that she was tired because she came home exhausted.','🔎',['inference']);
+W('comp','refers to','Points back to a word or idea mentioned before (for example them, it, this).','In “they bought new shoes … she has worn them twice”, them refers to the shoes.','👉');
+W('comp','passage','A piece of writing that you read and answer questions on.','Read the passage carefully before you answer.','📖');
+W('comp','dialogue','A conversation between two or more people.','The dialogue between Lina and Tom is about healthy living.','💬');
+W('comp','signpost','A sign that shows where something is or which way to go.','The signpost shows the way to the Health Services.','🪧');
+W('comp','skim','To read quickly to get the general idea.','Skim the passage first, then read the questions.','👀');
+W('comp','scan','To look quickly for one fact such as a name, date or number.','Scan the text for the year the price increased.','🔍');
+W('vocab','synonym','A word with almost the same meaning as another word.','“Guide” and “support” are synonyms in this text.','🟰',['synonyms']);
+W('vocab','antonym','A word with the opposite meaning.','The antonym of “borrow” is “lend”.','↔️',['antonyms']);
+W('vocab','borrow','To take something and give it back later.','I borrowed a pen from my friend.','🤲');
+W('vocab','lend','To give something to someone for a short time.','My friend lent me 5,000 Frw.','🎁');
+W('vocab','owe','To have to pay back money or return a favour.','We still owe 500,000 Frw.','🧾');
+W('vocab','withdraw','To take money out of a bank account.','He withdrew 20,000 Frw from his savings account.','🏧');
+W('vocab','prefix','Letters added at the beginning of a word to change its meaning.','un- + happy = unhappy.','⏮️');
+W('vocab','suffix','Letters added at the end of a word to change its class or meaning.','accept + -able = acceptable.','⏭️');
+W('gram','tense','The form of a verb that shows when something happens.','“Walked” is in the past tense.','🕒');
+W('gram','modal verb','A helping verb such as can, may, must, should, might that shows ability, permission, advice or possibility.','You must stop at a red light.','🚦',['modal verbs','modal']);
+W('gram','present perfect','have/has + past participle: an action linked to now.','She has written three articles this year.','✅');
+W('gram','past continuous','was/were + verb-ing: an action in progress in the past.','We were watching TV when the lights went out.','📺');
+W('gram','comparative','The form of an adjective used to compare two things (-er or more).','Wiser, more honest.','⚖️',['comparatives']);
+W('gram','superlative','The form that shows the most (-est or the most).','The wisest leader, the most bravely.','🥇',['superlatives']);
+W('gram','preposition','A word that links a noun to another word and shows place, time or direction.','depend on, succeed in, ask for.','📍',['prepositions']);
+W('gram','connector','A word that joins ideas: because, although, while, so that, however.','He is poor, although he is wise.','🔗',['connectors','conjunction']);
+W('sent','question tag','A short question added to a statement to check or ask for agreement.','You are tired, aren’t you?','❓',['question tags']);
+W('sent','reported speech','Telling what someone said without using their exact words (the tense usually moves back).','“I am tired.” → He said that he was tired.','🗣️',['indirect speech']);
+W('sent','passive voice','A sentence where the action is done to the subject (be + past participle).','The window was broken by the boy.','🔄',['passive']);
+W('sent','conditional','A sentence with if that shows a condition and its result.','If it rains, we will stay home.','☔',['conditionals']);
+W('sent','although','Joins two ideas that are in contrast. It is followed by a full clause.','Although it was raining, she went out.','🌧️');
+W('sent','despite','Means “even with”. It is followed by a noun or an -ing form.','Despite the rain, she went out.','☂️');
+W('sent','so that','Shows the purpose of an action.','They hid the treasure so that nobody could steal it.','🎯');
+W('sent','relative clause','A clause starting with who, which or that that gives more information about a noun.','The girl who won the prize is my sister.','🧩');
+W('spell','silent letter','A letter that is written but not pronounced.','The k in know is silent.','🤫');
+W('spell','homophone','A word that sounds the same as another word but has a different meaning and spelling.','peace / piece, weather / whether.','🔊',['homophones']);
+W('spell','vowel sound','The sound made by a, e, i, o, u in a word.','The vowel sound in blood is /ʌ/.','🅰️');
+W('spell','stress','The syllable that is said louder and longer in a word.','In “teacher” the stress is on the first syllable.','🥁');
+W('spell','capital letter','A big letter used at the start of a sentence and for names.','Rwanda and Kigali start with capital letters.','🔠');
+W('spell','full stop','The point (.) at the end of a sentence.','Put a full stop at the end of every sentence.','⚫');
+W('summ','summary','A short version of a text that keeps only the main ideas, in your own words.','Write a summary of not more than 50 words.','✂️');
+W('summ','main points','The most important ideas of a text.','Underline the main points in each paragraph.','📌');
+W('summ','paraphrase','To say the same thing in different words.','Do not copy; paraphrase.','🔁');
+W('summ','coherence','Ideas that follow each other in a clear and logical way.','Use linking words to keep your summary coherent.','🧵');
+W('writ','paragraph','A group of sentences about one idea.','Start a new paragraph for each new idea.','📄',['paragraphs']);
+W('writ','introduction','The opening of a composition that tells the reader what you will write about.','The introduction should be short and clear.','🚪');
+W('writ','conclusion','The ending of a composition that wraps up the main idea.','End with a conclusion that gives your opinion.','🏁');
+W('writ','informal letter','A letter to a friend or family member in a friendly tone.','Dear Sam, I hope you are doing well…','✉️');
+W('writ','formal letter','A letter to an official or a stranger, with a respectful tone.','Dear Sir or Madam … Yours faithfully.','🏛️');
+W('writ','greeting','The opening of a letter, for example Dear Keza,','Start the letter with a greeting.','👋');
+const LESSONS={
+comp:[
+ {t:'How to read a passage',b:['First skim the passage to get the general idea. Then read the questions and scan for the answers.','Underline the key words of each question, then find the same words in the passage.','Choose the option that matches the passage, not what you think is true.']},
+ {t:'Types of comprehension questions',b:['Fact questions: the answer is written in the passage (When? How many? Where?).','Meaning questions: use the sentence around a word to work out its meaning.','Reference questions: ask who or what a word such as “them” or “it” points to. Look at the sentence before.']},
+ {t:'Dialogues and notices',b:['A dialogue shows what each speaker says; check who says what.','A signpost or notice has short words. Match the need to the service (job → Job Center).','True or false: find the sentence that proves your answer.']}
+],
+vocab:[
+ {t:'Word meaning and word families',b:['A synonym has the same meaning (guide = support). An antonym has the opposite (borrow ≠ lend).','Add a suffix to change the word class: accept → acceptable, determine → determination, suspect → suspicious.','Learn words in groups: money words (borrow, lend, owe, withdraw, afford, deposit).']},
+ {t:'Words in context',b:['Read the whole sentence before you choose a word.','Check what kind of word is needed: noun, verb or adjective.','Learn the topic words: tourism, tour guide, excursion, waiter, foreign exchange; hunters, gatherers, tools, fire, survival.']},
+ {t:'Using words in sentences',b:['A good sentence shows the meaning: “Drinking water keeps your body hydrated.”','Start with a capital letter and end with a full stop.','Check that the verb agrees with the subject.']}
+],
+gram:[
+ {t:'Tenses: present, past, perfect and future',b:['Present simple: habits and facts (she usually reads). Present continuous: happening now (they are working).','Past simple: finished action (yesterday I uploaded). Past continuous: action in progress (while we were watching).','Present perfect: have/has + past participle (has written). Past perfect: had + past participle, before another past action (had joined). Future: will + verb.']},
+ {t:'Modal verbs',b:['Must: strong obligation or rule (must stop at a red light). Should: advice.','Can/could: ability (could swim at six). May: polite permission (May I open the window?).','Might/may: possibility (It might rain). Must not: prohibition.']},
+ {t:'Comparison, connectors and prepositions',b:['Short adjectives: wiser. Long adjectives: more honest. Adverbs: more efficiently, the most bravely.','Connectors: after, before, as, while, whenever, as soon as, unless, because, although.','Fixed phrases: ask for, depend on, succeed in, by mistake, in case.']}
+],
+sent:[
+ {t:'Joining sentences',b:['Because gives the reason: The crow dropped the cheese because the fox tricked it.','Although shows contrast: Although the king was poor, he was wise. So that shows purpose.','Despite is followed by a noun or -ing: Despite the rain, my mother went out.']},
+ {t:'Changing sentences',b:['Negative: add did not / do not / does not + the base verb.','Question tags: positive statement → negative tag (is it? → isn’t it). “I am …, aren’t I?”','Passive: “People say Henry is 100” → “Henry is said to be 100.”']},
+ {t:'Reported speech and special patterns',b:['In reported speech the tense moves back: have → had, will → would, “No” → I didn’t.','Questions are reported with if or whether, in normal word order.','Patterns: No sooner … than; Not only … but also; The darker … the worse; Neither … nor.']}
+],
+spell:[
+ {t:'Spelling rules',b:['Irregular past tense: give → gave, fight → fought. Irregular plurals: hero → heroes, princess → princesses.','Watch the double letters: dragon (one n), second, kilogram.','Homophones sound alike: peace / piece, weather / whether, it’s (it is) / its.']},
+ {t:'Sounds',b:['Check the vowel sound, not the spelling: blood /ʌ/ does not rhyme with food.','Silent letters: know, knit, knee, wrist.','-ed endings: /t/ after voiceless sounds (worked, laughed), /d/ after voiced sounds (judged), /ɪd/ after t or d (started).']},
+ {t:'Punctuation',b:['Capital letter to start a sentence and for names. Full stop to end it.','Commas separate items in a list and follow opening words in a sentence.','Direct speech: “Come here,” said Mum.']}
+],
+summ:[
+ {t:'Steps to write a summary',b:['Read the passage twice. Underline the main idea of each paragraph.','Write a short title. Then join the main points in your own words, in the same order.','Count your words: stay inside the limit (for example 50 words).']},
+ {t:'What to leave out',b:['Leave out examples, repetition, names and small details.','Do not copy whole sentences and do not give your own opinion.','Do not use numbers or bullet points; write connected sentences.']},
+ {t:'How marks are given',b:['Title 1 mark, body 1 mark, ideas 6 marks, coherence 1 mark, length 1 mark.','Each correct idea earns marks; more ideas, more marks.','Too long or too short loses the length mark.']}
+],
+writ:[
+ {t:'Planning a composition',b:['Choose a title. Plan an introduction, 3 body paragraphs (one idea each) and a conclusion.','Write about 150 to 250 words. Leave a margin and write neatly.','Check spelling, capital letters and full stops at the end.']},
+ {t:'Letter writing',b:['Informal letter: your address, date, Dear + name, body, Your friend, your name.','Formal letter: address of the sender, date, address of the receiver, Dear Sir or Madam, body, Yours faithfully.','Cover every point in the question: describe, explain, suggest.']},
+ {t:'Language marks',b:['Use linking words: first, then, however, finally.','Use a mix of short and long sentences.','Use the tense that fits (past for a story, present for facts).']}
+]};
+const MASTER={
+comp:[
+ {k:'🌍 See it',em:'📖🔎💡✅',t:'Detective reading',b:['Every passage hides its answers like a treasure map.','Skim first for the big idea, then scan for details.','The answer is always in the text: find the sentence and match it.'],use:['Reading a bus notice or a market price list.','Understanding instructions on a medicine bottle.','Finding the right information on a signpost at the hospital.']},
+ {k:'🔬 Try it',t:'Find it in 20 seconds',steps:['Take any passage from your English book.','Read one question and underline its key word.','Scan the passage and find the same word within 20 seconds.','Read the sentence around it and choose the option that matches.','Say it: the answer is in the passage, not in my head.']},
+ {k:'🔮 Think',t:'What does “them” mean?',pred:{q:'In “They bought new shoes. She has worn them twice”, what does “them” refer to?',a:'Them refers to the new shoes. A pronoun points back to the nearest noun that matches in number.'}}
+],
+vocab:[
+ {k:'🌍 See it',em:'🧠📚🔤💬',t:'Words grow in families',b:['One word can become many: accept, acceptable, acceptance.','Learn words in groups, like money words: borrow, lend, owe, withdraw.','Always check the sentence to see which word type is needed.'],use:['At a bank you withdraw money and sometimes you owe a loan.','A tour guide explains a tourist place to visitors.','A waiter serves food in a hotel.']},
+ {k:'🔬 Try it',t:'Make a word family chart',steps:['Write the word determine in the middle of a page.','Add its family: determined, determination, determining.','Write one sentence for each form.','Do the same for suspect and accept.','Say it: change the ending and the word class changes.']},
+ {k:'🔮 Think',t:'Borrow or lend?',pred:{q:'My friend ___ me 5,000 Frw because I had none. Which word fits: borrowed or lent?',a:'Lent. The friend gave the money. I borrowed it. Borrow means to take; lend means to give for a short time.'}}
+],
+gram:[
+ {k:'🌍 See it',em:'🕒🚦🔗📝',t:'Tenses tell time',b:['Yesterday → past simple. Now → present continuous. Every day → present simple.','Must is a rule, should is advice, may is permission, might is a possibility.','Connectors join ideas: because, although, while, as soon as.'],use:['A traffic sign says you must stop.','A doctor says you should drink water.','A friend says it might rain, so take an umbrella.']},
+ {k:'🔬 Try it',t:'My day in three tenses',steps:['Write what you do every day (present simple).','Write what you did yesterday (past simple).','Write what you will do next week (will + verb).','Now write one sentence with has/have done something this week.','Say it: the time word tells you the tense.']},
+ {k:'🔮 Think',t:'Which modal?',pred:{q:'You look tired. You ___ go to bed early. Choose: must, might, should.',a:'Should. We use should to give advice. Must is a strong rule and might is only a possibility.'}}
+],
+sent:[
+ {k:'🌍 See it',em:'✂️🔗🗣️❓',t:'One idea, two ways to say it',b:['Because and although join two sentences into one.','Despite + noun: Despite the rain, she went out.','A question tag checks agreement: She is kind, isn’t she?'],use:['Writing a clear message to a friend.','Reporting what the teacher said: She said that we could go.','Joining short notes into one good sentence.']},
+ {k:'🔬 Try it',t:'Join and rewrite',steps:['Write two short sentences about your school.','Join them with because.','Rewrite them with although.','Rewrite once with despite.','Say it: the meaning stays the same when the pattern changes.']},
+ {k:'🔮 Think',t:'Question tag trick',pred:{q:'What is the question tag for “I am a good student”?',a:'Aren’t I? The tag for I am is aren’t I?, an exception to the usual rule.'}}
+],
+spell:[
+ {k:'🌍 See it',em:'🔊🔠⚫🤫',t:'Sound and spell',b:['English spelling does not always match the sound.','Some letters are silent: know, knit.','Words that sound the same can mean different things: peace and piece.'],use:['A spelling mistake on a job letter can cost marks.','Knowing the sound helps you pronounce new words.','Correct punctuation makes your message clear.']},
+ {k:'🔬 Try it',t:'Odd one out',steps:['Write four words: fight, fit, lit, knit.','Say each one aloud and listen to the vowel.','Which word has a different vowel sound?','Do the same with bat, cat, apple, bake.','Say it: listen to the sound, not the spelling.']},
+ {k:'🔮 Think',t:'Which spelling?',pred:{q:'I had no ___ until I gave the dog a ___ of meat. Peace or piece?',a:'I had no peace (calm) until I gave the dog a piece (a part) of meat.'}}
+],
+summ:[
+ {k:'🌍 See it',em:'✂️📌🔁🧵',t:'Say it short',b:['A summary keeps only the main ideas.','Use your own words and keep the same order as the text.','Check the word limit at the end.'],use:['Telling your parents the main news in two sentences.','Writing notes after a lesson.','Giving a short report about an event.']},
+ {k:'🔬 Try it',t:'Squeeze a paragraph',steps:['Take one paragraph from your book.','Underline the main idea in each sentence.','Cross out examples and repeated information.','Write what is left in one or two sentences in your own words.','Count the words and check your limit.']},
+ {k:'🔮 Think',t:'What stays in a summary?',pred:{q:'Should a summary include examples such as “like cooking, knitting or playing an instrument”?',a:'No. A summary keeps the main idea (students enjoy creative activities). Examples and small details are left out.'}}
+],
+writ:[
+ {k:'🌍 See it',em:'✉️🏁🚪📝',t:'Write so they can follow',b:['A good composition has an introduction, body paragraphs and a conclusion.','A letter has a clear format: address, date, greeting, body, closing, signature.','Answer every point the question asks for.'],use:['Writing a job application letter.','Telling a friend about a problem and how to solve it.','Writing a report for your class.']},
+ {k:'🔬 Try it',t:'Plan then write',steps:['Pick a topic, for example a person who is well dressed.','Write the title and three ideas on a planning page.','Write an introduction, three body paragraphs and a conclusion.','Read it and fix spelling and full stops.','Count your words: about 200.']},
+ {k:'🔮 Think',t:'Formal or informal?',pred:{q:'You write to a Minister of Education. Do you begin with Dear Sam or Dear Sir or Madam?',a:'Dear Sir or Madam, and you end with Yours faithfully. A formal letter is used for officials and strangers; Dear Sam is for a friend.'}}
+]};
+/*@@end:content_en@@*/
+PACKS.eng3={bank:BANK,words:WORDS,lessons:LESSONS,passages:PASS,figs:FIGS,master:MASTER};
+})();
 
 </script>
 <script>
@@ -7684,6 +8077,24 @@ const SUBCFG={
    ['atom',6],['org',6],['acid',6],['env',6],['elec',6],
    ['acid',7],['org',7]],
   full2(used){return s3Full2(this,used);}}
+ ,eng3:{id:'eng3',name:'English Champions S3',short:'ENG',full:'English (Senior 1 to 3)',upper:'ENGLISH',code:'S3 ENG',year:2026,ic:'📖',lvl:'S3',fmin:180,fq:30,nA:14,nB:14,nC:1,
+  desc:"Practise <b>English</b> for Senior 1, 2 and 3 (Ordinary Level): comprehension, vocabulary, grammar, sentence work, spelling and sounds, summary and composition, set the same way as the 2026 national exam.",
+  rwdesc:"Witoze Icyongereza (English) witegura ikizamini cya Leta cya S3.",
+  fullD:"full paper set like the 2026 exam, three hours",
+  fullNote:"This paper follows the 2026 Ordinary Level English exam, three hours: Section A comprehension and vocabulary (30 marks), Section B language use (40 marks), Section C summary writing (10 marks) and Section D composition (20 marks). Questions come from the past papers and their marking guides.",
+  instr:"This paper has <b>four sections</b>: A (30 marks), B (40 marks), C (10 marks) and D (20 marks). Use only a blue or black pen.",
+  secA:"SECTION A: Comprehension and vocabulary (30 marks)",secB:"SECTION B: Language use (40 marks)",secC:"SECTION C: Summary writing (10 marks)",secD:"SECTION D: Composition (20 marks)",
+  short10:{"comp": "Reading", "vocab": "Vocabulary", "gram": "Grammar", "sent": "Sentences", "spell": "Spelling", "summ": "Summary", "writ": "Writing"},
+  topics:[
+   {"id": "comp", "ic": "📖", "en": "Reading comprehension, dialogues and notices", "rw": "Gusoma no gusobanukirwa, ibiganiro n'ibimenyetso", "c": "#1d4ed8"},
+   {"id": "vocab", "ic": "🔤", "en": "Vocabulary and word study", "rw": "Amagambo n'ubusobanuro bwayo", "c": "#b45309"},
+   {"id": "gram", "ic": "🕒", "en": "Grammar: tenses, modals, connectors and prepositions", "rw": "Ikibonezamvugo: ibihe by'inshinga, modal n'ibindi", "c": "#15803d"},
+   {"id": "sent", "ic": "✂️", "en": "Sentence work: joining, rewriting, reported speech and tags", "rw": "Imiterere y'interuro: guhuza no kwandika bundi bushya", "c": "#6d28d9"},
+   {"id": "spell", "ic": "🔊", "en": "Spelling, punctuation and sounds", "rw": "Imyandikire, ibimenyetso by'imyandikire n'amajwi", "c": "#0f766e"},
+   {"id": "summ", "ic": "📝", "en": "Summary writing", "rw": "Incamake", "c": "#c2410c"},
+   {"id": "writ", "ic": "✉️", "en": "Composition and letter writing", "rw": "Kwandika inyandiko n'amabaruwa", "c": "#db2777"}],
+  blue:[["comp", 1], ["comp", 1], ["comp", 1], ["comp", 1], ["comp", 1], ["comp", 3], ["vocab", 1], ["vocab", 1], ["vocab", 1], ["vocab", 5], ["vocab", 5], ["comp", 1], ["comp", 1], ["vocab", 4], ["gram", 1], ["gram", 1], ["gram", 1], ["gram", 1], ["gram", 1], ["gram", 1], ["gram", 5], ["gram", 10], ["sent", 1], ["sent", 1], ["sent", 1], ["sent", 1], ["spell", 1], ["spell", 5], ["summ", 10], ["writ", 20]],
+  full2(used){return s3Full2(this,used);}}
  ,bio:{id:'bio',name:'Biology Champions',short:'BIO',full:'Biology and Health Sciences',upper:'BIOLOGY AND HEALTH SCIENCES',code:'S3 BIO',year:2026,ic:'🧬',lvl:'S3',fmin:180,fq:22,nA:15,nB:5,
   desc:'Practise <b>Biology and Health Sciences</b> for the Senior 3 (Ordinary Level) national exam: cells, classification, nutrition, transport, respiration, reproduction, genetics, ecology and health, set the same way as the 2023 exam.',
   rwdesc:"Witoze Ibinyabuzima (Biology) witegura ikizamini cya Leta cya S3.",
@@ -7746,7 +8157,7 @@ const SUBCFG={
    ['alg',9],['geo',9],['coord',9],['stat',9],['fin',9]],
   full2(used){return s3Full2(this,used);}}
 };
-function s3Full2(c,used){const qs=[],secs={};c.blue.forEach(([tp,mk],i)=>{if(i===0)secs[0]='SECTION A: Attempt ALL questions (55 marks)';if(i===c.nA)secs[qs.length]=c.secB||'SECTION B: Structured questions (30 marks)';if(c.nC!==0&&i===c.nA+(c.nB||6))secs[qs.length]=c.secC||'SECTION C: Longer questions (15 marks)';const q=pickFrom(tp,mk,used);if(q)qs.push(q);});qs.secs=secs;return qs;}
+function s3Full2(c,used){const qs=[],secs={};c.blue.forEach(([tp,mk],i)=>{if(i===0)secs[0]=c.secA||'SECTION A: Attempt ALL questions (55 marks)';if(i===c.nA)secs[qs.length]=c.secB||'SECTION B: Structured questions (30 marks)';if(c.nC!==0&&i===c.nA+(c.nB||6))secs[qs.length]=c.secC||'SECTION C: Longer questions (15 marks)';if(c.secD&&i===c.nA+(c.nB||6)+(c.nC||0))secs[qs.length]=c.secD;const q=pickFrom(tp,mk,used);if(q)qs.push(q);});qs.secs=secs;return qs;}
 let TOPICS,TP,BLUE,SHORT,EXW,BYTP,BANK,WORDS,LESSONS,PASS={},MASTER={};
 function myFaith(){const p=typeof P==='function'?P():null;return p&&p.faith==='isl'?'isl':'chr';}
 function faithSkip(){return SJ().faith?(myFaith()==='isl'?'chr':'isl'):null;}
@@ -7862,6 +8273,7 @@ const SUBJECTS=[
  {id:'chem',name:'Chemistry Champions',full:'Chemistry',ic:'⚗️',cl:'sjc',lv:'S3'},
  {id:'bio',name:'Biology Champions',full:'Biology and Health Sciences',ic:'🧬',cl:'sjb',lv:'S3'},
  {id:'phy3',name:'Physics Champions',full:'Physics (Senior 3)',ic:'⚡',cl:'sjc',lv:'S3'},
+ {id:'eng3',name:'English Champions S3',full:'English (Senior 1 to 3)',ic:'📖',cl:'sje',lv:'S3'},
  {id:'m3',name:'Maths Champions S3',full:'Mathematics (Senior 3)',ic:'➗',cl:'sjb',lv:'S3'}];
 function subjLv(id){const x=SUBJECTS.find(s=>s.id===id);return x&&x.lv||'P6';}
 function lvText(id){return subjLv(id)==='S3'?'S3':'P6';}
@@ -11370,6 +11782,8 @@ const CLVS=['P1','P2','P3','P4','P5','P6','S1','S2','S3','S4','S5','S6'];
    The built-in Senior questions are written for the Senior 3 national exam, which also tests Senior 1 and Senior 2 work.
    Each question gets the grade whose syllabus teaches its topic: S1 and S2 classes practise their own topics, S3 practises all three. */
 const SENG={
+ eng3:{def:{"comp": "S2", "vocab": "S1", "gram": "S2", "sent": "S3", "spell": "S1", "summ": "S3", "writ": "S2"},
+  rules:[["S3", "perfect|reported|indirect|passive|conditional|although|despite|so that|no sooner|not only|neither|ought|hardly|whether|determine|ironically"], ["S2", "continuous|modal|comparative|preposition|connector|past tense|simple past|unless|because"], ["S1", "spelling|capital|plural|synonym|antonym|match|punctuat"]]},
  m3:{def:{sets:'S3',num:'S3',alg:'S3',geo:'S3',coord:'S3',stat:'S3',fin:'S3'},
   rules:[['S3','quadratic|functions?\\b|algebraic fraction|bases?\\b|compound|reverse percentage|circles?\\b|chords?\\b|tangents?\\b|sin\\b|cos\\b|tan\\b|enlarge|similar|inverse|composite|histogram|pie chart|venn|sets?\\b|simultaneous (linear )?inequalit'],
   ['S2','surds?\\b|√|rationali|indices|index\\b|polynomial|simultaneous|volume|thales|pythagoras|vectors?\\b|projection|isometr|reflect|rotat|translat|grouped|tree diagram|cumulative|cylinder|cone\\b|sphere|prism'],
@@ -11389,7 +11803,7 @@ const SENG={
 };
 function senGrade(){Object.keys(SENG).forEach(k=>{const pk=PACKS[k];if(!pk)return;const c=SENG[k];c.re=c.re||c.rules.map(([lv,t])=>[lv,new RegExp('\\b(?:'+t+')','i')]);pk.bank.forEach(q=>{if(q.lv0==null)q.lv0=q.lv;const txt=String(q.q||'').replace(/<[^>]+>/g,' ')+' '+(typeof q.ans==='string'?q.ans:'');
  let g=null;for(const [lv,re] of c.re){if(re.test(txt)){g=lv;break;}}
- q.lv=g||c.def[q.tp]||'S3';q.grade=q.lv;});});}
+ q.lv=q.lvf||g||c.def[q.tp]||'S3';q.grade=q.lv;});});}
 senGrade();
 
 function lvName(l){l=lvKey(l);return (l[0]==='S'?'Senior ':'Primary ')+l.slice(1);}
