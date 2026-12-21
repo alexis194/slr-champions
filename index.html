@@ -8157,12 +8157,13 @@ async function delMeGo(){const me=TUR();const pr=famOf(me)[0];if(hpw(pr.salt,$('
 function coBanner(){const r=TUR();if(!r)return '';let h='';
  if(r.co&&r.co.st==='pending')h+=`<div class="card noprint" style="border:3px solid var(--gold);padding:12px 16px"><b>⏳ Waiting for approval</b> from <b>${esc(r.co.name||'the teacher')}</b> to join class <b>${esc(r.co.cls)}</b>. When they approve you, you will see the same students and results.<div style="margin-top:6px"><button class="btn small ghost" onclick="coLeave()">Cancel the request</button></div></div>`;
  const w=(r.cos||[]).filter(c=>c.status!=='approved');
- if(w.length)h+=`<div class="card noprint" style="border:3px solid var(--gold);padding:12px 16px"><b>🤝 ${w.length} teacher${w.length>1?'s':''} asking to join your class</b>: ${w.map(c=>esc(c.name)).join(', ')}<div style="margin-top:6px"><button class="btn small gold" onclick="TTAB='acct';TDET=null;render()">Review and approve</button></div></div>`;
+ if(w.length)h+=`<div class="card noprint" style="border:3px solid var(--gold);padding:12px 16px"><b>🤝 ${w.length} teacher${w.length>1?'s':''} asking to join your class</b>: ${w.map(c=>esc(c.name)+(c.cls?' (class '+esc(c.cls)+')':'')).join(', ')}<div style="margin-top:6px"><button class="btn small gold" onclick="TTAB='acct';TDET=null;render()">Review and approve</button></div></div>`;
  return h;}
-function coCard(me){if(!cloudOn()||me.parent||accts().some(a=>a.parent===me.id))return '';
+function coCard(me){if(!cloudOn())return '';const many=!!me.parent||accts().some(a=>a.parent===me.id);
  const cos=me.cos||[];
  if(me.co){const st=me.co.st;return `<div class="card"><h2 style="margin-top:0">🤝 Shared class</h2>${st==='approved'?`<p>You share the class <b>${esc(me.co.cls)}</b> with <b>${esc(me.co.name||'the first teacher')}</b>. You both see the same students, results, assignments and worksheets, and you can both admit students and mark.</p>`:`<p class="notice">⏳ Waiting for <b>${esc(me.co.name||'the teacher')}</b> (class <b>${esc(me.co.cls)}</b>) to approve you. They will see your request in My account.</p>`}<p><button class="btn small ghost" onclick="coLeave()">${st==='approved'?'Stop sharing this class':'Cancel the request'}</button></p></div>`;}
- const list=cos.length?`<div style="margin-bottom:10px">${cos.map(c=>`<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0"><span><b>${esc(c.name)}</b> <span class="muted">${esc(c.user)}</span> ${c.status==='approved'?'<span class="tag tg3">sharing your class</span>':'<span class="tag tg2">waiting for you</span>'}</span>${c.status==='approved'?'':`<button class="btn small gold" onclick="coDecide('${c.id}',true)">✅ Approve</button>`}<button class="btn small ghost" onclick="coDecide('${c.id}',false)">${c.status==='approved'?'Remove':'Refuse'}</button></div>`).join('')}</div>`:'';
+ const list=cos.length?`<div style="margin-bottom:10px">${cos.map(c=>`<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0"><span><b>${esc(c.name)}</b> <span class="muted">${esc(String(c.user).replace(/\+c\d+$/,''))}${c.cls?' · class '+esc(c.cls):''}</span> ${c.status==='approved'?'<span class="tag tg3">sharing your class</span>':'<span class="tag tg2">waiting for you</span>'}</span>${c.status==='approved'?'':`<button class="btn small gold" onclick="coDecide('${c.id}',true)">✅ Approve</button>`}<button class="btn small ghost" onclick="coDecide('${c.id}',false)">${c.status==='approved'?'Remove':'Refuse'}</button></div>`).join('')}</div>`:'';
+ if(many)return cos.length?`<div class="card"><h2 style="margin-top:0">🤝 Teachers asking to join your classes</h2>${list}</div>`:'';
  return `<div class="card"><h2 style="margin-top:0">🤝 Share a class</h2>${list}<p class="muted" style="font-size:15px;margin-top:0">${cos.length?'Another teacher can also join your class by writing its name below on their side. ':''}To work together with another teacher on <b>their</b> class, write that class name. They approve you, then you both see the same students and results. You can do this only while you have no students of your own.</p>
  <div class="row" style="gap:8px;flex-wrap:wrap"><input type="text" id="cjn" maxlength="20" placeholder="Class name of the other teacher" style="text-transform:uppercase;flex:1;min-width:200px"><button class="btn small gold" onclick="coJoin()">🤝 Ask to share</button><button class="btn small" onclick="coBrowse()">📋 See classes</button></div></div>`;}
 async function coBrowse(){const me=TUR();if(!needOnline(coBrowse))return;
@@ -9469,11 +9470,11 @@ async function tSync(){const me=TUR();if(!tCloudReady()||tSync.busy)return;tSync
  try{
   const st=await rpc('my_status',{},true);if(st&&st.status){if(me.appr!==st.status||!!me.owner!==!!st.owner){me.appr=st.status;me.owner=!!st.owner;changed=true;save();}}
   /* sharing a class with another teacher */
-  try{if(me.parent)throw {skip:1};const j=await rpc('my_join',{},true);
+  try{if(!me.parent){const j=await rpc('my_join',{},true);
    if(j&&j.co&&j.owner){const was=me.co&&me.co.st,wid=me.co&&me.co.id;me.co={id:j.owner.id,cls:j.owner.cls,name:j.owner.name,st:j.status};
     if(j.status==='approved'&&(was!=='approved'||wid!==j.owner.id)){me.cdu=0;me.csig=sigOf(classData(TU()));}
     if(was!==j.status){changed=true;save();}}
-   else if(me.co){const old=me.co;delete me.co;S.profiles=S.profiles.filter(p=>p.cls!==old.id);me.cdu=0;me.csig=sigOf(classData(me));changed=true;save();}
+   else if(me.co){const old=me.co;delete me.co;S.profiles=S.profiles.filter(p=>p.cls!==old.id);me.cdu=0;me.csig=sigOf(classData(me));changed=true;save();}}
    if(!me.co||me.co.st!=='approved'){const l=await rpc('co_list',{},true);const sg=JSON.stringify(l||[]);if(sg!==JSON.stringify(me.cos||[])){me.cos=l||[];changed=true;save();}}
   }catch(e){if(e&&e.skip){}else if(isNetErr(e))throw e;}
   const cm=TU(),cid=cm.id;
