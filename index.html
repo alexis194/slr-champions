@@ -7524,6 +7524,132 @@ BANK.slice(_a17).forEach(q=>q.yr=2017);
 PACKS.phy3={bank:BANK,words:WORDS,lessons:LESSONS,figs:FIGS,master:MASTER};
 })();
 (function(){
+/* ===== ENTREPRENEURSHIP CHAMPIONS S3 (SENIOR 1 TO 3) QUESTION BANK: built from the Ordinary Level national exams 2010 to 2026 and their marking guides ===== */
+const BANK=[]; let CUR='conc', CPS=null; const _cnt={}; const PASS={}; let Y=0, CLV=null;
+function LV(l){CLV=l;}
+function T(t){CUR=t;CPS=null;CLV=null;}
+function PSG(id,t,x,y){PASS[id]={t,x:x.split('\n\n').map(p=>'<p>'+p.trim()+'</p>').join(''),y};CPS=id;}
+function add(o){o.tp=CUR;o.lv='S3';if(Y)o.yr=Y;if(CLV)o.lvf=CLV;if(CPS)o.ps=CPS;_cnt[CUR]=(_cnt[CUR]||0)+1;o.id='ts-'+CUR+'-'+_cnt[CUR];BANK.push(o);}
+function MC(m,q,o,a,w,x){add(Object.assign({t:'mc',m,q,o,a,w},x||{}));}
+function MS(m,q,o,a,w,x){add(Object.assign({t:'ms',m,q,o,a,w},x||{}));}
+function TF(m,s,w,q){add({t:'tf',m,q:q||'State whether the following statements are True or False.',s,w});}
+function MA(m,q,l,r,w,x){add(Object.assign({t:'ma',m,q,l,r,w},x||{}));}
+function FB(m,q,s,o,w,x){if(typeof o==='string'){x=w;w=o;o=undefined;}add(Object.assign({t:'fb',m,q,s,o,w},x||{}));}
+function CL(m,q,c,i,w,x){add(Object.assign({t:'cl',m,q,c,i,w},x||{}));}
+function OR(m,q,i,w){add({t:'or',m,q,i,w});}
+function WR(m,q,o){add(Object.assign({t:'wr',m,q,min:60,max:150},o||{}));}
+const _HASH=new Set(['red','g','no','one','two','six','war','tax','own','low','cut','eye']);
+function kfix(a){const s=a.trim().toLowerCase();if(a[0]==='#')return a;if(_HASH.has(s)||(/^[0-9][0-9 .,:\-]*$/.test(s)&&s.replace(/\D/g,'').length<=2))return '#'+a;return a;}
+function OP(m,q,k,ans,per,w,x){add(Object.assign({t:'op',m,q,k:k.map(g=>g.split('|').map(kfix).join('|')),ans,per:per||1,w},x||{}));}
+function NU(m,q,p,w,x){add(Object.assign({t:'nu',m,q,p,w},x||{}));}
+const FIGS={};
+/*@@add:q_ent1@@*/
+/* CONC: concepts, sectors, business forms */
+T('conc');Y=2026;LV('S1');
+TF(4,[['Entrepreneurship is the process of working as an employee in a business.',false],['The main aim of a business is to make a profit.',true],['Capital resources refer only to natural resources like land and water.',false],['Agriculture in Rwanda involves growing crops such as coffee, tea and bananas, and rearing livestock.',true]],'An entrepreneur starts and runs a business. Capital resources are money, machines and buildings made by people.','Write True or False.');
+MA(4,'Match the types of work with their descriptions.',['Agriculture','Manufacturing','Trading','Service provision'],['Jobs that involve growing cash crops like coffee or rearing animals for food and sale.','Transforming natural materials, like timber or granite, into products people can use.','Activities that involve buying and selling products for profit, including in markets and shops.','Work that provides services to people, such as educating, treating the sick or guiding tourists.'],'Agriculture grows and rears; manufacturing transforms; trading buys and sells; services help people.');
+MC(1,'Which of the following is a legal form of business in Rwanda?',['Partnership','Customer association','Marketing campaign'],0,'A partnership is a legal form of business.');
+MC(1,'Which of the following describes a sole proprietorship?',['A business owned by shareholders through the stock exchange.','A business owned by the government.','A business owned and managed by one person.'],2,'Sole proprietorship: one owner.');
+LV('S2');
+MC(1,'Which statement best defines “saving”?',['Spending money on expensive items immediately after receiving income.','Putting aside money regularly in a safe place for future use.','Borrowing money from a bank to meet emergency needs.','Using all available money to avoid debt.'],1,'Saving is keeping money aside for the future.');
+MC(1,'Why does exporting products benefit Rwanda?',['It reduces the number of workers in the country.','It prevents people from buying local products.','It reduces population growth in the country.','It brings foreign currency into the country.'],3,'Exports earn foreign currency.');
+MC(1,'The challenge of uncertainty of income in entrepreneurship means:',['The entrepreneur works fixed hours every day.','The entrepreneur receives regular allowances and bonuses.','The entrepreneur is not guaranteed to earn profit from the business.','None of the above'],2,'Profit is not guaranteed.');
+MC(1,'How does the secondary sector support the primary sector in Rwanda?',['It extracts minerals and grows crops for export.','It processes raw materials from the primary sector into finished goods.','It provides banking and insurance services to farmers.','It transports goods to markets.'],1,'Secondary: processing. Primary: farming and mining.');
+MC(1,'What is the role of technology in business growth?',['It reduces competition.','It increases efficiency and expands market reach.','It lowers the quality of products.','It increases the risk of financial loss.'],1,'Technology improves efficiency and reaches more customers.');
+
+/* FIN: money, records, tax */
+T('fin');Y=2026;LV('S2');
+OP(1,'Identify the mode of payment used by a learner who pays school fees in advance by bank transfer.',['bank transfer|electronic'],'Bank transfer (electronic funds transfer).',1);
+OP(1,'Give one reason why bank transfer is appropriate for paying school fees.',['safe|proof|receipt|avoid.*cash|risk'],'It is safe, gives proof of payment and avoids carrying large amounts of cash.',1);
+LV('S3');
+NU(5,'Kalisa earns a monthly salary of FRW 500,000. Using the PAYE brackets (0 to 60,000 at 0%; 60,001 to 100,000 at 10%; 100,001 to 200,000 at 20%; above 200,000 at 30%), calculate the total income tax payable.',[['Tax payable (FRW):',[114000,'114000','114,000'],'',5]],'Tax = 0 + (40,000 x 10%) + (100,000 x 20%) + (300,000 x 30%) = 4,000 + 20,000 + 90,000 = FRW 114,000.');
+NU(4,'Imena Hardware, June 2026. June 3: 80 iron sheets at FRW 18,000 on credit. June 8: 300 sheets at FRW 17,500 on credit, less 5% trade discount. June 15: 200 sheets at FRW 18,200, receiving FRW 1,000,000 cash. Find the total credit sales transferred to the Sales Account.',[['Total credit sales (FRW):',[9067500,'9067500','9,067,500'],'',4]],'June 3: 1,440,000. June 8: 5,250,000 less 262,500 = 4,987,500. June 15: 3,640,000 less 1,000,000 cash = 2,640,000. Total = 1,440,000 + 4,987,500 + 2,640,000 = 9,067,500.');
+Y=2026;LV('S2');
+NU(3,'A Senior 3 student gets FRW 20,000 allowance, FRW 5,000 from helping at home and FRW 3,000 as a reward. Find the total monthly income.',[['Total income (FRW):',[28000,'28000','28,000'],'',3]],'20,000 + 5,000 + 3,000 = 28,000.');
+NU(3,'Monthly expenses: snacks 6,000; books and pens 8,000; transport 5,000; airtime 4,000; personal items 3,000. The income is FRW 28,000. Find the surplus.',[['Surplus (FRW):',[2000,'2000','2,000'],'',3]],'Expenditure = 6,000 + 8,000 + 5,000 + 4,000 + 3,000 = 26,000. Surplus = 28,000 - 26,000 = 2,000.');
+OP(2,'Evaluate your spending habits and suggest one way to save more each month.',['reduce|cut|less','airtime|snack|non-essential|personal'],'Income exceeds expenditure leaving a surplus. To save more, reduce mobile airtime or cut non-essential snacks.',1);
+
+/* QUAL: personal qualities, service, ethics, goals */
+T('qual');Y=2026;LV('S1');
+FB(4,'Complete with: showing kindness and warmth to others, treating others with dignity, making wise and careful decisions about the future, the ability to take initiative and depend on oneself.',[['A manager notices an employee is not polite to customers. The manager should encourage ___ .','showing kindness and warmth to others',['showing kindness and warmth to others','treating others with dignity','making wise and careful decisions about the future','the ability to take initiative and depend on oneself']],['The manager should also encourage ___ .','treating others with dignity',['showing kindness and warmth to others','treating others with dignity','making wise and careful decisions about the future','the ability to take initiative and depend on oneself']],['An entrepreneur who avoids greed and does not use low-quality materials practises ___ .','making wise and careful decisions about the future',['showing kindness and warmth to others','treating others with dignity','making wise and careful decisions about the future','the ability to take initiative and depend on oneself']],['Working independently without being told what to do shows ___ .','the ability to take initiative and depend on oneself',['showing kindness and warmth to others','treating others with dignity','making wise and careful decisions about the future','the ability to take initiative and depend on oneself']]],'Values such as kindness, dignity, wisdom and initiative build a good entrepreneur.');
+CL(3,'Is the customer service poor (P), mediocre (M) or exceptional (E)?',['Poor','Mediocre','Exceptional'],[['A shop assistant ignores a customer who asks about a product.',0],['A canteen attendant serves quickly and checks if anything else is needed.',2],['A waiter politely answers a question but cannot give details about the ingredients.',1]],'Ignoring customers is poor; going the extra step is exceptional; polite but incomplete is mediocre.');
+LV('S2');
+MA(2,'Match the learner with the most suitable career field.',['Kanyarwanda likes helping people and is interested in biology.','Bajoye likes working with numbers.'],['Medical science','Finance'],'Interest in biology and helping suits medical science; numbers suit finance.');
+LV('S3');
+OP(15,'A shop overcharges customers, pays employees late, delays paying suppliers and taxes, and does not inform shareholders about profits. Describe five actions it should take to behave ethically towards its stakeholders.',['fair price|charge fairly|honest price','pay.*employee|salary|wages|on time','supplier','tax','inform|report|transparen|shareholder','customer'],'Charge fair prices to customers; pay employees on time; pay suppliers promptly; pay taxes on time; report profits honestly and be transparent to shareholders.',3);
+OP(4,'Set an academic goal you want to achieve within one year and show how it follows the SMART principle.',['specific','measurable','achievable','relevant','time|year|month|date|deadline'],'Goal: score at least 80 percent in Mathematics in the national exam within one year. It is specific (Mathematics), measurable (80 percent), achievable (with daily practice), relevant (needed for my career) and time-bound (within one year).',1);
+OP(3,'State three actions you will take to achieve your academic goal, and two challenges you may face.',['study|practi[sc]e|revise|homework','teacher|ask|help|group','time|schedule|timetable|plan','lack|challenge|difficult|distraction|money|books|electric'],'Study daily, ask my teacher for help and make a timetable. Challenges: lack of books and distractions.',.75);
+
+/* TRADE: standards, export, documents, markets */
+T('trade');Y=2026;LV('S2');
+MA(5,'Match each importance of standardization with the correct example.',['Ensuring quality and safety','Promoting fair trade','Facilitating international trade','Improving customer confidence','Enhancing innovation'],['Medicines approved before sale','Same weights used when selling sugar','Phone charger works in many countries','Clean food preparation rules','Cars improved while following safety rules'],'Standards protect people, make trade fair and help products cross borders.');
+MA(4,'Match the SI unit with its business use.',['Kilogram (kg)','Second (s) or hour (h)','Degree Celsius (°C)','Ampere (A) or volt (V)'],['Weighing goods for sale such as sugar and rice','Recording working hours','Checking storage conditions of perishable goods','Measuring electrical devices'],'SI units are international standards of measurement.');
+LV('S3');
+MC(1,'An importer has no certificate of origin. Goods are delayed and higher duties are applied. Why?',['The certificate of origin is only required for statistical purposes.','Without a certificate of origin, customs cannot determine the applicable tariff rates or trade benefits.','The commercial invoice replaces all other regulatory documents.','Transport documents are more important than certification documents.'],1,'The certificate of origin shows where goods come from for tariffs.');
+OP(8,'Agaciro Enterprise sells fruits and flowers locally and to neighbouring countries. Evaluate the advantages and disadvantages of selling in the local market versus the regional market.',['lower transport|cheap transport|local.*transport','quick payment|cash flow|direct contact','smaller market|limited|purchasing power|competition','larger|more customers|volume|profit','foreign currency|foreign exchange','high transport|border|delay|spoil|perishable|currency risk'],'Local: lower transport costs, quick payment and direct contact with customers, but a smaller market. Regional: a larger customer base, higher profit and foreign currency, but high transport costs, border delays, spoilage and currency risks.',1.34);
+OP(2,'Which market should Agaciro prioritise and why?',['local','transport|delay|border|fresh|well|shop|online'],'The local market, because local sales are doing well through the shop and online while exports face high transport costs and border delays.',1);
+
+/* PLAN: business plan, environment, action plan */
+T('plan');Y=2026;LV('S2');
+OP(2,'Write a mission statement for Fresh Juice Co., which sells fresh healthy fruit juices to local students, workers and residents with eco-friendly packaging.',['fresh|healthy|quality','eco|environment|friendly|packaging|customer|community'],'To provide fresh, high-quality and healthy fruit juices to our local community using eco-friendly packaging and excellent customer service.',1);
+LV('S3');
+OP(8,'Explain the importance of a business plan to the business owner.',['direction|guidance|roadmap|goal','financ|loan|bank|investor','risk|challenge','evaluat|benchmark|performance|compare','resource|allocat','decision','communicat|partner'],'It gives direction and goals; helps get loans and investors; identifies risks; allows performance evaluation; allocates resources; improves decisions; and communicates the idea to partners.',1.15);
+TF(5,[['A car wash can reduce its negative effect on the environment by recycling water.',true],['A bakery that uses firewood causes deforestation and smoke.',true],['Charcoal burning has no negative effect on the environment.',false],['A construction site can cause dust, noise and soil erosion.',true],['Mining can never be restored after it is finished.',false]],'Each business activity has a positive and a negative environmental effect; restoration is possible.','Write True or False.');
+OP(15,'You want to start a small coffee shop in your community. Prepare an action plan for your business.',['objective|goal|aim','activity|task|action','resource|capital|equipment|money','time|date|deadline|month','responsible|person|who','market|customer','monitor|evaluate|review'],'Objective: open a coffee shop in 6 months. Activities: survey customers, get capital, rent a room, buy equipment, hire staff, advertise. Resources: money and equipment. Time: dates for each task. Person responsible for each. Monitor and review progress.',2.2);
+/*@@end:q_ent1@@*/
+/*@@add:content_ent@@*/
+const WORDS=[];const _wc={};
+function W(tp,w,m,ex,ic,al){_wc[tp]=(_wc[tp]||0)+1;WORDS.push({id:'tw-'+tp+'-'+_wc[tp],tp,w,m,ex,ic:ic||'',al:al||[],rw:''});}
+W('conc','entrepreneur','A person who starts and runs a business and takes the risk.','Mukamana is an entrepreneur who sells juice.','💡');
+W('conc','profit','Money left after paying all costs.','The main aim of a business is profit.','💰');
+W('conc','sole proprietorship','A business owned and managed by one person.','A small shop owned by one person.','🏪');
+W('conc','partnership','A business owned by two or more people.','Two friends run a partnership.','🤝');
+W('conc','primary sector','Farming, mining and fishing.','Growing coffee is primary sector work.','🌾');
+W('conc','secondary sector','Turning raw materials into finished goods.','A factory that makes sugar.','🏭');
+W('conc','saving','Putting money aside regularly for the future.','Saving 2,000 each month.','🐷');
+W('fin','budget','A plan of income and expenses for a period.','A monthly budget helps control spending.','📋');
+W('fin','income','Money you receive.','Allowance is income.','💵');
+W('fin','expenditure','Money you spend.','Transport is expenditure.','🧾');
+W('fin','surplus','When income is greater than expenditure.','A surplus of 2,000.','➕');
+W('fin','PAYE','Pay As You Earn, income tax taken from salaries.','PAYE is paid monthly.','🏛️');
+W('fin','trade discount','A reduction in the price given to a buyer.','5% trade discount on bulk orders.','🏷️');
+W('fin','sales journal','A book where credit sales are first recorded.','Imena Hardware writes credit sales in the sales journal.','📒');
+W('qual','initiative','Starting to act without being told.','Initiative shows self-reliance.','🚀');
+W('qual','ethics','Doing what is right and fair.','Paying workers on time is ethical.','⚖️');
+W('qual','stakeholder','Anyone affected by a business: customers, workers, suppliers.','Suppliers are stakeholders.','👥');
+W('qual','SMART goal','Specific, Measurable, Achievable, Relevant, Time-bound.','Score 80 percent in one year.','🎯');
+W('qual','customer service','How well a business treats its customers.','Serving quickly and politely is exceptional service.','🛎️');
+W('trade','standardization','Making products and measures follow agreed standards.','Same weights for selling sugar.','📏');
+W('trade','SI units','International system of measurement units such as kg, s, °C and A.','Weigh sugar in kg.','⚖️');
+W('trade','certificate of origin','A document showing where goods were made.','Needed to find the right tariff.','📄');
+W('trade','export','Selling goods to other countries.','Rwanda exports coffee and tea.','🚢');
+W('trade','import','Buying goods from other countries.','Rwanda imports machines.','📦');
+W('plan','business plan','A written plan of goals, markets, money and actions for a business.','A bank asks for a business plan.','📝');
+W('plan','mission statement','A short sentence about why a business exists.','To provide fresh juices to our community.','🎯');
+W('plan','action plan','A list of activities, resources, times and responsible people.','Plan to open a coffee shop.','🗓️');
+const LESSONS={
+conc:[{t:'What is entrepreneurship?',b:['An entrepreneur starts and runs a business and takes the risk; the main aim is profit.','Types of work: agriculture, manufacturing, trading and services.','Forms of business: sole proprietorship (one owner) and partnership (two or more).']},
+ {t:'Sectors and saving',b:['Primary sector: farming, mining. Secondary sector: processing into finished goods. Tertiary: services.','Exports bring foreign currency; technology increases efficiency.','Saving means putting money aside regularly in a safe place for future use.']}],
+fin:[{t:'Budgets and records',b:['A budget lists income and expenditure. Surplus is income minus expenditure.','Bank transfer is a safe way to pay and gives proof of payment.','The sales journal records credit sales; trade discount is subtracted before recording.']},
+ {t:'PAYE income tax',b:['PAYE brackets: 0 to 60,000 at 0%; 60,001 to 100,000 at 10%; 100,001 to 200,000 at 20%; above 200,000 at 30%.','Tax on 500,000 = 4,000 + 20,000 + 90,000 = 114,000.','Add the tax of every bracket to get the total.']}],
+qual:[{t:'Personal qualities and service',b:['Kindness, dignity, wise decisions and initiative are key qualities.','Poor service ignores the customer; mediocre is polite but incomplete; exceptional goes the extra step.','Choose a career that matches your qualities and interests.']},
+ {t:'Ethics and goals',b:['Behave ethically to all stakeholders: fair prices, pay workers, suppliers and taxes on time, honest reports.','Set SMART goals: Specific, Measurable, Achievable, Relevant, Time-bound.','Write actions to reach the goal and think of challenges.']}],
+trade:[{t:'Standards and measures',b:['Standardization ensures quality and safety, fair trade, international trade, customer confidence and innovation.','SI units: kg for mass, s or h for time, °C or K for temperature, A or V for electricity.','Standards protect customers.']},
+ {t:'Markets and trade documents',b:['Local market: low transport, quick cash, but small. Regional market: large but with border delays and costs.','Commercial invoice, transport documents and a certificate of origin are needed to import.','Without a certificate of origin, customs cannot decide the tariff.']}],
+plan:[{t:'Business plan and mission',b:['A business plan gives direction, helps get loans, shows risks, allows evaluation and good decisions.','A mission statement is short and clear: what you sell, to whom and how.','Think about the environment: every business has positive and negative effects.']},
+ {t:'Action plan',b:['An action plan lists objective, activities, resources, time and the person responsible.','Add monitoring and review.','Example: open a coffee shop in six months.']}]
+};
+const MASTER={};
+const _mk=(em,t,b,use,st,tt,pq,pa)=>[{k:'🌍 See it',em,t,b,use},{k:'🔬 Try it',t:tt,steps:st},{k:'🔮 Think',t:'Think about it',pred:{q:pq,a:pa}}];
+MASTER.conc=_mk('💡🏪🌾💰','Be your own boss',['An entrepreneur sees a need and starts a business.','Every business wants profit but also takes risk.','Choose the right form: one owner or partners.'],['A tailor sells clothes.','A farmer sells milk.','Friends start a partnership.'],['Walk through your village market.','Name five businesses and their sector.','Decide: sole proprietor or partnership.','Say it: need, idea, business, profit.'],'Market walk','Why is income from a business uncertain?','Because profit is not guaranteed; sales can be low or costs high.');
+MASTER.fin=_mk('💵🧾📒🏛️','Know your money',['A budget shows income and spending.','A surplus helps you save.','Tax is calculated in brackets.'],['Pocket money budget.','Shop sales journal.','Salary and PAYE.'],['Write your monthly income.','List your expenses.','Subtract to find the surplus.','Say it: income minus expenditure.'],'My budget','What can you do if expenses are larger than income?','Cut non-essential spending or find extra income.');
+MASTER.qual=_mk('🤝⚖️🎯🛎️','Be a good entrepreneur',['Good character grows a business.','Treat every stakeholder fairly.','SMART goals make dreams real.'],['Greet customers kindly.','Pay on time.','Plan your exams.'],['Write one goal for this year.','Check Specific, Measurable, Achievable, Relevant, Time-bound.','Write three actions and two challenges.','Say it: SMART.'],'SMART goal','Why should a shop pay suppliers on time?','It builds trust, keeps supplies coming and is ethical.');
+MASTER.trade=_mk('📏🚢📄🌍','Trade without borders',['Standards make products safe.','Exports bring foreign currency.','Documents are needed to cross borders.'],['Scales weigh in kilograms.','Medicines are approved.','Coffee is exported.'],['List five products in your home.','Write their units (kg, litre, metre).','Which are imported or exported?','Say it: standard units, fair trade.'],'Units at home','Why do importers need a certificate of origin?','Customs use it to decide tariffs and trade benefits.');
+MASTER.plan=_mk('📝🎯🗓️🌱','From idea to plan',['A plan turns an idea into action.','A mission explains your purpose.','Every business affects the environment.'],['Bank loans need a business plan.','A juice shop has a mission.','A bakery can use solar ovens.'],['Choose a small business idea.','Write its mission in one sentence.','List activities, resources, time and who does each.','Say it: plan, act, review.'],'Plan a business','Why do banks ask for a business plan?','It shows the owner has goals, a market and a way to repay.');
+/*@@end:content_ent@@*/
+PACKS.ent3={bank:BANK,words:WORDS,lessons:LESSONS,passages:PASS,figs:FIGS,master:MASTER};
+})();
+(function(){
 /* ===== HISTORY CHAMPIONS S3 (SENIOR 1 TO 3) QUESTION BANK: built from the Ordinary Level national exams 2010 to 2026 and their marking guides ===== */
 const BANK=[]; let CUR='rw', CPS=null; const _cnt={}; const PASS={}; let Y=0, CLV=null;
 function LV(l){CLV=l;}
@@ -8659,6 +8785,22 @@ const SUBCFG={
    {"id": "cit", "ic": "🗳️", "en": "Citizenship, democracy and human rights", "rw": "Uburere mboneragihugu", "c": "#7c3aed"}],
   blue:[["rw", 2], ["rw", 2], ["afr", 2], ["afr", 2], ["afr", 4], ["afr", 4], ["eur", 2], ["eur", 2], ["eur", 5], ["eur", 2], ["eur", 2], ["eur", 2], ["cit", 2], ["cit", 5], ["cit", 2], ["cit", 2], ["afr", 20], ["eur", 20]],
   full2(used){return s3Full2(this,used);}}
+ ,ent3:{id:'ent3',name:'Entrepreneurship Champions S3',short:'ENT',full:'Entrepreneurship (Senior 1 to 3)',upper:'ENTREPRENEURSHIP',code:'S3 ENT',year:2026,ic:'💡',lvl:'S3',fmin:180,fq:18,nA:9,nB:3,nC:3,
+  desc:"Practise <b>Entrepreneurship</b> for Senior 1, 2 and 3: business concepts, money and tax, personal qualities and ethics, trade and standards, business plans, set like the 2026 national exam.",
+  rwdesc:"Witoze Ubumenyi bwo kwihangira umurimo witegura ikizamini cya Leta cya S3.",
+  fullD:"full paper set like the 2026 exam, three hours",
+  fullNote:"This paper follows the 2026 O-Level Entrepreneurship exam, three hours: Section A (40 marks), Section B (30 marks) and Section C (30 marks).",
+  instr:"This paper has <b>three sections</b>: A (40 marks), B (30 marks) and C (30 marks). Calculators may be used. Show your working. Use only a blue or black pen.",
+  secA:"SECTION A: Compulsory questions (40 marks)",secB:"SECTION B: Attempt three questions (30 marks)",secC:"SECTION B: continued",secD:"SECTION C: Attempt two questions (30 marks)",
+  short10:{"conc": "Concepts", "fin": "Money", "qual": "Qualities", "trade": "Trade", "plan": "Planning"},
+  topics:[
+   {"id": "conc", "ic": "💡", "en": "Business concepts, sectors and forms of business", "rw": "Ibitekerezo by’ubucuruzi n’ibigo", "c": "#b45309"},
+   {"id": "fin", "ic": "💵", "en": "Money, budgets, records and tax", "rw": "Amafaranga, ingengo y’imari n’imisoro", "c": "#15803d"},
+   {"id": "qual", "ic": "🤝", "en": "Personal qualities, service, ethics and goals", "rw": "Imico, serivisi, imyitwarire n’intego", "c": "#7c3aed"},
+   {"id": "trade", "ic": "📏", "en": "Standards, markets and trade", "rw": "Ibipimo, amasoko n’ubucuruzi", "c": "#1d4ed8"},
+   {"id": "plan", "ic": "📝", "en": "Business plan and action plan", "rw": "Umushinga w’ubucuruzi n’igenamigambi", "c": "#db2777"}],
+  blue:[["conc", 1], ["conc", 4], ["conc", 1], ["conc", 1], ["conc", 1], ["trade", 5], ["trade", 4], ["fin", 5], ["qual", 4], ["qual", 3], ["fin", 3], ["trade", 1], ["trade", 8], ["plan", 2], ["plan", 8], ["plan", 15], ["qual", 15], ["qual", 4]],
+  full2(used){return s3Full2(this,used);}}
  ,bio:{id:'bio',name:'Biology Champions',short:'BIO',full:'Biology and Health Sciences',upper:'BIOLOGY AND HEALTH SCIENCES',code:'S3 BIO',year:2026,ic:'🧬',lvl:'S3',fmin:180,fq:22,nA:15,nB:5,
   desc:'Practise <b>Biology and Health Sciences</b> for the Senior 3 (Ordinary Level) national exam: cells, classification, nutrition, transport, respiration, reproduction, genetics, ecology and health, set the same way as the 2023 exam.',
   rwdesc:"Witoze Ibinyabuzima (Biology) witegura ikizamini cya Leta cya S3.",
@@ -8841,6 +8983,7 @@ const SUBJECTS=[
  {id:'kin3',name:'Kinyarwanda Champions S3',full:'Kinyarwanda (Senior 1 to 3)',ic:'🇷🇼',cl:'sje',lv:'S3'},
  {id:'geo3',name:'Geography Champions S3',full:'Geography and Environment (Senior 1 to 3)',ic:'🌍',cl:'sje',lv:'S3'},
  {id:'his3',name:'History Champions S3',full:'History and Citizenship (Senior 1 to 3)',ic:'🏛️',cl:'sje',lv:'S3'},
+ {id:'ent3',name:'Entrepreneurship Champions S3',full:'Entrepreneurship (Senior 1 to 3)',ic:'💡',cl:'sje',lv:'S3'},
  {id:'m3',name:'Maths Champions S3',full:'Mathematics (Senior 3)',ic:'➗',cl:'sjb',lv:'S3'}];
 function subjLv(id){const x=SUBJECTS.find(s=>s.id===id);return x&&x.lv||'P6';}
 function lvText(id){return subjLv(id)==='S3'?'S3':'P6';}
@@ -12360,6 +12503,8 @@ const CLVS=['P1','P2','P3','P4','P5','P6','S1','S2','S3','S4','S5','S6'];
    The built-in Senior questions are written for the Senior 3 national exam, which also tests Senior 1 and Senior 2 work.
    Each question gets the grade whose syllabus teaches its topic: S1 and S2 classes practise their own topics, S3 practises all three. */
 const SENG={
+ ent3:{def:{"conc": "S1", "fin": "S2", "qual": "S2", "trade": "S2", "plan": "S3"},
+  rules:[["S3", "evaluate|explain|prepare|calculate"], ["S2", "which|how|why"], ["S1", "what is|match|true"]]},
  his3:{def:{"rw": "S2", "afr": "S2", "eur": "S3", "cit": "S2"},
   rules:[["S3", "evaluate|discuss|explain|effects|causes"], ["S2", "which|how|why"], ["S1", "what is|match|true"]]},
  geo3:{def:{"phys": "S2", "wea": "S2", "pop": "S2", "agr": "S2", "min": "S2", "tra": "S2"},
