@@ -359,7 +359,19 @@ ol.steps li{margin:6px 0}
 .wst td{padding:1mm 3mm 1mm 0;vertical-align:bottom}
 .wsps{border:.3mm solid #999;padding:3mm;font-size:11pt}.wsmal{columns:2;border:.3mm solid #999;padding:2mm 3mm;margin:2mm 0}
 @media print{body.pr-rep>*:not(#layer){display:none!important}body.pr-rep #layer .modal{position:static!important;background:none!important;padding:0!important;display:block!important}body.pr-rep #layer .card{box-shadow:none!important;border:0!important;max-height:none!important;overflow:visible!important}body.pr-rep .noprint{display:none!important}}
-@media print{.wsp{box-shadow:none;margin:0}}
+@media print{.wsp{box-shadow:none;margin:0;height:296mm;break-inside:avoid;page-break-inside:avoid}.wsview>.wsp:last-child{page-break-after:auto;break-after:auto}*{-webkit-print-color-adjust:economy;print-color-adjust:economy}}
+.eco{color:#222!important;font-family:Arial,Helvetica,sans-serif}
+.eco .wsp{box-shadow:none}.eco .wslogo{display:none}
+.eco .wstitle{color:#000;font-size:15pt;font-weight:700}.eco b,.eco strong{font-weight:600}
+.eco *{background-image:none!important;box-shadow:none!important;text-shadow:none!important}
+.eco .wsp,.eco.pqpaper,.eco .pqpaper{background:#fff!important}
+.eco .wsb *,.eco .pqrow *{background-color:transparent!important}
+.eco img,.eco svg{filter:grayscale(1) contrast(.85) opacity(.85)}
+.eco .wsps,.eco .wsmal{border:.25mm dashed #888!important}
+.eco .wsl,.eco .wsnl{border-bottom:.25mm dotted #555!important}
+.eco .wslines{background:repeating-linear-gradient(to bottom,transparent 0,transparent 7.4mm,#aaa 7.4mm,#aaa 7.6mm)!important}
+.eco .wsft,.eco .wssub,.eco small{color:#666!important}
+@media print{.eco.pqpaper,.pqpaper{color:#222!important}.pqpaper img,.pqpaper svg{filter:grayscale(1) opacity(.85)}.pqpaper *{background-image:none!important;box-shadow:none!important}}
 @media print{#navbar{display:none!important}body{background:#fff!important}.pqpaper{box-shadow:none;padding:0}}
 @media (max-width:640px){#navbar{padding:0 10px}.tiles{grid-template-columns:1fr}}
 @media (max-width:640px){.hello{flex-direction:column;align-items:flex-start}.hello>*{max-width:100%}header.top{flex-wrap:wrap;gap:6px 8px;padding:6px 10px}header.top .hspace{flex-basis:100%;height:0}header.top .hbtn{padding:5px 9px;font-size:13px}.brand .t1{font-size:14px}
@@ -11888,8 +11900,8 @@ function wsDel(id){if(!confirm('Delete this saved worksheet?'))return;S.wsheets=
 function wsView(){const ws=wsLsn().find(w=>w.id===PQ.view);if(!ws){PQ.view=null;return vTPrint();}
  const names=[''];const z=Math.min(1,(Math.min(window.innerWidth,900)-16)/794);const qs=wsQs(ws);
  return `<style>@page{size:A4;margin:0}@media print{header.top,header,footer,#navbar{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important}#app>*:not(.wsview){display:none!important}#app{padding:0!important;margin:0!important;max-width:none!important}body{margin:0!important;background:#fff!important}.wsview{zoom:1!important}}</style><div class="noprint secbar" style="flex-wrap:wrap"><button class="btn small" onclick="PQ.view=null;render()">← Back</button><label>Copies: <input type="number" min="1" max="60" value="${PQ.n||1}" onchange="PQ.n=Math.max(1,Math.min(60,+this.value||1));render()" style="width:60px;padding:6px;border-radius:8px;border:2px solid #cfd8ea"></label><button class="btn small gold" onclick="window.print()">🖨️ Print now (${ws.pg.length*(PQ.n||1)} pages)</button>
- <label class="ck"><input type="checkbox" ${PQ.key?'checked':''} onchange="PQ.key=this.checked;render()"> Teacher answer page</label></div>
- <div class="wsview" style="zoom:${z}">${Array.from({length:PQ.n||1},()=>wsPages(ws,'')).join('')}${PQ.key?`<div class="paper pqpaper" style="page-break-before:always"><div class="pqhead"><div><b style="font-size:20px">Answers: ${esc(ws.title)}</b></div><div>Teacher copy</div></div><div class="pqn" style="margin-bottom:10px"><b>Note for the teacher:</b> ${STEP_NOTE}</div>${qs.map((q,i)=>pqAns(q,i+1)).join('')}</div>`:''}</div>`;}
+ <label class="ck"><input type="checkbox" ${PQ.key?'checked':''} onchange="PQ.key=this.checked;render()"> Teacher answer page</label><label class="ck"><input type="checkbox" ${PQ.eco!==false?'checked':''} onchange="PQ.eco=this.checked;render()"> 🖋️ Save ink (draft quality, prints fast)</label></div>
+ <div class="wsview${PQ.eco!==false?' eco':''}" style="zoom:${z}">${Array.from({length:PQ.n||1},()=>wsPages(ws,'')).join('')}${PQ.key?`<div class="paper pqpaper eco" style="page-break-before:always"><div class="pqhead"><div><b style="font-size:20px">Answers: ${esc(ws.title)}</b></div><div>Teacher copy</div></div><div class="pqn" style="margin-bottom:10px"><b>Note for the teacher:</b> ${STEP_NOTE}</div>${qs.map((q,i)=>pqAns(q,i+1)).join('')}</div>`:''}</div>`;}
 function vTPrint(){if(!PQ.tp||!pqTopics().some(t=>t.id===PQ.tp))PQ.tp=pqTopics()[0].id;if(PQ.view)return wsView();
  const L=pqList(),cnt=PQ.sel.length,all=pqAll(),W=wsMine();const chosen=PQ.sel.map(id=>all.find(q=>q.id===id)).filter(Boolean);const inL=L.filter(q=>PQ.sel.includes(q.id)).length;
  return (W.length?`<div class="card"><h2 style="margin-top:0">📁 Printed work</h2><p class="muted" style="font-size:14px;margin-top:0">Tap a worksheet to correct the children's work with the photo reader.</p>${W.map(w=>{const C=ckCompute(w),n=C.stu.length,avg=n?Math.round(C.stu.reduce((t,r)=>t+r.pct,0)/n):null;return `<div class="arow" onclick="ckOpenGo('${w.id}')" style="cursor:pointer;border:2px solid #cfd8ea;border-radius:12px;padding:10px;margin-top:10px;align-items:center;gap:8px;flex-wrap:wrap"><div style="flex:1;min-width:180px"><b style="font-size:17px">${esc(w.title)}</b><div class="muted" style="font-size:13px">${esc(w.lesson)} · ${w.qids.length} questions · ${w.pg.length} page${w.pg.length>1?'s':''} · ${esc(w.created)}</div><div style="font-size:14px;margin-top:3px">${n?`<b>${n}</b> student${n>1?'s':''} checked · class average <b>${avg}%</b>`:'Not corrected yet'}</div></div><button class="btn small gold" onclick="event.stopPropagation();ckOpenGo('${w.id}')">📷 Correct work</button><button class="btn small" onclick="event.stopPropagation();PQ.view='${w.id}';render();window.scrollTo(0,0)">🖨️ Print</button><button class="btn small ghost" onclick="event.stopPropagation();wsDel('${w.id}')">🗑️</button></div>`;}).join('')}</div>`:'')+
@@ -12213,7 +12225,7 @@ function agClose(){AG.id=null;render();window.scrollTo(0,0);}
 function agGuide(a){const me=TU();const R=classRecs().filter(r=>asgFor(a,r));const {qs,note}=agQs(a);const tot=qs.reduce((s,q)=>s+(q.m||1),0);const done=R.filter(r=>agSubmitted(a,r)).length;
  const stat=q=>{const v=R.map(r=>(r.qr||{})[q.id]).filter(x=>x!=null);return v.length?v.length+' tried · '+Math.round(v.reduce((s,x)=>s+x,0)/v.length*100)+'% right':'';};
  return `<div class="noprint secbar"><button class="btn small" onclick="agClose()">← Back to assignments</button><button class="btn small gold" onclick="window.print()">🖨️ Print marking guide</button><span class="muted">${qs.length} question(s), ${tot} marks, ${done} of ${R.length} students submitted</span></div>
- <div class="paper pqpaper"><div class="pqhead"><div><b style="font-size:20px">Marking guide: ${esc(a.title)}</b><div class="muted">Class ${esc(me.cls||'')}${me.school?' · '+esc(me.school):''} · pass mark ${a.target}%</div></div><div>Total: ${tot} marks</div></div>
+ <div class="paper pqpaper eco"><div class="pqhead"><div><b style="font-size:20px">Marking guide: ${esc(a.title)}</b><div class="muted">Class ${esc(me.cls||'')}${me.school?' · '+esc(me.school):''} · pass mark ${a.target}%</div></div><div>Total: ${tot} marks</div></div>
  ${note?`<div class="notice noprint" style="margin-bottom:12px">${esc(note)}</div>`:''}
  <div class="pqn" style="margin-bottom:10px"><b>Note for the teacher:</b> ${STEP_NOTE}</div>
  ${qs.length?qs.map((q,i)=>{let ans='';try{ans=answerHTML({q,ord:(q.o||[]).map((_,j)=>j),resp:null});}catch(e){ans=q.ans||'';}
