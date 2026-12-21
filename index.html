@@ -7524,6 +7524,142 @@ BANK.slice(_a17).forEach(q=>q.yr=2017);
 PACKS.phy3={bank:BANK,words:WORDS,lessons:LESSONS,figs:FIGS,master:MASTER};
 })();
 (function(){
+/* ===== HISTORY CHAMPIONS S3 (SENIOR 1 TO 3) QUESTION BANK: built from the Ordinary Level national exams 2010 to 2026 and their marking guides ===== */
+const BANK=[]; let CUR='rw', CPS=null; const _cnt={}; const PASS={}; let Y=0, CLV=null;
+function LV(l){CLV=l;}
+function T(t){CUR=t;CPS=null;CLV=null;}
+function PSG(id,t,x,y){PASS[id]={t,x:x.split('\n\n').map(p=>'<p>'+p.trim()+'</p>').join(''),y};CPS=id;}
+function add(o){o.tp=CUR;o.lv='S3';if(Y)o.yr=Y;if(CLV)o.lvf=CLV;if(CPS)o.ps=CPS;_cnt[CUR]=(_cnt[CUR]||0)+1;o.id='hs-'+CUR+'-'+_cnt[CUR];BANK.push(o);}
+function MC(m,q,o,a,w,x){add(Object.assign({t:'mc',m,q,o,a,w},x||{}));}
+function MS(m,q,o,a,w,x){add(Object.assign({t:'ms',m,q,o,a,w},x||{}));}
+function TF(m,s,w,q){add({t:'tf',m,q:q||'State whether the following statements are True or False.',s,w});}
+function MA(m,q,l,r,w,x){add(Object.assign({t:'ma',m,q,l,r,w},x||{}));}
+function FB(m,q,s,o,w,x){if(typeof o==='string'){x=w;w=o;o=undefined;}add(Object.assign({t:'fb',m,q,s,o,w},x||{}));}
+function CL(m,q,c,i,w,x){add(Object.assign({t:'cl',m,q,c,i,w},x||{}));}
+function OR(m,q,i,w){add({t:'or',m,q,i,w});}
+function WR(m,q,o){add(Object.assign({t:'wr',m,q,min:60,max:150},o||{}));}
+const _HASH=new Set(['red','g','no','one','two','six','war','tax','own','low','cut','eye']);
+function kfix(a){const s=a.trim().toLowerCase();if(a[0]==='#')return a;if(_HASH.has(s)||(/^[0-9][0-9 .,:\-]*$/.test(s)&&s.replace(/\D/g,'').length<=2))return '#'+a;return a;}
+function OP(m,q,k,ans,per,w,x){add(Object.assign({t:'op',m,q,k:k.map(g=>g.split('|').map(kfix).join('|')),ans,per:per||1,w},x||{}));}
+function NU(m,q,p,w,x){add(Object.assign({t:'nu',m,q,p,w},x||{}));}
+const FIGS={};
+/*@@add:q_his1@@*/
+/* RW: Rwanda */
+T('rw');Y=2026;LV('S1');
+MC(2,'The word “Rwanda” comes from the Ikinyarwanda verb “Kwaanda”, which means to:',['Rule','Unite','Expand','Protect'],2,'Kwaanda means to expand; Rwanda grew by expansion.');
+MC(2,'Who was the last king of Rwanda before the monarchy was abolished?',['MUTARA III Rudahigwa','MIBAMBWE IV Rutarindwa','KIGELI IV Rwabugiri','KIGELI V Ndahindurwa'],3,'Kigeli V Ndahindurwa was the last king.');
+LV('S2');
+MC(2,'What was the result of the 1910 demarcation of Rwanda’s borders?',['Rwanda expanded in size.','Rwanda lost half of its original size.','Rwanda became independent.','Rwanda merged with Uganda.'],1,'The Brussels conference of 1910 fixed borders and Rwanda lost much of its land.');
+MC(2,'What is the meaning of self-reliance?',['A state of being independent in all aspects.','Depending on foreign aid for development.','Government support to the poor.','A programme to provide free cows.'],0,'Self-reliance means depending on your own efforts.');
+MC(2,'What is the main purpose of Umuganda?',['Cleaning and rehabilitating the environment.','Collecting funds for international donations.','Distributing food to urban communities.','Conducting formal judicial trials.'],0,'Umuganda is community work.');
+MC(2,'What was the main divisive ideology introduced by the colonialists in Rwanda?',['Religious segregation.','Ethnic classification and identity cards.','Political party competition.','Gender-based discrimination.'],1,'Colonialists classified people by ethnicity and issued identity cards.');
+MC(2,'A key characteristic of the political environment under the First Republic in Rwanda was:',['High level of political pluralism.','Complete political freedom.','Peaceful and cooperative leadership.','Ethnicism and regionalism.'],3,'The First Republic was marked by ethnicism and regionalism.');
+Y=2025;LV('S2');
+OP(8,'Explain the factors that led to the expansion of the Rwanda kingdom (key points).',['army|military|imbuto|armies','leader|king|mwami|ruganzu|rujugira|rwabugiri','organi[sz]ation|admin|chief|structure','cattle|economy|trade','weak|neighbour|neighbouring|small kingdoms','ubuhake|clientship|alliance|unity|culture'],'Strong and well-organised army; capable kings such as Ruganzu Ndori, Cyilima Rujugira and Kigeli Rwabugiri; good administration with chiefs; economic strength from cattle; weak neighbouring states; unity of the people through culture and clientship.',1.3);
+OP(8,'Discuss the achievements of the Government of National Unity in Rwanda (key points).',['unity|reconciliation|gacaca','security|peace','economic|development|infrastructure','education|school|health','democra|elect|constitution','gender|women','justice|law'],'Promoted unity and reconciliation through Gacaca; restored security and peace; rebuilt the economy and infrastructure; improved education and health; introduced democracy and a new constitution; promoted gender equality; restored justice.',1.1);
+
+/* AFR: Africa */
+T('afr');Y=2026;LV('S1');
+MC(2,'The study of languages and their evolution as a source of history is known as:',['Archaeology','Linguistics','Anthropology','Sociology'],1,'Linguistics studies languages.');
+MC(2,'How does studying history promote international understanding?',['By isolating different nations from one another.','By analysing systems of governance in different countries.','By limiting interactions between cultures.','By discouraging historical studies.'],1,'History helps us understand other countries and cultures.');
+MC(2,'What was the major importance of the River Nile in Egyptian civilization?',['It was a source of gold.','It was a natural border against invaders.','It provided water for agriculture and transport.','It divided Egypt into two different countries.'],2,'The Nile gave water, fertile soil and transport.');
+MC(2,'What was the main purpose of the pyramids in ancient Egypt?',['They were used as government offices.','They were places of worship.','They were marketplaces.','They were built as tombs for kings.'],3,'Pyramids were royal tombs.');
+LV('S2');
+FB(4,'Complete using: taxation, industrialisation, resources, legitimate.',[['Europeans introduced different reforms in Africa in order to exploit African ___ .','resources',['taxation','industrialisation','resources','legitimate']],['Africans were mainly exploited through the ___ system and forced labour.','taxation',['taxation','industrialisation','resources','legitimate']],['The new trade after the abolition of the slave trade was known as ___ trade.','legitimate',['taxation','industrialisation','resources','legitimate']],['Europeans discouraged ___ in Africa to keep a monopoly over raw materials.','industrialisation',['taxation','industrialisation','resources','legitimate']]],'Colonial exploitation used taxation and forced labour; legitimate trade replaced slave trade.');
+MA(4,'Match each factor of African decolonisation with its description.',['Effects of the Second World War','United Nations Organisation (UNO)','1941 Atlantic Charter','Role of leaders'],['Africans saw the weakness of Europeans and were motivated to fight for independence.','It pressured colonial powers to grant self-rule and set up a decolonisation committee.','A document signed by Roosevelt and Churchill advocating self-rule for colonised peoples.','Led nationalist movements and organised independence campaigns.'],'These were the main external and internal factors of decolonisation.');
+Y=2025;LV('S1');
+MC(2,'Why is Africa considered the “cradle of humanity”?',['It has the most fossils of early humans.','It has the largest population.','It is the biggest continent.','It has diverse wildlife.'],0,'The earliest human fossils were found in Africa.');
+MC(2,'Which theory explains that humankind was created by God?',['Biblical Theory','Big Bang Theory','Scientific Theory','None of the above'],0,'The biblical (creation) theory.');
+MA(3,'Match the Stone Age periods with their characteristics.',['Early Stone Age (Paleolithic)','Middle Stone Age (Mesolithic)','Late Stone Age (Neolithic)'],['Man lived a wandering life and lived on trees.','Man invented fire and used it for roasting meat and warming himself.','People made rules and regulations to have law and order in societies.'],'Early: wandering; Middle: fire; Late: settled life with rules.');
+LV('S2');
+MC(2,'The “indirect rule” method used by some colonial powers means:',['African territories were left completely autonomous.','Colonial powers avoided interfering in local governance.','African leaders were used as intermediaries to enforce colonial policies.','Europeans governed African colonies directly through their own officials.'],2,'Indirect rule used local chiefs to carry out colonial orders.');
+LV('S3');
+OP(20,'Discuss the causes of European exploration of Africa.',['curiosity|scientific|adventure','civili[sz]ation|dark continent','christian|missionar|religion','india|sea route','pride|prestige|national','trade|raw material|market|slave','humanitarian|slave trade|malaria|livingstone','source|nile|niger|zambezi|burton|speke','colonial|colonisation|map|minerals','compass|technology|navigation'],'Scientific curiosity; introducing Western civilisation; spreading Christianity; searching for a sea route to India; national pride; trade and raw materials; humanitarian reasons such as stopping the slave trade; finding the sources of rivers; mapping land for colonisation; improved technology such as the compass.',2.2223);
+OP(20,'Evaluate the effects of the Trans-Saharan trade.',['link|connect','urban|timbuktu|walata|taghaza|town','islam','empire|ghana|mali|songhai','culture|arabic|language|dress','employment|tuareg|guide|salt','slave|depopulat|suffering','rich|mansa musa|askia','resource|exhaust|ivory'],'Linked North and West Africa; led to urbanisation in Timbuktu and other centres; spread Islam; produced strong empires of Ghana, Mali and Songhai; introduced Arabic culture; created jobs; but also slave raids and depopulation; enriched rulers such as Mansa Musa; and exhausted resources.',2.5);
+
+/* EUR: Europe and the rest of the world */
+T('eur');Y=2026;LV('S2');
+MC(2,'Which European country was most influenced by the American Revolution, leading to its own revolution in 1789?',['Spain','France','Germany','Portugal'],1,'France was inspired by the American Revolution.');
+MC(2,'An impact of the American Revolution on women’s roles was that:',['Women took on more responsibilities in society.','Women lost all political and economic rights.','Women were banned from education.','Women’s roles remained unchanged.'],0,'Women managed farms and businesses while men fought.');
+TF(5,[['The Industrial Revolution led to modern transport and communication systems.',true],['It decreased the demand for services provided by hotels, banks and schools.',false],['Population in many European countries increased due to better living conditions.',true],['It increased child labour in mines and mills in England.',true],['The fumes from industrial centres led to environmental conservation.',false]],'The revolution grew services and population, increased child labour and caused pollution.','Write True or False.');
+MC(2,'The main purpose of the Estates-General meeting of 5 May 1789 was:',['To declare war on Britain.','To solve the financial crisis.','To elect a new king.','To approve a new taxation system for nobles.'],1,'King Louis XVI called it to solve France’s financial crisis.');
+LV('S3');
+MC(2,'Which event is the immediate cause of the Second World War?',['Formation of the UNO','World economic depression','Germany’s invasion of Poland','Rise of Mussolini'],2,'Germany invaded Poland on 1 September 1939.');
+MC(2,'The policy of appeasement between the two wars means:',['An arms agreement','A policy to punish Germany','France’s plan to ally with the Axis','Giving in to Hitler’s demands to avoid war'],3,'Britain and France gave in to Hitler to avoid war.');
+MC(2,'A long-term cause of the First World War was:',['Assassination of Archduke Franz Ferdinand.','Signing of the Versailles Peace Treaty.','Emergence of Japan as a superpower.','Growth of nationalism and militarism.'],3,'The assassination was the immediate cause.');
+MC(2,'The countries that formed the Triple Alliance were:',['Germany, Austria-Hungary, Italy','Germany, France, Russia','Germany, Britain, Italy','Austria-Hungary, France, Italy'],0,'Triple Alliance: Germany, Austria-Hungary, Italy.');
+Y=2025;LV('S2');
+MC(2,'The primary cause of the American Revolution was:',['Religious persecution.','Desire for independence from British colonial rule.','Conflict with Native American tribes','Internal conflict between American colonies.'],1,'Americans wanted independence from Britain.');
+MC(2,'What led to the formation of trade unions during the Industrial Revolution?',['Increased wages','Improved working conditions','Government support for workers','Poor wages and long working hours'],3,'Workers formed unions to fight poor wages and long hours.');
+MC(2,'What type of government did France have before the 1789 French Revolution?',['Constitutional monarch','Absolute monarchy','Democratic republic','None of the above'],1,'France was an absolute monarchy.');
+MC(2,'Who was the King of France at the time of the French Revolution in 1789?',['Louis XVI','Louis XV','Louis XIV','Louis XVII'],0,'Louis XVI was king in 1789.');
+MC(2,'Which country was NOT part of the Triple Entente?',['France','Russia','Germany','Britain'],2,'The Entente was France, Russia and Britain.');
+LV('S3');
+OP(20,'Discuss the effects of the 1789 French Revolution.',['feudal|privilege|abolish','rights of man|declaration|equal','monarchy|louis xvi|bourbon|execut','absolut|constitution','club|jacobin|girondin|multi-party','education','parliament|elect','war|europe|1792|1815','flag|tricolour','inspired|1830|1848','exile|emigr|nobles fled','worship|church|catholic'],'Feudal privileges were abolished; the Declaration of the Rights of Man declared equality; the Bourbon monarchy ended with the execution of Louis XVI; absolutism ended through a new constitution; political clubs appeared; education reforms; parliament revived; wars with Europe 1792 to 1815; new flag; inspired later revolutions; nobles fled into exile; freedom of worship.',1.7);
+OP(20,'Explain the achievements of the 1919 Versailles Peace Treaty.',['ended|first world war|peace','independen|poland|czechoslovakia|new states','weaken|colonies|germany','disarm','alsace|lorraine','waterway','prisoner','league of nations'],'It ended the First World War and brought relative peace; recognised new states like Poland and Czechoslovakia; weakened Germany by taking its colonies; introduced disarmament; returned Alsace and Lorraine to France; internationalised waterways; exchanged prisoners of war; created the League of Nations.',2.5);
+OP(20,'Discuss the weaknesses or failures of the League of Nations.',['army|force|military','usa|united states|absent|member','unanimous|decision|veto','weak|power|enforce','japan|manchuria|abyssinia|italy|germany','treaty|versailles|resentment|depression'],'It had no army to enforce decisions; the USA never joined; decisions needed unanimity; it lacked power over big states; it failed in Manchuria and Abyssinia and when Germany broke the treaty; the economic depression and resentment of Versailles weakened it.',3);
+OP(20,'Evaluate the effects of the American Revolution both in America and the rest of the world.',['independen|united states','constitution|democra|republic','slave|rights|women','france|revolution|inspired','colonies|latin america|haiti','debt|britain|trade|economy'],'America won independence and created a democratic republic with a constitution; it affected slavery, rights and women; it inspired the French Revolution and independence movements in Latin America; Britain lost colonies and trade.',3);
+
+/* CIT: citizenship, democracy, rights */
+T('cit');Y=2026;LV('S2');
+MC(2,'Which of the following is most likely a consequence of NOT practising inclusive education?',['Increased student motivation','Equal access to education','Higher dropout rates','More learning opportunities'],2,'Excluded learners drop out.');
+MA(5,'Match the concepts with their descriptions.',['Democratisation','Freedom of the press','Free and fair elections','Freedom of worship','Multi-party democracy'],['The process of building political institutions that ensure equality, freedom and participation.','Right to express views and opinions through the media without fear.','When people choose leaders through fair processes.','When citizens practise their religion without interference.','Existence of several political parties competing for leadership.'],'These are key concepts of democracy and human rights.');
+MC(2,'Miss K has HIV. Classmates avoid her and whisper about her health. What is she experiencing?',['Bias','Stigma and discrimination','Peer encouragement','Cultural tolerance'],1,'Avoiding or insulting someone because of health status is stigma and discrimination.');
+MC(2,'A consequence of the situation of Miss K is:',['Increased self-confidence','Wider friendship circle','Improved health care attention','Fear and social isolation'],3,'Stigma leads to fear and isolation.');
+Y=2025;LV('S1');
+MC(2,'Which of the following is a principle of democracy?',['Political tolerance','Censorship','Authoritarianism','Racial segregation'],0,'Democracy needs tolerance, participation and equality.');
+MC(2,'Which of the following is essential in a democratic election?',['Banning opposition parties','Free and fair elections','Intimidating the candidates','All of the above are correct'],1,'Elections must be free and fair.');
+MC(2,'Which of the following is NOT a human rights violation?',['Sexual abuse through rape and defilement','Treating all people equally','Torturing innocent people during a war','Denial of the freedom of expression.'],1,'Treating people equally respects rights.');
+FB(4,'Complete using: physical disability, sensory disability, inclusive education, mental disability.',[['___ happens when children with and without disability learn together in the same classes.','inclusive education',['physical disability','sensory disability','inclusive education','mental disability']],['___ is an impairment that makes one unable to use physical organs like limbs.','physical disability',['physical disability','sensory disability','inclusive education','mental disability']],['___ is an impairment of one or more senses, mostly sight or hearing.','sensory disability',['physical disability','sensory disability','inclusive education','mental disability']],['___ is a condition that affects the brain.','mental disability',['physical disability','sensory disability','inclusive education','mental disability']]],'Inclusive education includes everyone.');
+/*@@end:q_his1@@*/
+/*@@add:content_his@@*/
+const WORDS=[];const _wc={};
+function W(tp,w,m,ex,ic,al){_wc[tp]=(_wc[tp]||0)+1;WORDS.push({id:'hw-'+tp+'-'+_wc[tp],tp,w,m,ex,ic:ic||'',al:al||[],rw:''});}
+W('rw','Kwaanda','The Ikinyarwanda verb meaning to expand, from which the name Rwanda comes.','Rwanda grew by expansion.','🇷🇼');
+W('rw','demarcation','Fixing the borders of a country.','The 1910 demarcation reduced Rwanda’s size.','🗺️');
+W('rw','self-reliance','Depending on your own efforts.','Umuganda promotes self-reliance.','💪');
+W('rw','Umuganda','Community work done together to develop the country.','Umuganda cleans the environment.','🧹');
+W('rw','ethnicism','Dividing people by ethnic group.','Ethnicism marked the First Republic.','⚠️');
+W('rw','Government of National Unity','The government after 1994 that promotes unity and reconciliation.','It restored security and rebuilt the country.','🤝');
+W('afr','linguistics','The study of languages as a source of history.','Linguistics shows how languages spread.','🗣️');
+W('afr','archaeology','The study of remains of the past.','Archaeology found early human fossils.','🏺');
+W('afr','cradle of humanity','Africa, where the earliest humans lived.','Fossils prove Africa is the cradle of humanity.','🌍');
+W('afr','Trans-Saharan trade','Trade across the Sahara in gold, salt and slaves.','Timbuktu grew from the Trans-Saharan trade.','🐪');
+W('afr','legitimate trade','Trade in goods that replaced the slave trade.','Palm oil was part of legitimate trade.','⚖️');
+W('afr','indirect rule','Governing through local African leaders.','Britain used indirect rule in Nigeria.','👑');
+W('afr','decolonisation','The process by which colonies gained independence.','The Atlantic Charter encouraged decolonisation.','🕊️');
+W('eur','revolution','A big change, often of government, by the people.','The French Revolution began in 1789.','🔥');
+W('eur','Estates-General','The French assembly of three estates called in 1789.','It met on 5 May 1789.','🏛️');
+W('eur','Industrial Revolution','The change to machine production in factories.','It caused child labour and pollution.','🏭');
+W('eur','appeasement','Giving in to demands to avoid war.','Britain used appeasement with Hitler.','🕊️');
+W('eur','Triple Alliance','Germany, Austria-Hungary and Italy before World War I.','The Triple Alliance faced the Triple Entente.','🤜');
+W('eur','Versailles Treaty','The 1919 peace treaty that ended World War I.','It created the League of Nations.','📜');
+W('eur','League of Nations','The organisation created in 1920 to keep world peace.','It failed because it had no army.','🌐');
+W('cit','democracy','Government by the people through fair elections.','Democracy needs free and fair elections.','🗳️');
+W('cit','inclusive education','Learners with and without disability learning together.','Inclusive education reduces dropout.','🎒');
+W('cit','stigma','Negative attitudes toward someone because of a condition.','Stigma causes isolation.','🚫');
+W('cit','freedom of worship','The right to practise your religion without interference.','Freedom of worship is a human right.','🙏');
+const LESSONS={
+rw:[{t:'Rwanda: from kingdom to republic',b:['Rwanda grew by expansion (Kwaanda) under strong kings and a good army.','The 1910 demarcation reduced its land; colonisation introduced ethnic classification and identity cards.','The First Republic was marked by ethnicism and regionalism; the Government of National Unity promotes unity.']},
+ {t:'Self-reliance and Umuganda',b:['Self-reliance means depending on our own efforts.','Umuganda is community work for cleaning and development.','Citizens build the nation together.']}],
+afr:[{t:'Early Africa and Egypt',b:['Africa is the cradle of humanity. Stone Age periods: early (wandering, on trees), middle (fire), late (settled, rules).','The Nile gave Egypt water, farming and transport; pyramids were royal tombs.','Linguistics, archaeology and oral tradition are sources of history.']},
+ {t:'Trade, exploration and colonisation',b:['Trans-Saharan trade made Ghana, Mali and Songhai rich and spread Islam.','Europeans explored Africa for curiosity, trade, religion and a route to India, then colonised it.','Africans were exploited by taxation and forced labour; legitimate trade replaced slave trade.']},
+ {t:'Decolonisation',b:['Factors: the Second World War, UNO, the 1941 Atlantic Charter, and nationalist leaders.','Indirect rule used African chiefs; direct rule used European officials.','Independence came to many African countries from the 1950s and 1960s.']}],
+eur:[{t:'Revolutions',b:['The American Revolution (independence from Britain) inspired the French Revolution of 1789.','The Estates-General of 5 May 1789 met to solve France’s financial crisis; France was an absolute monarchy under Louis XVI.','The Industrial Revolution built transport but increased child labour and pollution.']},
+ {t:'World wars and peace',b:['Long-term causes of the First World War: nationalism, militarism, imperialism and alliances. Immediate cause: the assassination of Franz Ferdinand.','The Versailles Treaty of 1919 ended the war and created the League of Nations, which failed.','The Second World War began with Germany’s invasion of Poland after appeasement.']}],
+cit:[{t:'Democracy and human rights',b:['Democracy needs free and fair elections, tolerance, freedom of the press and of worship, and many parties.','Human rights violations include torture, abuse and denial of freedom of expression.','Treating all people equally respects rights.']},
+ {t:'Inclusion and stigma',b:['Inclusive education: children with and without disability learn together.','Disabilities: physical, sensory (sight, hearing) and mental.','Stigma and discrimination cause fear and isolation; we should support people living with HIV.']}]
+};
+const MASTER={};
+const _mk=(em,t,b,use,st,tt,pq,pa)=>[{k:'🌍 See it',em,t,b,use},{k:'🔬 Try it',t:tt,steps:st},{k:'🔮 Think',t:'Think about it',pred:{q:pq,a:pa}}];
+MASTER.rw=_mk('🇷🇼👑🤝🧹','Our story, our future',['Rwanda grew strong through unity and good leadership.','Division harmed the country; unity rebuilt it.','Umuganda shows self-reliance.'],['Join Umuganda in your village.','Respect everyone equally.','Learn history to build the future.'],['Ask an elder about Umuganda.','Write three things the community builds together.','Say how it shows self-reliance.','Say it: unity builds Rwanda.'],'Talk to an elder','Why is unity important for Rwanda?','Division caused suffering; unity and reconciliation rebuilt peace and development.');
+MASTER.afr=_mk('🌍🏺🐪⛵','Africa’s long story',['Africa is where humans began.','Great trade made empires rich.','Colonisation exploited Africans, who then fought for independence.'],['Museums keep old tools.','Timbuktu was a centre of learning.','Independence days remind us of the struggle.'],['Draw a timeline from the Stone Age to independence.','Mark Egypt, Trans-Saharan trade, exploration, colonisation and independence.','Add one cause and one effect to each.','Say it: cause, event, effect.'],'Make a timeline','Why did Europeans want to explore Africa?','For curiosity, trade, religion, a sea route to India, national pride and later colonisation.');
+MASTER.eur=_mk('🔥🏭⚔️🕊️','Revolutions and wars',['Revolutions change how a country is ruled.','Alliances pulled many countries into war.','Peace treaties try to stop new wars.'],['Equality before the law comes from revolutions.','Factories started in the Industrial Revolution.','The UN replaced the League of Nations.'],['Write causes of World War I in a table: long-term and immediate.','Do the same for World War II.','Write one effect of each.','Say it: long-term causes build, immediate causes spark.'],'Causes table','Why did the League of Nations fail?','It had no army, the USA was absent, and it could not stop powerful states.');
+MASTER.cit=_mk('🗳️🎒🤝🚫','Living together',['Democracy needs fair elections and respect.','Everyone has the right to learn and to be respected.','Stigma hurts; kindness heals.'],['Vote in school elections.','Sit and play with all classmates.','Stand up against bullying.'],['Hold a class election with a secret vote.','Count the votes openly.','Discuss: what makes it fair?','Say it: free, fair, equal.'],'Class election','What should you do if a classmate is stigmatised?','Support them, include them and speak against discrimination.');
+/*@@end:content_his@@*/
+PACKS.his3={bank:BANK,words:WORDS,lessons:LESSONS,passages:PASS,figs:FIGS,master:MASTER};
+})();
+(function(){
 /* ===== GEOGRAPHY CHAMPIONS S3 (SENIOR 1 TO 3) QUESTION BANK: built from the Ordinary Level national exams 2010 to 2026 and their marking guides ===== */
 const BANK=[]; let CUR='phys', CPS=null; const _cnt={}; const PASS={}; let Y=0, CLV=null;
 function LV(l){CLV=l;}
@@ -8508,6 +8644,21 @@ const SUBCFG={
    {"id": "tra", "ic": "✈️", "en": "Transport, trade and tourism", "rw": "Ubwikorezi, ubucuruzi n’ubukerarugendo", "c": "#db2777"}],
   blue:[["phys", 2], ["phys", 2], ["phys", 2], ["wea", 2], ["wea", 2], ["wea", 2], ["phys", 4], ["wea", 4], ["phys", 7], ["pop", 2], ["pop", 2], ["agr", 2], ["agr", 2], ["pop", 4], ["min", 2], ["min", 2], ["tra", 2], ["tra", 2], ["agr", 7], ["min", 5], ["tra", 7], ["pop", 2]],
   full2(used){return s3Full2(this,used);}}
+ ,his3:{id:'his3',name:'History Champions S3',short:'HIS',full:'History and Citizenship (Senior 1 to 3)',upper:'HISTORY AND CITIZENSHIP',code:'S3 HIS',year:2026,ic:'🏛️',lvl:'S3',fmin:180,fq:20,nA:6,nB:7,nC:4,
+  desc:"Practise <b>History and Citizenship</b> for Senior 1, 2 and 3: Rwanda, Africa, Europe and the world, democracy and human rights, set like the 2026 national exam.",
+  rwdesc:"Witoze Amateka n'Uburere mboneragihugu witegura ikizamini cya Leta cya S3.",
+  fullD:"full paper set like the 2026 exam, three hours",
+  fullNote:"This paper follows the 2026 O-Level History and Citizenship exam, three hours: Part I History of Africa (50 marks) and Part II History of Europe and the world (50 marks), with objective questions and essays.",
+  instr:"This paper has <b>two parts</b>: Part I History of Africa and Part II History of Europe and the rest of the world. Use only a blue or black pen.",
+  secA:"PART I: HISTORY OF AFRICA and RWANDA",secB:"PART II: HISTORY OF EUROPE AND THE WORLD",secC:"CITIZENSHIP, SECTION A",secD:"SECTION B: ESSAY QUESTIONS",
+  short10:{"rw": "Rwanda", "afr": "Africa", "eur": "Europe", "cit": "Citizenship"},
+  topics:[
+   {"id": "rw", "ic": "🇷🇼", "en": "History of Rwanda and self-reliance", "rw": "Amateka y’u Rwanda", "c": "#15803d"},
+   {"id": "afr", "ic": "🌍", "en": "History of Africa", "rw": "Amateka ya Afurika", "c": "#b45309"},
+   {"id": "eur", "ic": "⚔️", "en": "Europe and the rest of the world", "rw": "Uburayi n’isi yose", "c": "#1d4ed8"},
+   {"id": "cit", "ic": "🗳️", "en": "Citizenship, democracy and human rights", "rw": "Uburere mboneragihugu", "c": "#7c3aed"}],
+  blue:[["rw", 2], ["rw", 2], ["afr", 2], ["afr", 2], ["afr", 4], ["afr", 4], ["eur", 2], ["eur", 2], ["eur", 5], ["eur", 2], ["eur", 2], ["eur", 2], ["cit", 2], ["cit", 5], ["cit", 2], ["cit", 2], ["afr", 20], ["eur", 20]],
+  full2(used){return s3Full2(this,used);}}
  ,bio:{id:'bio',name:'Biology Champions',short:'BIO',full:'Biology and Health Sciences',upper:'BIOLOGY AND HEALTH SCIENCES',code:'S3 BIO',year:2026,ic:'🧬',lvl:'S3',fmin:180,fq:22,nA:15,nB:5,
   desc:'Practise <b>Biology and Health Sciences</b> for the Senior 3 (Ordinary Level) national exam: cells, classification, nutrition, transport, respiration, reproduction, genetics, ecology and health, set the same way as the 2023 exam.',
   rwdesc:"Witoze Ibinyabuzima (Biology) witegura ikizamini cya Leta cya S3.",
@@ -8689,6 +8840,7 @@ const SUBJECTS=[
  {id:'eng3',name:'English Champions S3',full:'English (Senior 1 to 3)',ic:'📖',cl:'sje',lv:'S3'},
  {id:'kin3',name:'Kinyarwanda Champions S3',full:'Kinyarwanda (Senior 1 to 3)',ic:'🇷🇼',cl:'sje',lv:'S3'},
  {id:'geo3',name:'Geography Champions S3',full:'Geography and Environment (Senior 1 to 3)',ic:'🌍',cl:'sje',lv:'S3'},
+ {id:'his3',name:'History Champions S3',full:'History and Citizenship (Senior 1 to 3)',ic:'🏛️',cl:'sje',lv:'S3'},
  {id:'m3',name:'Maths Champions S3',full:'Mathematics (Senior 3)',ic:'➗',cl:'sjb',lv:'S3'}];
 function subjLv(id){const x=SUBJECTS.find(s=>s.id===id);return x&&x.lv||'P6';}
 function lvText(id){return subjLv(id)==='S3'?'S3':'P6';}
@@ -12208,6 +12360,8 @@ const CLVS=['P1','P2','P3','P4','P5','P6','S1','S2','S3','S4','S5','S6'];
    The built-in Senior questions are written for the Senior 3 national exam, which also tests Senior 1 and Senior 2 work.
    Each question gets the grade whose syllabus teaches its topic: S1 and S2 classes practise their own topics, S3 practises all three. */
 const SENG={
+ his3:{def:{"rw": "S2", "afr": "S2", "eur": "S3", "cit": "S2"},
+  rules:[["S3", "evaluate|discuss|explain|effects|causes"], ["S2", "which|how|why"], ["S1", "what is|match|true"]]},
  geo3:{def:{"phys": "S2", "wea": "S2", "pop": "S2", "agr": "S2", "min": "S2", "tra": "S2"},
   rules:[["S3", "evaluate|justify|explain|assume|suppose|imagine"], ["S2", "which|describe|how"], ["S1", "name|match|define|true"]]},
  kin3:{def:{"umw": "S2", "ikib": "S3", "amag": "S2", "ubuv": "S2", "ihin": "S3", "ihan": "S2"},
