@@ -7524,6 +7524,193 @@ BANK.slice(_a17).forEach(q=>q.yr=2017);
 PACKS.phy3={bank:BANK,words:WORDS,lessons:LESSONS,figs:FIGS,master:MASTER};
 })();
 (function(){
+/* ===== KINYARWANDA CHAMPIONS S3 (SENIOR 1 TO 3) QUESTION BANK: built from the Ordinary Level national exams 2010 to 2026 and their marking guides ===== */
+const BANK=[]; let CUR='umw', CPS=null; const _cnt={}; const PASS={}; let Y=0, CLV=null;
+function LV(l){CLV=l;}
+function T(t){CUR=t;CPS=null;CLV=null;}
+function PSG(id,t,x,y){PASS[id]={t,x:x.split('\n\n').map(p=>'<p>'+p.trim()+'</p>').join(''),y};CPS=id;}
+function add(o){o.tp=CUR;o.lv='S3';if(Y)o.yr=Y;if(CLV)o.lvf=CLV;if(CPS)o.ps=CPS;_cnt[CUR]=(_cnt[CUR]||0)+1;o.id='ks-'+CUR+'-'+_cnt[CUR];BANK.push(o);}
+function MC(m,q,o,a,w,x){add(Object.assign({t:'mc',m,q,o,a,w},x||{}));}
+function MS(m,q,o,a,w,x){add(Object.assign({t:'ms',m,q,o,a,w},x||{}));}
+function TF(m,s,w,q){add({t:'tf',m,q:q||'State whether the following statements are True or False.',s,w});}
+function MA(m,q,l,r,w,x){add(Object.assign({t:'ma',m,q,l,r,w},x||{}));}
+function FB(m,q,s,o,w,x){if(typeof o==='string'){x=w;w=o;o=undefined;}add(Object.assign({t:'fb',m,q,s,o,w},x||{}));}
+function CL(m,q,c,i,w,x){add(Object.assign({t:'cl',m,q,c,i,w},x||{}));}
+function OR(m,q,i,w){add({t:'or',m,q,i,w});}
+function WR(m,q,o){add(Object.assign({t:'wr',m,q,min:60,max:150},o||{}));}
+const _HASH=new Set(['red','g','no','one','two','six','war','tax','own','low','cut','eye']);
+function kfix(a){const s=a.trim().toLowerCase();if(a[0]==='#')return a;if(_HASH.has(s)||(/^[0-9][0-9 .,:\-]*$/.test(s)&&s.replace(/\D/g,'').length<=2))return '#'+a;return a;}
+function OP(m,q,k,ans,per,w,x){add(Object.assign({t:'op',m,q,k:k.map(g=>g.split('|').map(kfix).join('|')),ans,per:per||1,w},x||{}));}
+function NU(m,q,p,w,x){add(Object.assign({t:'nu',m,q,p,w},x||{}));}
+const FIGS={};
+/*@@add:q1@@*/
+/* ---------- UMW: kumva no gusesengura umwandiko ---------- */
+T('umw');Y=2026;LV('S3');
+PSG('k26','Nyiri amaguru yirukiye nyiri umugisha',`Uyu mugani bawuca iyo babonye umuntu wirimyemo amahata ahirimbana ubudahwema, ibintu byamara gutengamara hakagororerwa undi, mu bari bamwungirije, utarushye nka we; ni bwo bavuga ngo: “Nyiri amaguru yirukiye Nyiri umugisha”. Wakomotse kuri Kibibi na Ruzigana, bari abayoboke ba Mukobanya, ahayinga umwaka wa 1400.
+
+Ku ngoma ya Cyilima Rugwe, hadutse umugabo w’umugoyi witwa Murinda, agaba ingabo ze zitera u Rwanda. Ubwo yashakaga kurwigarurira. Anesha Kabagari, Amarangara n’i Nduga, acumbika mu Mizi ya Kabare munsi ya Kamonyi. Atuma kuri Cyilima ati: “Muhe umukobwa wawe Nyabarondo, n’inka yawe Munono n’ingoma yawe Cyimumugizi mubone gukiranuka!” Rubanda bamaze kumva ubwo butumwa, beguka kuri Rugwe asigara wenyine; ni bwo agiye kwihisha mu gisura cyari mu ibanga rya Kamonyi, akimaramo iminsi. Cyilima Rugwe amaze gusumbirizwa, atuma ku muhungu we Mukobanya wari i Bumbogo bwa Mbilima ati: “U Rwanda rwatsinzwe; rwatsinzwe na Murinda Umugoyi; yanesheje Kabagari, Marangara, Nduga na Rukoma none acumbitse mu Mizi ya Kabare ku Kamonyi.” Mukobanya ariyumvira, asubiza iyo ntumwa ati: “Genda umumbwirire uti: Tanga Nyabarondo ni umukobwa wawe, utange na Munono warayoroye; naho Cyimumugizi si ubuteto; ahubwo izamuca mu mubyimba!”
+
+Nuko intumwa ya Cyilima irahindukira imubwira ubutumwa bwa Mukobanya. Ikimara guhaguruka i Bumbogo, Mukobanya asaba ingabo ze z’Abambogo ko ibwami bamererewe nabi. Bahera ko bambuka Nyabarongo batabaye Cyilima Rugwe ku Kamonyi mu gisura yari yihishemo. Ubwo Murinda na Mukobanya bahuriye i Kinyambi cya Rugarika, Mukobanya arahamutsinda. Abo bavuye i Bwanacyambwe bambukira mu cyambu cyo munsi ya Gihinga kitwaga Rutare (kuva icyo gihe bahita icyambu k’ishya); bateranira mu bitwa bya Kamonyi barara bavuga amacumu. Ku wundi munsi barara inkera yo gutera u Bugoyi.
+
+Ni bwo Kibibi yahize n’undi mugabo witwaga Ruzigana ati: “Nitugera i Bugoyi tuzabutsinda; ariko umubisha wa mbere ni uwange.” Ruzigana ati: “Umubisha w’ibanze ni uwange.” Mukobanya agumya kumva imihigo yabo bombi, na we ati: “U Bugoyi tuzabutsinda; none rero wowe Kibibi na Ruzigana, uzabanza kwica uwo mubisha ni we nzabugabira.”
+
+Ingabo ziboneza iya Kibuye, zambukira i Kilinda. Bageze mu rugabano rw’u Bugoyi, bahura n’Abagoyi. Kibibi abirohamo, yirukana umugoyi aramutota, Ruzigana agumana na Mukobanya. Ubwo Kibibi yica wa mubisha yatose. Abagoyi bararakara bakubita Abanyarwanda inshuro. Mukobanya aratsikira. Umugoyi agiye kumutera, Ruzigana amurasa inkumbi amutsinda imbere ya Mukobanya, ariko Kibibi yishe kare; yabanje. Nuko u Bugoyi buratsindwa; bafata umuhungu wa Murinda witwaga Rushema, bamuzanira Mukobanya aramutanga. Bwije barara inkera y’imihigo. Kibibi ati: “Ibanze ni iryange mu Bugoyi!” Abahungu bose bati: “Ntabeshya, ibanze ni irye!” Mukobanya aranga ati: “Ibanze ni irya Ruzigana warashe umugoyi wa mbere inkumbi.” Ati: “U Bugoyi ni ubwe!” Abahungu barumirwa. Ni bwo Kibibi bamwise Nyiri amaguru, kuko yirukanye Umugoyi akamwica mbere, ariko u Bugoyi bugahabwa Ruzigana wishe nyuma kandi ari byo bahigiye. Ubwo rero Kibibi yirukiye Ruzigana wagabanye u Bugoyi!`);
+MC(1,'Uyu mwandiko ni bwoko ki?',['Umugani muremure','Insigamugani','Igitekerezo','Igitekerezo k’ingabo'],1,'Umwandiko usobanura inkomoko y’umugani “Nyiri amaguru yirukiye nyiri umugisha”, ni insigamugani.');
+MC(1,'Ibivugwa muri uyu mwandiko byabaye ku ngoma y’uwuhe mwami watwaraga u Rwanda?',['Ruganzu Ndoli','Kigeli Mukobanya','Cyilima Rugwe','Cyilima Rujugira'],2,'Umwandiko uvuga ngo: “Ku ngoma ya Cyilima Rugwe, hadutse umugabo w’umugoyi witwa Murinda”.');
+MC(1,'Cyimumugizi ivugwa mu mwandiko ni iki?',['Ingoma ngabe y’u Rwanda','Impugu Mukobanya yatwaraga','Inka ya Cyilima Rugwe','Ikirango cy’u Bugoyi'],0,'Cyimumugizi ni ingoma ngabe y’u Rwanda, ikimenyetso cy’ubwami.');
+MC(1,'Ni izihe mpugu Murinda yari amaze gutsinda?',['Kabagari, Amarangara n’u Bugoyi','Amarangara, u Bugoyi na Nduga','Amarangara, u Bugoyi na Rukoma','Kabagari, Amarangara na Nduga'],3,'Murinda yari yanesheje Kabagari, Amarangara na Nduga (na Rukoma nk’uko Rugwe abivuga).');
+TF(4,[['Kibibi na Ruzigana bari abagaragu ba Cyilima Rugwe.',false],['Mukobanya ni umuhungu wa Cyilima Rugwe.',true],['Murinda bamwiciye i Kilinda.',false],['Ruzigana ni we wagabanye u Bugoyi.',true]],'Kibibi na Ruzigana bari abayoboke ba Mukobanya. Mukobanya ni umuhungu wa Rugwe. U Bugoyi bwahawe Ruzigana.','Subiza ukoresheje “Ni byo” (ukuri) cyangwa “Si byo” (ikinyoma) ukurikije ibivugwa mu mwandiko.');
+MC(1,'Nyabarondo yari afitanye iyihe sano na Mukobanya?',['Yari mushiki we','Yari umugore we','Yari mubyara we'],0,'Nyabarondo yari umukobwa wa Rugwe, kandi Mukobanya ni umuhungu wa Rugwe: yari mushiki we.');
+MC(1,'Murinda yari afitanye iyihe sano na Rushema?',['Murinda yari murumuna wa Rushema','Murinda yari mukuru wa Rushema','Murinda ni se wa Rushema'],2,'Rushema ni umuhungu wa Murinda.');
+MC(1,'Mukobanya yari afitanye iyihe sano na Rugwe?',['Mukobanya yari mukuru wa Rugwe','Mukobanya yari murumuna wa Rugwe','Mukobanya yari umuhungu wa Rugwe'],2,'Rugwe atuma “ku muhungu we Mukobanya”.');
+MC(1,'Yaba ari iyihe mpamvu yatumye Murinda atuma kuri Rugwe ngo amuhe ibintu by’amananiza?',['Kwari ukugira ngo azabone iminyago myinshi yo gucyura mu Bugoyi.','Kwari ukumwiyenzaho kuko yari amaze kubona ko afite intege nke.','Ni uko yashakaga kureba igisubizo aza kumuha amaze kumva ibyo yasabwe.'],1,'Murinda yari amaze kunesha abandi, yiyenza kuri Rugwe kuko yabonaga afite intege nke.');
+MC(1,'Kubera iki Mukobanya yemereye Cyilima Rugwe gutanga ibyo yasabwaga byose uretse Cyimumugizi?',['Kubera ko byari kugorana kongera kubona indi imeze nka Cyimumugizi.','Kubera ko ibindi byose yasabwe byari byoroshye kubona ibindi bisa na byo.','Kubera ko yari ikimenyetso cy’ubwami kandi ubwami ari ubw’abaturage bose.'],2,'Cyimumugizi ni ikimenyetso cy’ubwami, ubwami ni ubw’abaturage bose.');
+TF(3,[['Icyambu cya Rutare kiswe icyambu k’ishya kubera ko ingabo za Mukobanya zacyambukiyeho zigatsinda umwanzi.',true],['Kibibi yahawe u Bugoyi kuko ari we wishe umubisha wa mbere.',false],['Ingabo zateye u Bugoyi zanyuze ku Kibuye.',true]],'U Bugoyi bwahawe Ruzigana, atari Kibibi.','Subiza ukoresheje “Yego” (ukuri) cyangwa “Oya” (ikinyoma) ukurikije ibivugwa mu mwandiko.');
+OP(2,'Umutwe w’uyu mwandiko waba uhuye n’ibiwuvugwamo? Sobanura.',['yego|urahuye','kibibi|nyiri amaguru','ruzigana|nyiri umugisha|bugoyi'],'Yego, urahuye. Umwandiko usobanura inkomoko y’umugani: Kibibi (nyiri amaguru) yirutse yica Umugoyi mbere, ariko u Bugoyi buhabwa Ruzigana (nyiri umugisha) kuko ari we wakijije Mukobanya.',.67);
+MA(5,'Huza amagambo avuye mu mwandiko n’andi ahuje na yo ibisobanuro.',['Washishikaye','Bava kuri Rugwe','Ubwoko bw’ikimera gifite ibibabi bibabana','Amahirwe / umugisha','Ategeka ko bamwica'],['Ahirimbana','Beguka kuri Rugwe','Igisura','Ishya','Aramutanga'],'Ahirimbana = washishikaye; beguka = bava ku muntu; igisura ni ubwoko bw’ikimera; ishya = umugisha; aramutanga = ategetse ko bamwica.');
+Y=2024;LV('S2');
+OP(3,'Andika ibintu bitatu bikubiye mu butumwa Rukundo yahaye abari basigaye mu Rwanda (isomo ryerekeye ubutabera n’amahoro).',['babajwe|yababajwe|ibyabaye','amahoro|umutekano','guhanwa|ahanwa|amakosa|ibihano','imyumvire|ukuri|kuvugisha ukuri|imbabazi'],'Yababajwe n’ibyabaye mu gihugu; amahoro ni yo ya mbere mu iterambere; abakora amakosa bagomba guhanwa; igihe cyo guhindura imyumvire kigeze, abantu bakavugisha ukuri.',.75);
+OP(3,'Andika amagambo atatu akoreshwa mu bucamanza.',['urubanza|ubutabera|umuburanyi|abashinjacyaha|inteko y’urukiko|igihano|kuburana|icyaha|kwirega|gufungwa|abacamanza|umunyururu|abatanga buhamya'],'Urubanza, ubutabera, umuburanyi, abashinjacyaha, igihano, kuburana, icyaha, abacamanza.',3);
+
+/* ---------- IKIB: ikibonezamvugo ---------- */
+T('ikib');Y=2026;LV('S3');
+FB(5,'Andika inteko cyangwa ngenga y’ijambo ritsindagiye muri buri nteruro.',[['“Murinda agaba ingabo ze zitera u Rwanda.” Ijambo “ingabo” riri mu: ___','Inteko ya 10',['Inteko ya 10','Inteko ya 6','Inteko ya 9','Inteko ya 14','Ngenga ya 2 ubumwe','Ngenga ya 3']],['“Yantumyeho amananiza.” Ijambo “amananiza” riri mu: ___','Inteko ya 6',['Inteko ya 10','Inteko ya 6','Inteko ya 9','Inteko ya 14','Ngenga ya 2 ubumwe','Ngenga ya 3']],['“Mwoherereze inka yange.” Ijambo “mwoherereze” ni: ___','Ngenga ya 2 ubumwe',['Inteko ya 10','Inteko ya 6','Inteko ya 9','Ngenga ya 2 ubumwe','Ngenga ya 2 ubwinshi','Ngenga ya 3']],['“Intumwa irahindukira.” Ijambo “irahindukira” rifite: ___','Ngenga ya 3 (inteko ya 9)',['Ngenga ya 3 (inteko ya 9)','Inteko ya 10','Inteko ya 6','Inteko ya 14','Ngenga ya 2 ubumwe']],['“Imubwira ubutumwa.” Ijambo “ubutumwa” riri mu: ___','Inteko ya 14',['Inteko ya 14','Inteko ya 6','Inteko ya 10','Inteko ya 9','Inteko ya 11']]],'Amazina y’Ikinyarwanda ashyirwa mu nteko 16; inshinga zigira ngenga (ya 1, 2, 3).');
+TF(5,[['“Hari abantu benshi batazi gutandukanya ikiza n’ikibi.” “ikiza” ni ikinyazina.',false],['“Gatanazi ntazi gusoma no kwandika.” “Gatanazi” ni imbundo.',false],['“Umugabo mbwa aseka imbohe.” “mbwa” ni igisantera.',true],['“Rugwe yasanze ko ibyiza ari ukubanza akabaza Mukobanya.” “ibyiza” ni izina ntera.',true],['“Kumenya gusoma no kwandika ni inkingi y’iterambere.” “ni” ni icyungo.',false]],'“ikiza” ni izina ntera; “Gatanazi” ni izina bwite; “ni” ni inshinga y’inyunge.','Subiza “Ni byo” cyangwa “Si byo” ugendeye ku bwoko bw’ijambo ritsindagiye.');
+MC(1,'Ijambo “ya” (muri “Cyilima Rugwe, hadutse umugabo w’indwanyi”) rigizwe n’uturemajambo tuhe?',['a-a','i-a','ya-'],1,'Iby’uturemajambo: indanganteko + igicumbi.');
+MC(1,'Ijambo “indwanyi” rigizwe n’uturemajambo tuhe?',['i-n-rwan-yi','i-n-dwan-yi','i-n-rwany-i'],0,'i (indanganteko) + n (indomo) + rwan (igicumbi) + yi.');
+MC(1,'Ijambo “yabanje” rigizwe n’uturemajambo tuhe?',['ya- -banz-ye','a-a-banj-ye','a-a-banz-ye'],2,'a-a-banz-ye: indangahamwe + igihe + igicumbi + akaramata.');
+MC(1,'Ijambo “yishe” rigizwe n’uturemajambo tuhe?',['a-a-ic-ye','a- -ic-ye','i- -ic-ye'],0,'a-a-ic-ye.');
+MC(1,'Ijambo “impuhwe” rigizwe n’uturemajambo tuhe?',['i-n-puhwe','i-6-huhwe','i-n-huhwe'],2,'i (indanganteko) + n (indomo) + huhwe (igicumbi).');
+TF(5,[['Amazina mbonera agizwe n’uturemajambo dutatu.',true],['Amazina gakondo ni amazina y’umwimerere adakomoka ku nshinga.',true],['Mu Kinyarwanda dusangamo n’amazina mbonera akomoka mu ndimi z’amahanga.',true],['Amazina bwite yandikishwa inyuguti nkuru bitewe n’aho ari mu nteruro.',false],['Indanganteko ni ko karemajambo k’izina kagaragaza inteko iryo zina ribarizwamo.',true]],'Amazina bwite atangizwa inyuguti nkuru buri gihe.','Subiza “Ni byo” cyangwa “Si byo”.');
+FB(4,'Uzuza interuro ukoresheje aya magambo: ubwinshi, ubumwe, inteko z’amazina, amazina rusange, amazina bwite.',[['___ avuga ikintu kimwe kihariye nk’umuntu, ahantu, kandi agatangizwa inyuguti nkuru.','Amazina bwite',['ubwinshi','ubumwe','inteko z’amazina','Amazina rusange','Amazina bwite']],['___ usanga yibumbiye mu matsinda 16 bita inteko z’amazina.','Amazina rusange',['ubwinshi','ubumwe','inteko z’amazina','Amazina rusange','Amazina bwite']],['Amazina avuga ikintu kimwe rukumbi aba yerekana ___.','ubumwe',['ubwinshi','ubumwe','inteko z’amazina','Amazina rusange']],['Amazina avuga ibintu birenze kimwe aba yerekana ___.','ubwinshi',['ubwinshi','ubumwe','inteko z’amazina','Amazina rusange']]],'Amazina bwite avuga ikintu kimwe kihariye; amazina rusange ari mu nteko 16.');
+Y=2025;LV('S2');
+TF(5,[['“Imbogo yateruye Ryangombe imujugunya mu murinzi… bose”: “bose” ni ikinyazina ngenga.',true],['“(u)murinzi” ni izina bwite.',false],['“kare” ni umugereka.',true],['“ibyiza” ni igisantera.',false],['“amubera” ni inshinga.',true]],'“murinzi” ni izina rusange; “ibyiza” ni izina ntera.','Subiza “Ni byo” cyangwa “Si byo” ugendeye ku moko y’amagambo.');
+FB(3,'Andika inteko y’ijambo ritsindagiye.',[['“Mukandori yagiye kuvoma ahura n’umusore Kanyendekwe.” Ijambo “umusore” riri mu: ___','Inteko ya 1',['Inteko ya 1','Inteko ya 12','Inteko ya 11','Inteko ya 3']],['“Mukubise amaso aramurangarira akabindi k’amazi.” Ijambo “akabindi” riri mu: ___','Inteko ya 12',['Inteko ya 1','Inteko ya 12','Inteko ya 11','Inteko ya 3']],['“Nikomereje urugendo.” Ijambo “urugendo” riri mu: ___','Inteko ya 11',['Inteko ya 1','Inteko ya 12','Inteko ya 11','Inteko ya 3']]],'umu- → inteko ya 1; aka- → inteko ya 12; uru- → inteko ya 11.');
+MA(5,'Huza ubwoko bw’amazina y’urusobe n’ingero zabyo.',['Izina ry’inyunge','Izina ry’akabimbura','Izina rihujwe n’ikinyazina ngenera','Izina ry’umusuma','Izina ry’urujyanonshinga'],['impuzanyito','Semasaka','itegeko teka','inkokokazi','inkondo y’umura'],'Inyunge = impuzanyito; akabimbura = Semasaka; …');
+FB(3,'Uzuza ukoresheje amagambo ari mu dukubo.',[['___ arakomeza aragenda. (ni uko, nuko, n’uko)','Nuko',['ni uko','Nuko','n’uko']],['Uko yaje ___ yagiye biratandukanye. (ni uko, nuko, n’uko)','n’uko',['ni uko','nuko','n’uko']],['Hariya ni aho guhinga ibirayi ___ hano hazahingwa ibijumba. (naho, na ho, n’aho, ni aho)','naho',['naho','na ho','n’aho','ni aho']]],'Nuko = nuko (kandi, hanyuma); n’uko = n’impamvu; naho = ariko.');
+
+/* ---------- AMAG: amagambo, imigani, ibisakuzo n’inshoberamahanga ---------- */
+T('amag');Y=2026;LV('S2');
+MA(5,'Huza ibisakuzo n’ibisubizo byabyo.',['Mfite inka ni Rusimbukamigina!','Ruganzu araguye n’ingabo ze!','Inka yanjye nyizirika ku nzira, uyinyuzeho wese akayishitura!','Abana b’umwami bicaye ku meza','Inyana y’ishyanga iratema ishyamba!'],['Imboni','Igitoki n’amakoma','Urutoryi','Intoki zikiganza','Agahinda ku mutima'],'Ibisakuzo bifite ibisubizo bishushanya: imboni; igitoki n’amakoma; urutoryi; intoki; agahinda ku mutima.');
+FB(5,'Uzurisha inshoberamahanga zikurikira ukora isanisha rikwiye: gukama ikimasa, kuvunira ibiti mu matwi, kuvoma hafi, gufata undi mu mugongo, guheruka inzira mu ki.',[['Bari bafite gahunda yo kujya ___ mugenzi wabo wari uherutse gupfusha umwana we.','gufata mu mugongo',['gukama ikimasa','kuvunira ibiti mu matwi','kuvoma hafi','gufata mu mugongo','guheruka inzira mu ki']],['Katabirora yahisemo ___ yikomereza guhinga.','kuvunira ibiti mu matwi',['gukama ikimasa','kuvunira ibiti mu matwi','kuvoma hafi','gufata mu mugongo','guheruka inzira mu ki']],['“Muheruka ___ !” barabasubiza.','inzira mu ki',['gukama ikimasa','kuvunira ibiti mu matwi','kuvoma hafi','gufata mu mugongo','inzira mu ki']],['Katabirora yarahindutse ku buryo asigaye ___ .','avoma hafi',['akama ikimasa','avunira ibiti mu matwi','avoma hafi','afata mu mugongo']],['Na we yaje ___ kuko abajura bamucucuye.','gukama ikimasa',['gukama ikimasa','kuvunira ibiti mu matwi','kuvoma hafi','gufata mu mugongo']]],'Inshoberamahanga ni imvugo ifite igisobanuro kitari ukuri kw’amagambo: gufata mu mugongo = guhumuriza; kuvoma hafi = kurakazwa n’ubusa.');
+Y=2025;LV('S2');
+TF(4,[['Inkéko ni igikoresho bagosoza.',false],['Ubwéenge bivuga ubuhanga.',true],['Gusura ni ukugenderea umuntu cyangwa ahantu.',false],['Umusaambi ni ubwoko bw’inyoni.',true]],'Amasaku n’ubutinde bw’imigemo bihindura ibisobanuro by’ijambo.','Subiza “Ni byo” cyangwa “Si byo”.');
+FB(4,'Uzurisha ijambo rikwiye: imbusane, impuzanyito, imvugwakimwe, impuzashusho.',[['Guhanura (imbuto), guhanura (kugira inama) ni ___ .','impuzashusho',['imbusane','impuzanyito','imvugwakimwe','impuzashusho']],['Kunangira, kwisubiraho ni ___ .','imbusane',['imbusane','impuzanyito','imvugwakimwe','impuzashusho']],['Umwarimu, umurezi ni ___ .','impuzanyito',['imbusane','impuzanyito','imvugwakimwe','impuzashusho']],['Imbata (itungo ryo mu rugo), imbata (uwatwawe n’ingeso mbi) ni ___ .','imvugwakimwe',['imbusane','impuzanyito','imvugwakimwe','impuzashusho']]],'Imbusane = bivuguruzanya; impuzanyito = bisobanura kimwe; imvugwakimwe = bivugwa kimwe, bisobanura bitandukanye; impuzashusho = byandikwa kimwe, bigafatwa gutandukanya.');
+MA(4,'Huza interuro n’imigani cyangwa imigenurano bijyana.',['Iminsi uyiteganyiriza hakiri kare, ukibishoboye','Ntawukwiye kwishimira ibyago by’undi naho yaba ari umwanzi we','Umurimo udakora wibwira ko woroshye, ukagaya abawukora','Ntawukwiye kwiheba burundu kubera ibibazo ahuye na byo'],['Akabando k’iminsi gacibwa kandi kakabikwa kure.','Inkoni ikubise mukeba uyirenza urugo.','Utabusya abwita ubumera','Ntawuvuma iritararenga'],'Imigani n’imigenurano yigisha ubwenge: kwizigamira, kudakwiza ibyago, gukunda umurimo, kudacika intege.');
+FB(3,'Uzuza amagambo yabugenewe.',[['Ikirundo k’intozi bakita ___ naho ikirundo cyangwa itsinda ry’inzuki rikitwa irumbo.','ikiguri',['ikiguri','irumbo','indorerezi','igisura']],['Inuma ntabwo ivuga ahubwo ___ naho umusambi wo urahiga.','iraguguza',['iraguguza','igonga','iragaragura','irahiga']],['Igikeri ntikivuga ahubwo ___ .','kiragonga',['kiragonga','kiraguguza','kirahiga','kirataka']]],'Imvugo zabugenewe zikoreshwa ku nyamaswa n’ibintu bimwe na bimwe.');
+Y=2024;LV('S3');
+MA(6,'Huza inshoberamahanga n’ibisobanuro byazo.',['Kuvoma hafi','Gukura ubwatsi','Kugwa mu kantu','Gucurangira abahetsi','Kugwa gitumo','Gukura inzira ku murima'],['Kurakazwa n’ubusa','Gushimira uwakugabiye','Kumirwa','Kubwira abatakwitayeho','Gutungura','Guhakana'],'Inshoberamahanga zifite ibisobanuro byihariye.');
+MA(6,'Huza ibisakuzo n’ibisubizo byabyo.',['Akari inyuma ya Ndiza urakazi?','Nagutera ikigira izina kitagira ibara!','Inka yange yimira mu kimono ikabyarira mu ihembe!','Bwiza bupfuye ubusa!','Ni nge muzindutsi wa kare nahuye n’Imana yikoreye inyama!','Ko undebe ndaguha!'],['Inyana iri mu nda ya nyina','Umuyaga / ijwi','Insina / igitoki','Uruhu rw’imbwa','Isake','Imyenge y’inzu'],'Sakwesakwe!: ibisakuzo bivuga ibintu mu buryo bwa mpimbano.');
+
+/* ---------- UBUV: ubwoko bw'imyandiko n'ibiganiro mpaka ---------- */
+T('ubuv');Y=2026;LV('S2');
+TF(4,[['Umwandiko ntekerezo ni umwandiko muhimbano akenshi uvuga ibintu biba mu buzima binyujijwe mu magambo n’imvugo zishushanya.',true],['Umwandiko mvugo shusho ugaragaza ikivugwa uko kiri, ukagaragaza imiterere yacyo binyujijwe mu magambo n’imvugo zishushanya.',true],['Umuvugo wandikwa mu mikarago.',true],['Inkuru igira abanyarubuga kandi ivuga ibintu bishobora kubaho, birimo amakabyankuru make cyangwa se atanarimo.',true]],'Ibi byose ni ukuri ku bwoko bw’imyandiko.','Emeza cyangwa uhakane ukoresheje “Ni byo” cyangwa “Si byo”.');
+TF(5,[['Umuhuza w’ikiganiro mpaka',true],['Imikarago',false],['Abakemurampaka',true],['Isubirajwi n’isubizajambo',false],['Uruhande rwemeza n’insanganyamatsiko',true]],'Ikiganiro mpaka kigirwa n’umuhuza, abakemurampaka, impande zombi (zemeza n’ihakana), indorerezi n’umwanditsi.','Ikiganiro mpaka kigirwa n’ibi bikurikira. Subiza “Yego” (ukuri) cyangwa “Oya” (ikinyoma).');
+Y=2024;LV('S2');
+FB(5,'Uzuza interuro ukoresheje aya magambo: inkuru ishushanyije, inyandiko y’ikinyamakuru, umwirondoro, umukono, inyandiko mvugo.',[['Mu birebana n’___ buri munyarubuga arangwa n’igishushanyo gisa ukwacyo akambara ukwe.','inkuru ishushanyije',['inkuru ishushanyije','inyandiko y’ikinyamakuru','umwirondoro','umukono','inyandiko mvugo']],['Iyo ukora ___ wirinda gushyiramo ibitekerezo byawe bwite.','inyandiko mvugo',['inkuru ishushanyije','inyandiko y’ikinyamakuru','umwirondoro','umukono','inyandiko mvugo']],['___ yandikwa mu mpushya.','Inyandiko y’ikinyamakuru',['inkuru ishushanyije','Inyandiko y’ikinyamakuru','umwirondoro','umukono','inyandiko mvugo']],['Buri gihe mu nyandiko y’ubutegetsi hakenerwa ___ w’uwanditse.','umukono',['inkuru ishushanyije','inyandiko y’ikinyamakuru','umwirondoro','umukono']],['Akenshi iyo ugiye gushaka akazi bagusaba ___ wawe.','umwirondoro',['inkuru ishushanyije','inyandiko y’ikinyamakuru','umwirondoro','umukono']]],'Buri bwoko bw’inyandiko bufite imiterere yabwo.');
+OP(4,'Abagira uruhare mu kiganiro mpaka ni bande? Andika nibura bane.',['uruhande rushyigikira|uruhande rwemeza|rwemeza','uruhande ruhakana|ruhakana','indorerezi','abakemurampaka|umukemurampaka','umwanditsi|umucunga gihe|umuyobozi w’ikiganiro|umuhuza'],'Uruhande rushyigikira insanganyamatsiko; uruhande ruhakana; indorerezi; abakemurampaka; umwanditsi; umucunga gihe; umuyobozi w’ikiganiro.',1);
+
+/* ---------- IHIN: ihinamwandiko ---------- */
+T('ihin');Y=2026;LV('S3');
+WR(10,'Hina umwandiko “Nyiri amaguru yirukiye nyiri umugisha” mu mirongo itanu (amagambo make) wubahiriza amategeko y’ihinamwandiko.',{min:35,max:70,tips:['Andika mu magambo yawe bwite, ntukopere interuro zose','Komeza urukurikirane rw’ibivugwa','Ntukongeremo ibitekerezo byawe, ntukoreshe imibare'],ideas:['Umugani uca ku muntu wakoze cyane, ikintu gihabwa undi','Ukomoka ku ngoma ya Cyilima Rugwe: Murinda Umugoyi atera u Rwanda','Mukobanya atabara Rugwe','Kibibi na Ruzigana bahigira kwica umubisha wa mbere','Kibibi yica Umugoyi mbere, Ruzigana arasa uwari ugiye kwica Mukobanya','Mukobanya aha Ruzigana u Bugoyi, Kibibi yitwa Nyiri amaguru']});
+
+/* ---------- IHAN: ihangamwandiko n'amabaruwa ---------- */
+T('ihan');Y=2026;LV('S3');
+WR(15,'Mu izina ry’umunyeshuri, andikira ibaruwa Umuyobozi w’Ikigo cy’Amashuri cya Karambi umumenyesha ko uwo munsi utaje kubera ko wagiye gushaka icyemezo cy’amavuko ku murenge. Wandike mu mazina ya GANZA Gahigi wo mu Murenge wa Mugina, mu Karere ka Kigasa.',{letter:true,min:60,max:120,ideas:['Amazina n’aho uri (aderesi) hejuru ibumoso','Itariki','Uwandikirwa (Umuyobozi w’Ikigo cy’Amashuri cya Karambi)','Impamvu y’ibaruwa','Intangiriro, ingingo y’ibaruwa n’umusozo (gushimira)','Umukono n’amazina']});
+Y=2024;LV('S2');
+OP(5,'Ni ibiki bigomba kugaragara mu ibaruwa isaba cyangwa imenyesha?',['amazina|aderesi|aho abarizwa','itariki|igihe','impamvu|ingingo','umukono|umwanzuro|gushimira','uwandikirwa|aho yandikiwe|uwo bimenyeshejwe'],'Amazina y’uwanditse n’aho abarizwa; aho ibaruwa yandikiwe; igihe yandikiwe; impamvu; icyangombwa asaba; uwo bimenyeshejwe; amazina n’umukono by’uwanditse.',1);
+/*@@end:q1@@*/
+/*@@add:c@@*/
+const WORDS=[];const _wc={};
+function W(tp,w,m,ex,ic,al){_wc[tp]=(_wc[tp]||0)+1;WORDS.push({id:'kw-'+tp+'-'+_wc[tp],tp,w,m,ex,ic:ic||'',al:al||[],rw:''});}
+W('umw','umwandiko','Inyandiko ndende igizwe n’ibika bivuga ku nsanganyamatsiko imwe.','Soma umwandiko neza mbere yo gusubiza ibibazo.','📖');
+W('umw','insanganyamatsiko','Igitekerezo nyamukuru umwandiko uvugaho.','Insanganyamatsiko y’uyu mwandiko ni ubutabera.','💡');
+W('umw','insigamugani','Umwandiko usobanura inkomoko y’umugani.','“Nyiri amaguru yirukiye nyiri umugisha” ni insigamugani.','🏛️');
+W('umw','impuzanyito','Amagambo abiri cyangwa menshi asobanura kimwe.','Umwarimu n’umurezi ni impuzanyito.','🟰',['impuzanyito']);
+W('umw','imbusane','Amagambo asobanura ibinyuranye.','Kunangira na kwisubiraho ni imbusane.','↔️');
+W('umw','igika','Igice cy’umwandiko gitangirira ku murongo mushya.','Buri gika kigira igitekerezo kimwe.','📄');
+W('ikib','izina mbonera','Izina rigira intego igizwe n’uturemajambo dutatu: indomo, indanganteko n’igicumbi.','“Umugore” ni izina mbonera.','🏷️');
+W('ikib','inteko','Itsinda ry’amazina rigizwe hakurikijwe indanganteko (inteko 16).','“Umugore” ari mu nteko ya 1.','🗂️');
+W('ikib','ngenga','Umuntu ukora cyangwa uvugwa mu nshinga: ya 1, ya 2, ya 3.','“Ndagiye” ifite ngenga ya 1 ubumwe.','🙋');
+W('ikib','igicumbi','Karemajambo kagize intango y’ijambo rifite igisobanuro.','Mu “gusoma”, igicumbi ni “som”.','🌱');
+W('ikib','indanganteko','Karemajambo kagaragaza inteko izina ribarizwamo.','“umu-” ni indanganteko y’inteko ya 1.','🔤');
+W('ikib','ikinyazina','Ijambo rikoreshwa mu cyimbo cy’izina.','“Jyewe”, “wowe” ni ibinyazina ngenga.','👤');
+W('ikib','inshinga','Ijambo rigaragaza igikorwa cyangwa imimerere.','“Kuvoma” ni inshinga.','🏃');
+W('amag','igisakuzo','Amagambo y’urujijo asobanura ikintu mu buryo bwa mpimbano.','Igisubizo cy’igisakuzo kigaragaza ikintu nyacyo.','🧩');
+W('amag','umugani','Imvugo ngufi y’ubwenge itanga isomo.','Umugani wigisha ubwenge.','📜');
+W('amag','inshoberamahanga','Imvugo ifite igisobanuro kidahuye n’amagambo ayigize.','“Kuvoma hafi” ni kurakazwa n’ubusa.','🎭');
+W('amag','amasaku','Impinduka z’amajwi ziba mu magambo.','“Ubutinde” ni ukuvuga ijwi rirerire.','🔊');
+W('amag','imvugo zabugenewe','Amagambo yihariye akoreshwa ku nyamaswa, ibintu cyangwa ibikorwa.','Inuma iraguguza.','🐦');
+W('ubuv','umuvugo','Inyandiko ya gihanga yandikwa mu mikarago.','Umuvugo ugira imikarago.','🎤');
+W('ubuv','ikiganiro mpaka','Ikiganiro impande ebyiri zivuguruzanya ku nsanganyamatsiko.','Ikiganiro mpaka kigira abakemurampaka.','🗣️');
+W('ubuv','inyandiko mvugo','Inyandiko igaragaza ibyavuzwe mu nama, nta bitekerezo by’uyandika.','Inyandiko mvugo y’inama.','📝');
+W('ihin','ihinamwandiko','Kugabanya umwandiko ugasigaza ibyingenzi mu magambo make.','Ihinamwandiko ntirenza imirongo itanu.','✂️');
+W('ihan','ibaruwa','Inyandiko yandikirwa umuntu cyangwa ikigo.','Ibaruwa igira aderesi, itariki n’umukono.','✉️');
+W('ihan','aderesi','Amazina n’aho umuntu abarizwa.','Aderesi y’uwanditse ishyirwa hejuru ibumoso.','📍');
+W('ihan','umukono','Ikimenyetso cy’uwanditse gisoza ibaruwa.','Ibaruwa idafite umukono ntiyuzuye.','🖊️');
+const LESSONS={
+umw:[
+ {t:'Uko usoma umwandiko',b:['Banza usome umwandiko wose ubone igitekerezo rusange, hanyuma usome ibibazo.','Shushanya amagambo y’ingenzi mu kibazo, uyashakire mu mwandiko.','Subiza ukurikije ibyanditse mu mwandiko, ntugendere ku byo utekereza.']},
+ {t:'Ubwoko bw’ibibazo',b:['Ibibazo by’ukuri: igisubizo kiri mu mwandiko (Ni byo / Si byo).','Ibibazo by’inyito: koresha interuro ikikije ijambo ubone icyo risobanura.','Ibibazo by’isano: reba abo bantu bafitanye isano (umuhungu, mushiki we, se).']},
+ {t:'Insigamugani',b:['Insigamugani isobanura inkomoko y’umugani.','Reba abantu bavugwamo, ibyababayeho n’isomo ryavuyemo.','Umutwe w’umwandiko ugomba guhura n’ibiwugize.']}
+],
+ikib:[
+ {t:'Inteko z’amazina',b:['Amazina y’Ikinyarwanda ashyirwa mu nteko 16 hakurikijwe indanganteko (umu-, aba-, umu-, imi-, i-, ama-...).','Inteko ya 1: umugore; ya 3: umutima; ya 5: iriba; ya 7: ikibabi; ya 9: intebe; ya 11: urukwavu; ya 12: akagabo.','Reba indanganteko, usome inteko.']},
+ {t:'Uturemajambo',b:['Ijambo rigizwe n’uturemajambo: indomo, indanganteko, igicumbi n’akaramata.','Urugero: i-n-rwan-yi (indwanyi): indanganteko + indomo + igicumbi + akaramata.','Uturemajambo tugira amategeko y’igenamajwi (u → w, k → g, n → m...).']},
+ {t:'Amoko y’amagambo',b:['Izina, inshinga, ikinyazina, igisantera, umugereka, icyungo.','Izina ntera rivuga uko ikintu kimeze: “ibyiza”, “ikiza”.','Gutandukanya: ikinyazina nyereka kiri hafi y’izina; ikinyazina mbanziriza gihagararira icyuzuzo.']}
+],
+amag:[
+ {t:'Ibisakuzo n’imigani',b:['Igisakuzo kigira ikibazo n’igisubizo gishushanya.','Urugero: Bwiza bupfuye ubusa! Uruhu rw’imbwa.','Umugani utanga isomo: ukwiye kuwutahura akabimenya.']},
+ {t:'Inshoberamahanga',b:['Inshoberamahanga ni imvugo ifite igisobanuro kidahuye n’amagambo.','Kuvoma hafi = kurakazwa n’ubusa; kugwa gitumo = gutungurwa.','Kuvunira ibiti mu matwi = kudatega amatwi; gukura inzira ku murima = guhakana.']},
+ {t:'Amasaku n’ubutinde',b:['Amasaku n’ubutinde bw’imigemo bihindura ibisobanuro: “umwiishya” si “umwishya”.','Soma ijambo ugire ubutinde mu mugemo ukwiye.','Imvugo zabugenewe: ikiguri cy’intozi, irumbo ry’inzuki, inuma iraguguza, igikeri kiragonga.']}
+],
+ubuv:[
+ {t:'Ubwoko bw’inyandiko',b:['Umuvugo wandikwa mu mikarago.','Inkuru ivuga ibishobora kubaho kandi ifite abanyarubuga.','Inyandiko mvugo ntishyiramo ibitekerezo by’uyandika; inyandiko y’ikinyamakuru yandikwa mu mpushya.']},
+ {t:'Ikiganiro mpaka',b:['Abagira uruhare: uruhande rushyigikira, uruhande ruhakana, indorerezi, abakemurampaka.','Hari kandi umwanditsi, umucunga gihe n’umuyobozi w’ikiganiro.','Buri ruhande rutanga impamvu zihamya igitekerezo cyarwo.']}
+],
+ihin:[
+ {t:'Uko uhina umwandiko',b:['Soma umwandiko inshuro ebyiri; ushakemo ibyingenzi.','Andika mu magambo yawe, mu murongo uhoraho, udashyiramo ibitekerezo byawe.','Ntirenze imirongo wahawe, ntushyiremo imibare cyangwa ingero zirambuye.']}
+],
+ihan:[
+ {t:'Uko wandika ibaruwa',b:['Hejuru ibumoso: amazina yawe n’aho utuye; iburyo: itariki.','Hanyuma uwo wandikiye, impamvu y’ibaruwa, intangiriro, ingingo, umusozo.','Siza umukono n’amazina yawe; irinde gusiribanga.']}
+]
+};
+const MASTER={
+umw:[
+ {k:'🌍 See it',em:'📖🔎💡✅',t:'Soma nk’umushakashatsi',b:['Umwandiko wose ubika ibisubizo.','Banza ushake igitekerezo rusange, hanyuma ushake utuntu duto.','Igisubizo kiba mu mwandiko, si mu mutwe wawe.'],use:['Gusoma ibaruwa cyangwa itangazo.','Kumva amabwiriza y’imiti.','Gusobanukirwa umugani.']},
+ {k:'🔬 Try it',t:'Shaka igisubizo mu masegonda 20',steps:['Fata umwandiko wose mu gitabo.','Soma ikibazo, ushyireho akarongo ku jambo ry’ingenzi.','Shaka iryo jambo mu mwandiko.','Soma interuro ikikije hanyuma uhitemo igisubizo.']},
+ {k:'🔮 Think',t:'Umugani ugira iki?',pred:{q:'Kubera iki bavuga ngo “Nyiri amaguru yirukiye nyiri umugisha”?',a:'Kuko Kibibi yirutse yica Umugoyi mbere, ariko u Bugoyi buhabwa Ruzigana.'}}
+],
+ikib:[
+ {k:'🌍 See it',em:'🧩🗂️🔤✅',t:'Amazina afite amazu',b:['Buri zina rituye mu nteko (inzu).','Indanganteko ni ikirango cy’inzu.','Menya indanganteko, uzamenya inteko.'],use:['Gutondeka amazina mu ishuri.','Guhitamo ikinyazina gihuye n’izina.','Kwandika interuro nziza.']},
+ {k:'🔬 Try it',t:'Tegura imbonerahamwe y’inteko',steps:['Andika inteko 1 kugeza kuri 16.','Shyiraho urugero rw’izina muri buri nteko.','Soma izina, ushake indanganteko.','Kora interuro ukoresheje izina rimwe muri buri nteko.']},
+ {k:'🔮 Think',t:'Inteko y’ijambo ni iyihe?',pred:{q:'“Akabindi” kari mu nteko iyihe?',a:'Mu nteko ya 12, kuko gatangizwa na “aka-”.'}}
+],
+amag:[
+ {k:'🌍 See it',em:'🧩🎭📜🔊',t:'Amagambo afite ubusobanuro bwihishe',b:['Igisakuzo gihisha igisubizo.','Inshoberamahanga ntisobanurwa ijambo ku rindi.','Imigani itanga isomo.'],use:['Kuganira n’abakuru.','Gusoma imigani mu mashuri.','Kwandika inyandiko nziza.']},
+ {k:'🔬 Try it',t:'Kina ibisakuzo',steps:['Baza mugenzi wawe igisakuzo: Bwiza bupfuye ubusa!','Muhane umwanya wo gutekereza.','Mutangire ibisubizo: uruhu rw’imbwa.','Mwandike ibisakuzo bitanu bishya.']},
+ {k:'🔮 Think',t:'Kuvoma hafi bivuze iki?',pred:{q:'“Kuvoma hafi” bivuze iki?',a:'Kurakazwa n’ubusa.'}}
+],
+ubuv:[
+ {k:'🌍 See it',em:'🗣️🎤📝✅',t:'Imyandiko n’ibiganiro',b:['Buri bwoko bw’inyandiko bufite uko bwanditse.','Ikiganiro mpaka gifite impande ebyiri.','Inyandiko mvugo yandika ibyavuzwe gusa.'],use:['Kwitabira inama.','Gutegura ikiganiro mpaka mu ishuri.','Gusoma ikinyamakuru.']},
+ {k:'🔬 Try it',t:'Kora ikiganiro mpaka gito',steps:['Hitamo insanganyamatsiko: Ishuri rya cyane ni ryiza.','Mugabanye mu mpande ebyiri.','Hitamo umuhuza n’abakemurampaka.','Buri ruhande rutange impamvu eshatu.']},
+ {k:'🔮 Think',t:'Umuvugo wandikwa ute?',pred:{q:'Umuvugo wandikwa mu ki?',a:'Mu mikarago.'}}
+],
+ihin:[
+ {k:'🌍 See it',em:'✂️📖✅',t:'Gutoranya ibyingenzi',b:['Ihinamwandiko ni incamake.','Ntirenze imirongo wahawe.','Andika mu magambo yawe.'],use:['Gutanga raporo ngufi.','Kwandika ubutumwa bw’ingenzi.','Gusubiramo amasomo.']},
+ {k:'🔬 Try it',t:'Hina igika kimwe',steps:['Soma igika.','Shyiraho akarongo ku bitekerezo bitatu by’ingenzi.','Biyandike mu nteruro eshatu.','Soma niba ibyo wanditse bimeze nk’iby’umwimerere.']},
+ {k:'🔮 Think',t:'Ni iki cyakurwamo?',pred:{q:'Ni iki kitagomba kujya mu ihinamwandiko?',a:'Ibitekerezo byawe bwite n’ingero zirambuye.'}}
+],
+ihan:[
+ {k:'🌍 See it',em:'✉️📍🖊️✅',t:'Ibaruwa nziza',b:['Ibaruwa igira ibice bizwi.','Iyandike neza kandi isukuye.','Irangirize ku mukono.'],use:['Gusaba akazi.','Kwandikira umuyobozi w’ishuri.','Kumenyesha impamvu utaje.']},
+ {k:'🔬 Try it',t:'Andika ibaruwa y’ishuri',steps:['Andika aderesi yawe hejuru ibumoso.','Shyiraho itariki iburyo.','Andika uwo wandikira.','Garagaza impamvu, urangize wibuke umukono.']},
+ {k:'🔮 Think',t:'Ni iki kibura?',pred:{q:'Ibaruwa idafite umukono iba imeze ite?',a:'Ntiyuzuye.'}}
+]
+};
+/*@@end:c@@*/
+PACKS.kin3={bank:BANK,words:WORDS,lessons:LESSONS,passages:PASS,figs:FIGS,master:MASTER};
+})();
+(function(){
 /* ===== ENGLISH CHAMPIONS S3 (SENIOR 1 TO 3) QUESTION BANK: built from the Ordinary Level national exams 2010 to 2026 and their marking guides ===== */
 const BANK=[]; let CUR='comp', CPS=null; const _cnt={}; const PASS={}; let Y=0, CLV=null;
 function LV(l){CLV=l;}
@@ -8095,6 +8282,23 @@ const SUBCFG={
    {"id": "writ", "ic": "✉️", "en": "Composition and letter writing", "rw": "Kwandika inyandiko n'amabaruwa", "c": "#db2777"}],
   blue:[["comp", 1], ["comp", 1], ["comp", 1], ["comp", 1], ["comp", 1], ["comp", 3], ["vocab", 1], ["vocab", 1], ["vocab", 1], ["vocab", 5], ["vocab", 5], ["comp", 1], ["comp", 1], ["vocab", 4], ["gram", 1], ["gram", 1], ["gram", 1], ["gram", 1], ["gram", 1], ["gram", 1], ["gram", 5], ["gram", 10], ["sent", 1], ["sent", 1], ["sent", 1], ["sent", 1], ["spell", 1], ["spell", 5], ["summ", 10], ["writ", 20]],
   full2(used){return s3Full2(this,used);}}
+ ,kin3:{id:'kin3',name:'Kinyarwanda Champions S3',short:'KIN',full:'Kinyarwanda (Senior 1 to 3)',upper:'KINYARWANDA',code:'S3 KIN',year:2026,ic:'🇷🇼',lvl:'S3',fmin:180,fq:16,nA:6,nB:5,nC:3,
+  desc:"Witoze <b>Ikinyarwanda</b> cya S1, S2 na S3 (O-Level): umwandiko, ikibonezamvugo, ubumenyi rusange bw'ururimi, ihinamwandiko n'ihangamwandiko, nk'ikizamini cya 2026.",
+  rwdesc:"Witoze Ikinyarwanda witegura ikizamini cya Leta cya S3.",
+  fullD:"full paper set like the 2026 exam, three hours",
+  fullNote:"This paper follows the 2026 O-Level Kinyarwanda exam, three hours: Igice 1 umwandiko (25), Igice 2 ikibonezamvugo (25), Igice 3 ubumenyi rusange bw'ururimi (25), Igice 4 ihinamwandiko n'ihangamwandiko (25).",
+  instr:"Ikizamini kigizwe n'<b>ibice bine</b>, buri gice ni amanota 25. Koresha ikaramu y'ubururu cyangwa umukara gusa.",
+  secA:"IGICE CYA 1: Kumva no gusesengura umwandiko (amanota 25)",secB:"IGICE CYA 2: Ikibonezamvugo (amanota 25)",secC:"IGICE CYA 3: Ubumenyi rusange bw'ururimi (amanota 25)",secD:"IGICE CYA 4: Ihinamwandiko n'ihangamwandiko (amanota 25)",
+  short10:{"umw": "Umwandiko", "ikib": "Ikibonezamvugo", "amag": "Amagambo", "ubuv": "Ubuvanganzo", "ihin": "Ihinamwandiko", "ihan": "Ihangamwandiko"},
+  topics:[
+   {"id": "umw", "ic": "📖", "en": "Kumva no gusesengura umwandiko", "rw": "Umwandiko n’insigamugani", "c": "#1d4ed8"},
+   {"id": "ikib", "ic": "🧩", "en": "Ikibonezamvugo", "rw": "Ikibonezamvugo", "c": "#15803d"},
+   {"id": "amag", "ic": "🎭", "en": "Imigani, ibisakuzo, inshoberamahanga n’amasaku", "rw": "Ubumenyi rusange bw’ururimi", "c": "#b45309"},
+   {"id": "ubuv", "ic": "🎤", "en": "Ubwoko bw’imyandiko n’ibiganiro mpaka", "rw": "Ubuvanganzo n’ibiganiro", "c": "#6d28d9"},
+   {"id": "ihin", "ic": "✂️", "en": "Ihinamwandiko", "rw": "Ihinamwandiko", "c": "#c2410c"},
+   {"id": "ihan", "ic": "✉️", "en": "Ihangamwandiko n’amabaruwa", "rw": "Ihangamwandiko", "c": "#db2777"}],
+  blue:[["umw", 1], ["umw", 1], ["umw", 1], ["umw", 1], ["umw", 1], ["umw", 3], ["ikib", 1], ["ikib", 1], ["ikib", 1], ["ikib", 1], ["ikib", 1], ["amag", 1], ["amag", 1], ["amag", 1], ["ubuv", 1], ["ubuv", 1], ["ihin", 10], ["ihan", 15]],
+  full2(used){return s3Full2(this,used);}}
  ,bio:{id:'bio',name:'Biology Champions',short:'BIO',full:'Biology and Health Sciences',upper:'BIOLOGY AND HEALTH SCIENCES',code:'S3 BIO',year:2026,ic:'🧬',lvl:'S3',fmin:180,fq:22,nA:15,nB:5,
   desc:'Practise <b>Biology and Health Sciences</b> for the Senior 3 (Ordinary Level) national exam: cells, classification, nutrition, transport, respiration, reproduction, genetics, ecology and health, set the same way as the 2023 exam.',
   rwdesc:"Witoze Ibinyabuzima (Biology) witegura ikizamini cya Leta cya S3.",
@@ -8274,6 +8478,7 @@ const SUBJECTS=[
  {id:'bio',name:'Biology Champions',full:'Biology and Health Sciences',ic:'🧬',cl:'sjb',lv:'S3'},
  {id:'phy3',name:'Physics Champions',full:'Physics (Senior 3)',ic:'⚡',cl:'sjc',lv:'S3'},
  {id:'eng3',name:'English Champions S3',full:'English (Senior 1 to 3)',ic:'📖',cl:'sje',lv:'S3'},
+ {id:'kin3',name:'Kinyarwanda Champions S3',full:'Kinyarwanda (Senior 1 to 3)',ic:'🇷🇼',cl:'sje',lv:'S3'},
  {id:'m3',name:'Maths Champions S3',full:'Mathematics (Senior 3)',ic:'➗',cl:'sjb',lv:'S3'}];
 function subjLv(id){const x=SUBJECTS.find(s=>s.id===id);return x&&x.lv||'P6';}
 function lvText(id){return subjLv(id)==='S3'?'S3':'P6';}
@@ -11782,6 +11987,8 @@ const CLVS=['P1','P2','P3','P4','P5','P6','S1','S2','S3','S4','S5','S6'];
    The built-in Senior questions are written for the Senior 3 national exam, which also tests Senior 1 and Senior 2 work.
    Each question gets the grade whose syllabus teaches its topic: S1 and S2 classes practise their own topics, S3 practises all three. */
 const SENG={
+ kin3:{def:{"umw": "S2", "ikib": "S3", "amag": "S2", "ubuv": "S2", "ihin": "S3", "ihan": "S2"},
+  rules:[["S3", "inteko|ngenga|uturemajambo|igenamajwi|ruhamwa"], ["S2", "inshoberamahanga|igisakuzo|imigani"], ["S1", "impuzanyito|imbusane|izina"]]},
  eng3:{def:{"comp": "S2", "vocab": "S1", "gram": "S2", "sent": "S3", "spell": "S1", "summ": "S3", "writ": "S2"},
   rules:[["S3", "perfect|reported|indirect|passive|conditional|although|despite|so that|no sooner|not only|neither|ought|hardly|whether|determine|ironically"], ["S2", "continuous|modal|comparative|preposition|connector|past tense|simple past|unless|because"], ["S1", "spelling|capital|plural|synonym|antonym|match|punctuat"]]},
  m3:{def:{sets:'S3',num:'S3',alg:'S3',geo:'S3',coord:'S3',stat:'S3',fin:'S3'},
