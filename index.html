@@ -10394,6 +10394,7 @@ function vTLogin(){const first=!localAccts().length&&!cloudOn();
   <p class="notice"><b>Secret question:</b> ${esc(a.q)}</p>${fld('fa','Your answer','text','','autocomplete="off"')}
   ${pwfld('fp1','New password (at least 6 characters)')}${pwfld('fp2','Repeat new password','onkeydown="if(event.key===\'Enter\')forgot2()"')}
   <p><button class="btn gold" style="width:100%" onclick="forgot2()">Save new password and log in</button></p><p class="center"><a href="#" onclick="LGV='login';render();return false">Back to log in</a></p>`);}
+ if(LGV!=='pw'&&LGV!=='register'&&pinOK()){const r=pinRec();if(r&&r.ct)return vPinLogin(r);}
  return lgShell(`<h1 class="center" style="margin-top:0">Parent/Teacher log in</h1><p class="center muted">Log in to admit students and see their results.</p>
   ${fld('lu','Email','text','','autocomplete="username" value="'+esc(LGU)+'"')}
   ${pwfld('lp','Password','autocomplete="current-password" onkeydown="if(event.key===\'Enter\')doLogin()"')}
@@ -10430,7 +10431,7 @@ async function doLogin(){const u=$('lu').value,p=$('lp').value;const a=localAcct
   const ac=t.acct||{};const salt=rsalt();let b=accts().find(x=>x.id===t.id);if(!b){b={id:t.id};accts().push(b);}TD().accounts=accts().filter(x=>x===b||x.id===t.id||nuser(x.user)!==nuser(u));
   Object.assign(b,{name:t.name,school:t.school,cls:t.cls,user:t.username,salt,hash:hpw(salt,p),q:ac.q||QS[0],asalt:ac.asalt||'',ahash:ac.ahash||'',role:ac.role||'teacher',created:ac.created||today(),gset:ac.gset||b.gset,mset:ac.mset||b.mset,last:'',upd:0,cupd:0,pwd:Date.now(),cloud:1,cdu:0,csig:''});delete b.remote;
   xr.forEach(r=>{let x=accts().find(y=>y.id===r.id);if(!x){x={id:r.id};accts().push(x);}Object.assign(x,{name:r.name,school:r.school,cls:r.cls,user:r.username,salt:b.salt,hash:b.hash,q:b.q,asalt:'',ahash:'',role:'teacher',created:b.created,parent:t.id,lv:x.lv||{d:'P6',s:{}},appr:'approved',cloud:1,cdu:0,csig:'',last:''});delete x.remote;});
-  CS.sess.tid=t.id;csave();try{const st=await rpc('my_status',{},true);if(st){b.appr=st.status;b.owner=!!st.owner;}}catch(e){}save();loginAs(b);if(b.owner)ownLoad(true).then(()=>{if(ownWaiting()&&TU()===b){TTAB='owner';render();}});if(t.data)applyClassData(t,t.data);b.cdu=t.data_upd||0;b.csig=sigOf(classData(b));save();tSync();}
+  pinDrop();CS.sess.tid=t.id;csave();try{const st=await rpc('my_status',{},true);if(st){b.appr=st.status;b.owner=!!st.owner;}}catch(e){}save();loginAs(b);if(b.owner)ownLoad(true).then(()=>{if(ownWaiting()&&TU()===b){TTAB='owner';render();}});if(t.data)applyClassData(t,t.data);b.cdu=t.data_upd||0;b.csig=sigOf(classData(b));save();tSync();pinOffer();}
  catch(e){busy(false);if(locOk&&isNetErr(e)){loginAs(a);return;}$('lgerr').textContent=isNetErr(e)?'No internet connection. Teachers who have used this computer before can log in offline.':(e.status===400?'Wrong email or password. Try again.':cloudMsg(e));$('lp').value='';$('lp').focus();}}
 async function sendReset(em){em=nuser(em);if(!EMRX.test(em)){toast('Write the email you registered with.');return false;}if(!cloudOn()){toast('Password reset by email needs internet.');return false;}
  busy(true,'Sending...');try{await cfetch('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:{email:em}});busy(false);
@@ -10465,7 +10466,8 @@ async function forgot2(){const a=localAccts().find(x=>nuser(x.user)===nuser(LGU)
   if(r&&r.error){toast({wrong_answer:'The answer is not correct.',locked:'Too many wrong answers. Wait 15 minutes.'}[r.error]||'Could not reset the password.',3500);if(!a)return;}
   if(!a){$('lu')&&0;LGV='login';render();setTimeout(()=>{$('lu').value=LGU;$('lp').value=p1;doLogin();},50);return;}}
  a.salt=rsalt();a.hash=hpw(a.salt,p1);a.pwd=Date.now();save();toast('🔑 Password changed.');loginAs(a);if(cloudOn())tGoOnline(a,p1).catch(()=>{});}
-function lockTeacher(){TUN=false;TDET=null;cSignOut();toast('👋 You are logged out.');go(P()?'home':'gate');}
+function pinLock(){CS.sess=null;PKEY=null;csave();}
+function lockTeacher(){const k=!!(PKEY&&pinRec());TUN=false;TDET=null;if(k)pinLock();else cSignOut();LGV='login';toast(k?'🔒 Locked. Open it again with your PIN.':'👋 You are logged out.');go(P()?'home':'gate');}
 /* ============== TEACHER: MY CLASS (admission) ============== */
 function vTClass(){const me=TU();const R=classRecs();const n=R.length;
  const pend=S.profiles.filter(p=>p.cls===me.id&&p.status==='pending');
@@ -10546,6 +10548,7 @@ function vTAccount(){const me=TUR();const A=localAccts();const admin=me.role==='
  <p><button class="btn small" onclick="saveMe()">Save my details</button></p>
  <h3>Change my password</h3><div class="frm" style="margin:0">${pwfld('cp0','Current password')}${pwfld('cp1','New password')}${pwfld('cp2','Repeat new password')}</div>
  <p><button class="btn small" onclick="changePw()">Change password</button></p></div>
+ ${pinCard()}
  ${coCard(me)}
  ${delCard(me)}
  ${SCHOOL_CODE_REQUIRED?'':`<div class="card"><h2 style="margin-top:0">🏫 School registration</h2><p class="muted" style="font-size:15px;margin:0">Parents/teachers can register on their own for now. In a later version, each school will register and receive a school code that teachers enter to sign up.</p></div>`}
@@ -10579,7 +10582,7 @@ async function delMeGo(){const me=TUR();const pr=famOf(me)[0];if(hpw(pr.salt,$('
   busy(true,'Deleting your account...');let r=null;try{r=await rpc('delete_my_account',{},true);}catch(e){busy(false);toast(cloudMsg(e),4500);return;}busy(false);
   if(!r||r.error){toast(r&&r.error==='is_admin'?'The admin account cannot be deleted.':'Could not delete your account.',4500);return;}}
  const ids=famOf(pr).map(a=>a.id);TD().accounts=accts().filter(a=>!ids.includes(a.id));S.profiles=S.profiles.filter(p=>!ids.includes(p.cls));
- TUN=false;TDET=null;CS.sess=null;csave();save();closeModal();toast('Your account was deleted.',4000);go(P()?'home':'gate');}
+ TUN=false;TDET=null;pinDrop();CS.sess=null;csave();save();closeModal();toast('Your account was deleted.',4000);go(P()?'home':'gate');}
 function coBanner(){const r=TUR();if(!r)return '';let h='';const pr=priOf(r);
  (pr.joins||[]).filter(j=>j.st==='pending').forEach(j=>{h+=`<div class="card noprint" style="border:3px solid var(--gold);padding:12px 16px"><b>⏳ Waiting for approval</b> from <b>${esc(j.name||'the teacher')}</b> to join their classes (${esc(j.cls||'')}). When they approve you, you will see all their classes, students and results.<div style="margin-top:6px"><button class="btn small ghost" onclick="coLeave('${j.mid}')">Cancel the request</button></div></div>`;});
  const w=(r.cos||[]).filter(c=>c.status!=='approved');
@@ -10660,7 +10663,7 @@ function teacherNav(tabs){return `<div class="noprint" style="overflow-x:auto;wh
 function vTeacher(){const me=TU();
  const head=`<div class="card noprint" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 18px;background:linear-gradient(120deg,var(--navy),#334c8a);color:#fff">
  <div style="font-size:40px">👩‍🏫</div><div style="flex:1;min-width:200px"><div style="font-size:21px;font-weight:800">Welcome, ${esc(me.name)}</div><div style="color:#c9d2ea;font-size:14px">Class <b style="color:var(--gold)">${esc(me.cls||'not created')}</b>${me.school?' · '+esc(me.school):''} · logged in as ${esc(String(me.user).replace(/\+c\d+$/,''))} · <b style="color:#fff">${SJ().ic} ${SJ().name}</b></div></div>${classSwitch()}${subjBtns()}
- <button class="btn small gold" onclick="lockTeacher()">🚪 Log out</button></div>`;
+ <button class="btn small gold" onclick="lockTeacher()">${PKEY?'🔒 Lock':'🚪 Log out'}</button></div>`;
  if(cloudOn()&&me.cloud&&me.appr&&me.appr!=='approved')return head.replace(subjBtns(),'')+vTWaiting(me);
  if(!me.cls)return head+`<div class="card" style="max-width:560px"><h2 style="margin-top:0">Create your class</h2><p>Each teacher has one class of up to ${MAXC} students. Give your class a name.</p>${fld('nc','Class name (letters and numbers, no spaces)','text','For example: P62026','maxlength="20" style="text-transform:uppercase"')}<button class="btn gold" onclick="const c=$('nc').value.trim().toUpperCase();const e=clsOk(c,TU().id);if(e){toast(e,3500);return;}TU().cls=c;TU().upd=Date.now();save();render()">Create class</button></div>`;
  const pend=S.profiles.filter(p=>p.cls===me.id&&p.status==='pending').length;
@@ -11231,7 +11234,7 @@ function csvSummary(){const A=asgs().filter(a=>a.cls===TU().id);const rows=[['St
 function csvMastery(){const rows=[['Student','Overall estimated mastery %',...TOPICS.map(t=>t.en+' %'),'Topics mastered']];classRecs().forEach(r=>rows.push([r.name,estAll(r),...TOPICS.map(t=>estTopic(r,t.id)),rstats(r).mastered]));dl('SET_mastery_'+fsafe(TU().cls)+'_'+today()+'.csv',csv(rows),'text/csv');}
 /* auto log out after 30 minutes without activity */
 let LASTACT=Date.now();['click','keydown','pointermove'].forEach(ev=>document.addEventListener(ev,()=>{LASTACT=Date.now();},{passive:true}));
-setInterval(()=>{if(TUN&&Date.now()-LASTACT>30*60000){TUN=false;TDET=null;cSignOut();if(SCREEN==='teacher'){go('tlogin');toast('🔒 Logged out after 30 minutes without activity.',4000);}}},30000);
+setInterval(()=>{if(TUN&&Date.now()-LASTACT>30*60000){const k=!!(PKEY&&pinRec());TUN=false;TDET=null;if(k)pinLock();else cSignOut();LGV='login';if(SCREEN==='teacher'){go('tlogin');toast(k?'🔒 Locked after 30 minutes without activity. Type your PIN.':'🔒 Logged out after 30 minutes without activity.',4000);}}},30000);
 /* ============== READ ALOUD ============== */
 function speak(text){try{if(!('speechSynthesis' in window)){toast('Read aloud is not available on this computer.');return;}const s=window.speechSynthesis;s.cancel();
  const u=new SpeechSynthesisUtterance(String(text).replace(/<[^>]+>/g,' ').replace(/_{3,}/g,' blank ').replace(/\s+/g,' ').trim());
@@ -11961,7 +11964,33 @@ const CLOUD={url:window.CLOUD_TEST_URL||'https://pjeydzrabogdyqstgpis.supabase.c
 const CKEY='slr_champions_cloud';
 let CS=(()=>{try{return JSON.parse(localStorage.getItem(CKEY))||{};}catch(e){return {};}})();
 let SPIN=null,CLAST=null,CERR='',CDIRT=0;
-function csave(){try{localStorage.setItem(CKEY,JSON.stringify(CS));}catch(e){}}
+function csave(){try{const r=pinRec();if(CS.sess&&PKEY&&r&&r.tid===CS.sess.tid){localStorage.setItem(CKEY,JSON.stringify(Object.assign({},CS,{sess:undefined})));pinSeal();}else localStorage.setItem(CKEY,JSON.stringify(CS));}catch(e){}}
+/* ---- 4-digit PIN on this device: the sign-in is kept encrypted with the PIN; 5 wrong tries erase it ---- */
+const PINK='slr_champions_pin',PIN_MAX=5;let PKEY=null,PSEQ=Promise.resolve();
+function pinOK(){return !!(window.crypto&&crypto.subtle&&window.isSecureContext!==false);}
+function pinRec(){try{return JSON.parse(localStorage.getItem(PINK))||null;}catch(e){return null;}}
+function pinPut(r){localStorage.setItem(PINK,JSON.stringify(r));}
+function pinDrop(){PKEY=null;try{localStorage.removeItem(PINK);}catch(e){}}
+function b64(u){return btoa(String.fromCharCode(...new Uint8Array(u)));}
+function ub64(t){return Uint8Array.from(atob(t),c=>c.charCodeAt(0));}
+async function pinKey(pin,salt,n){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:n},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+function pinSeal(){const key=PKEY,txt=JSON.stringify(CS.sess),tid=CS.sess&&CS.sess.tid;if(!key||!tid)return PSEQ;PSEQ=PSEQ.then(async()=>{const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(txt));const r=pinRec();if(r&&r.tid===tid){r.iv=b64(iv);r.ct=b64(ct);pinPut(r);}}).catch(()=>{});return PSEQ;}
+function pinBad(p){if(!/^\d{4}$/.test(p))return 'The PIN must be 4 numbers.';if(/^(\d)\1{3}$/.test(p)||'01234567890'.includes(p)||'09876543210'.includes(p))return 'This PIN is too easy to guess. Choose another one.';return '';}
+async function pinCreate(p1){const me=TUR();if(!me||!CS.sess||!CS.sess.tid)throw new Error('no session');const salt=crypto.getRandomValues(new Uint8Array(16)),n=400000;const key=await pinKey(p1,salt,n);const a=accts().find(x=>x.id===CS.sess.tid)||me;pinPut({tid:CS.sess.tid,name:tnick(a)||a.name||'',s:b64(salt),n,bad:0});PKEY=key;csave();await PSEQ;const r=pinRec();if(!r||!r.ct){pinDrop();csave();throw new Error('not saved');}}
+function pinAsk(first){if(!pinOK()){toast('This browser cannot keep a PIN safely.',4000);return;}if(!CS.sess||!tCloudReady()){toast('Log in online with your email and password first, then create the PIN.',4500);return;}
+ modal(`<div class="center"><div style="font-size:50px">🔢</div><h2 style="margin:4px 0">${pinRec()?'Change your PIN':'Log in with a 4-digit PIN'}</h2><p>Next time, this device asks only for 4 numbers, not your email and password.</p></div><label class="lf"><span>New PIN (4 numbers)</span><input type="password" inputmode="numeric" maxlength="4" id="pn1" autocomplete="off" style="font-size:26px;letter-spacing:10px;text-align:center"></label><label class="lf"><span>Write it again</span><input type="password" inputmode="numeric" maxlength="4" id="pn2" autocomplete="off" style="font-size:26px;letter-spacing:10px;text-align:center" onkeydown="if(event.key==='Enter')pinSave()"></label><p id="pnerr" class="no" style="min-height:1.3em;margin:4px 0"></p><p class="muted" style="font-size:14px">Use this only on your own phone or computer, not on one the students use. Do not tell anyone the PIN.</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">${first?'Not now':'Cancel'}</button><button class="btn gold" onclick="pinSave()">Save my PIN</button></div>`);setTimeout(()=>{const e=$('pn1');if(e)e.focus();},80);}
+/* offer the PIN once after a password login, when no other window is open */
+function pinOffer(){if(!pinOK())return;let n=0;clearInterval(pinOffer.t);pinOffer.t=setInterval(()=>{if(!TU()||++n>200||pinRec()){clearInterval(pinOffer.t);return;}if(document.querySelector('.modal')||SCREEN!=='teacher')return;clearInterval(pinOffer.t);pinAsk(true);},1000);}
+async function pinSave(){const a=$('pn1').value.trim(),b=$('pn2').value.trim();const er=pinBad(a)||(a!==b?'The two PINs are not the same.':'');if(er){$('pnerr').textContent=er;return;}busy(true,'Saving your PIN...');try{await pinCreate(a);busy(false);closeModal();toast('✅ PIN saved. Next time, just type your 4 numbers on this device.',5000);render();}catch(e){busy(false);toast('The PIN could not be saved on this device.',4500);}}
+function pinRemove(){if(!confirm('Remove the PIN from this device? Next time you will need your email and password.'))return;pinDrop();csave();render();toast('The PIN was removed from this device.',3500);}
+let PINBUSY=false;
+async function pinUnlock(){const e=$('pnin');if(!e||PINBUSY)return;const v=e.value.trim();if(!/^\d{4}$/.test(v)){$('lgerr').textContent='Type your 4 numbers.';return;}const r=pinRec();if(!r||!r.ct){pinDrop();LGV='pw';render();return;}
+ PINBUSY=true;r.bad=(r.bad||0)+1;pinPut(r);let ses=null,key=null;try{key=await pinKey(v,ub64(r.s),r.n);ses=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(r.iv)},key,ub64(r.ct))));}catch(x){ses=null;}PINBUSY=false;
+ if(!ses){if(r.bad>=PIN_MAX){pinDrop();LGV='pw';render();$('lgerr').textContent='Too many wrong tries. The PIN was erased. Log in with your email and password.';return;}const l=PIN_MAX-r.bad;const i=$('pnin');if(i){i.value='';i.focus();}$('lgerr').textContent='Wrong PIN. '+l+' '+(l===1?'try':'tries')+' left.';return;}
+ const a=accts().find(x=>x.id===r.tid&&!x.remote);if(!a){pinDrop();LGV='pw';render();$('lgerr').textContent='Log in once with your email and password.';return;}
+ r.bad=0;pinPut(r);PKEY=key;CS.sess=ses;LASTACT=Date.now();loginAs(a);const t=await cToken();if(!t&&!CS.sess){pinDrop();TUN=false;TDET=null;LGV='pw';go('tlogin');const m=$('lgerr');if(m)m.textContent='Your saved login has ended. Log in once with your email and password.';return;}tSync();}
+function vPinLogin(r){setTimeout(()=>{const e=$('pnin');if(e)e.focus();},80);return lgShell(`<h1 class="center" style="margin-top:0">Welcome back${r.name?', '+esc(r.name):''}</h1><p class="center muted">Type your 4-digit PIN.</p><p class="center"><input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" id="pnin" autocomplete="off" aria-label="PIN" oninput="this.value=this.value.replace(/\\D/g,'');if(this.value.length===4)pinUnlock()" onkeydown="if(event.key==='Enter')pinUnlock()" style="font-size:38px;letter-spacing:18px;text-align:center;width:230px;padding:10px 0 10px 18px;border-radius:14px;border:3px solid var(--gold)"></p><p id="lgerr" class="no center" style="min-height:1.4em;margin:6px 0"></p><p class="center"><a href="#" onclick="LGV='pw';render();return false">Forgot the PIN? Use email and password</a></p>`);}
+function pinCard(){if(!cloudOn()||!pinOK())return '';const r=pinRec();return `<div class="card"><h2 style="margin-top:0">🔢 PIN on this device</h2><p class="muted" style="margin-top:0;font-size:15px">${r?'This device asks only for your 4-digit PIN. After '+PIN_MAX+' wrong tries it asks for your email and password.':'Log in with 4 numbers on this device, without your email and password. Use it only on your own phone or computer.'}</p><div class="row" style="gap:8px"><button class="btn small gold" onclick="pinAsk()">${r?'Change my PIN':'Create a PIN'}</button>${r?'<button class="btn small ghost" onclick="pinRemove()">Remove the PIN</button>':''}</div></div>`;}
 function cloudOn(){return !!(CLOUD.url&&CLOUD.key)&&!window.NO_CLOUD;}
 function isNetErr(e){return !e||!e.status;}
 async function cfetch(path,opt,auth){opt=opt||{};const h={apikey:CLOUD.key,'Content-Type':'application/json'};let tok=CLOUD.key;
@@ -11981,11 +12010,11 @@ function nameFromEmail(e){const l=String(e).split('@')[0].replace(/[._+-]+/g,' '
 function cSetSess(j,tid){CS.sess={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:j.user&&j.user.id,tid:tid||(CS.sess&&CS.sess.tid)||null};csave();}
 async function cToken(){const s=CS.sess;if(!s)return null;if(Date.now()<s.exp-60000)return s.at;
  try{const j=await cfetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.rt}});cSetSess(j,s.tid);return j.access_token;}
- catch(e){if(e.status>=400&&e.status<500){CS.sess=null;csave();}return null;}}
+ catch(e){if(e.status>=400&&e.status<500&&e.status!==429){CS.sess=null;if(PKEY)pinDrop();csave();}return null;}}
 async function cSignUp(u,pw){const j=await cfetch('/auth/v1/signup',{method:'POST',body:{email:cEmail(u),password:pw}});
  if(!j||!j.access_token){const e=new Error('confirm');e.status=400;e.confirm=true;throw e;}cSetSess(j);return j;}
 async function cSignIn(u,pw){const j=await cfetch('/auth/v1/token?grant_type=password',{method:'POST',body:{email:cEmail(u),password:pw}});cSetSess(j);return j;}
-function cSignOut(){const s=CS.sess;CS.sess=null;csave();if(s&&s.at)cfetch('/auth/v1/logout',{method:'POST',headers:{Authorization:'Bearer '+s.at}}).catch(()=>{});}
+function cSignOut(){const s=CS.sess;CS.sess=null;csave();if(s&&s.at)cfetch('/auth/v1/logout?scope=local',{method:'POST',headers:{Authorization:'Bearer '+s.at}}).catch(()=>{});}
 function localAccts(){return accts().filter(a=>!a.remote);}
 function acctPublic(a){return{q:a.q,asalt:a.asalt,ahash:a.ahash,role:a.role,created:a.created,gset:a.gset||null,mset:a.mset||null};}
 function busy(on,msg){let b=$('cbusy');if(on){if(!b){b=document.createElement('div');b.id='cbusy';b.className='toast';document.body.appendChild(b);}b.innerHTML='⏳ '+(msg||'Connecting...');}else if(b)b.remove();}
