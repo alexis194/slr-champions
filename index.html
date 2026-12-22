@@ -312,7 +312,10 @@ ol.steps li{margin:6px 0}
 .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:18px}
 .notice{background:#fff8dc;border:2px solid #f0d77a;border-radius:12px;padding:10px 14px;font-size:15px}
 [hidden]{display:none!important}
-#navbar{display:flex;gap:8px;align-items:center;max-width:1100px;width:100%;margin:10px auto 0;padding:0 18px;box-sizing:border-box}
+#navbar{display:flex;gap:8px;align-items:center;max-width:1100px;width:100%;margin:6px auto 0;padding:6px 18px;box-sizing:border-box;position:sticky;top:var(--hdr,56px);z-index:25;border-radius:0 0 14px 14px;transition:background .15s,box-shadow .15s}
+#navbar .nbtn{white-space:nowrap}#navbar.tight .nt{display:none}
+body.scrolled #navbar{background:rgba(255,255,255,.94);box-shadow:0 3px 10px rgba(0,0,0,.16)}
+html{scroll-padding-top:calc(var(--hdr,56px) + 64px)}
 .nbtn{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:12px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
 .nbtn:disabled{opacity:.35;cursor:default}
 .nbtn:not(:disabled):hover{background:var(--navy);color:#fff}
@@ -379,7 +382,7 @@ ol.steps li{margin:6px 0}
 .eco .wsft,.eco .wssub,.eco small{color:#666!important}
 @media print{.eco.pqpaper,.pqpaper{color:#222!important}.pqpaper img,.pqpaper svg{filter:grayscale(1) opacity(.85)}.pqpaper *{background-image:none!important;box-shadow:none!important}}
 @media print{#navbar{display:none!important}body{background:#fff!important}.pqpaper{box-shadow:none;padding:0}}
-@media (max-width:640px){#navbar{padding:0 10px}.tiles{grid-template-columns:1fr}}
+@media (max-width:640px){#navbar{padding:6px 8px calc(6px);top:env(safe-area-inset-top,0px);gap:5px}#navbar .nbtn{padding:9px 9px;font-size:14px}body.hasnav header.top{position:relative}html{scroll-padding-top:64px}.tiles{grid-template-columns:1fr}}
 @media (max-width:640px){.hello{flex-direction:column;align-items:flex-start}.hello>*{max-width:100%}header.top{flex-wrap:wrap;gap:6px 8px;padding:6px 10px}header.top .hspace{flex-basis:100%;height:0}header.top .hbtn{padding:5px 9px;font-size:13px}.brand .t1{font-size:14px}
 @media (max-width:640px){.paper{padding:18px 14px}.qb,.hint{margin-left:0}.brand .t2{display:none}main{padding:14px 10px}}
 @media print{header,footer,.sbar,.noprint{display:none!important}.paper{box-shadow:none}}
@@ -13016,15 +13019,19 @@ function homeMore(p){const wl=livePosts(p.cls).length,wrongN=Object.keys(p.wrong
  ${tile('🎨',B('Change background','Hindura ishusho'),'Pick a picture you like',"openBg()")}
  </div>`;}
 /* ---------- back and forward ---------- */
+/* the bar stays on screen while scrolling, just under the top bar */
+(function(){const h=document.querySelector('header.top');const m=()=>{if(h)document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');};m();window.addEventListener('resize',m);if(window.ResizeObserver&&h)new ResizeObserver(m).observe(h);const sc=()=>document.body.classList.toggle('scrolled',window.scrollY>40);window.addEventListener('scroll',sc,{passive:true});sc();})();
 let NAVH=[],NAVI=-1,NAVID='';
 function navState(){return {s:SCREEN,t:TTAB,d:TDET,h:HT,g:TG,ls:(SCREEN==='lesson'&&LS)?{tp:LS.tp,sec:LS.sec||'exam',i:LS.i,aid:LS.aid||null}:null};}
 const NAV_NO=['session','light','game','wgame'];
 function navRec(){const who=(P()&&P().id)||(TUN&&SCREEN==='teacher'?'T'+TUN:'');if(who!==NAVID){NAVID=who;NAVH=[];NAVI=-1;}
  if(!NAV_NO.includes(SCREEN)){const st=navState(),k=JSON.stringify(st);if(NAVI<0||NAVH[NAVI].k!==k){NAVH=NAVH.slice(0,NAVI+1);NAVH.push({k,st});if(NAVH.length>80)NAVH.shift();NAVI=NAVH.length-1;}}
  navUpdate();}
-function navUpdate(){const el=document.getElementById('navbar');if(!el)return;const show=!NAV_NO.includes(SCREEN);if(!show){el.style.display='none';return;}
+function navUpdate(){const el=document.getElementById('navbar');if(!el)return;const show=!NAV_NO.includes(SCREEN);document.body.classList.toggle('hasnav',show);if(!show){el.style.display='none';return;}
  el.style.display='flex';const b=NAVI>0,f=NAVI<NAVH.length-1;
- el.innerHTML=`<button class="nbtn" ${b?'':'disabled'} onclick="navGo(-1)" title="Go back">◀ ${B('Back','Subira inyuma')}</button><button class="nbtn" ${f?'':'disabled'} onclick="navGo(1)" title="Go forward">${B('Forward','Komeza imbere')} ▶</button><span class="hspace"></span><button class="nbtn" onclick="guideOpen()" title="Help">❓ ${B('Help','Ubufasha')}</button><button class="nbtn" onclick="logoClick()" title="Home and refresh">🏠 ${B('Home','Ahabanza')}</button>`;guideAuto();}
+ el.innerHTML=`<button class="nbtn" ${b?'':'disabled'} onclick="navGo(-1)" title="Go back">◀ ${B('Back','Subira inyuma')}</button><button class="nbtn" ${f?'':'disabled'} onclick="navGo(1)" title="Go forward" aria-label="Forward"><span class="nt">${B('Forward','Komeza imbere')} </span>▶</button><span class="hspace"></span><button class="nbtn" onclick="guideOpen()" title="Help" aria-label="Help">❓<span class="nt"> ${B('Help','Ubufasha')}</span></button><button class="nbtn" onclick="logoClick()" title="Home and refresh" aria-label="Home">🏠<span class="nt"> ${B('Home','Ahabanza')}</span></button>`;navFit();guideAuto();}
+function navFit(){const el=document.getElementById('navbar');if(!el||el.style.display==='none')return;el.classList.remove('tight');if(el.scrollWidth>el.clientWidth+1)el.classList.add('tight');}
+window.addEventListener('resize',navFit);
 const GUIDES={
  student:[['👋','Welcome!','Every day, tap the big gold card at the top. It tells you the best thing to do next.'],['📝','Practise and learn','Tap Practise for exams and quick rounds. Tap Learn for lessons, and ask "why?" when you do not understand.'],['🔥','Come back every day','Practise a little each day to grow your streak and earn stars. Fix your mistakes in More.']],
  teacher:[['👋','Welcome, parent/teacher!','Your Menu has a Today card with what needs you now. Under it are 6 groups of tools.'],['🔗','Invite and admit','Open Class, then Invite students. Share the link or QR code. Students ask to join and you admit them at their level.'],['📌','Give work and see results','Assign gives quick assignments, revision and print. Results shows marks, mastery and reports for each child.']]};
