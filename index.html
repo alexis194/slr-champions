@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Champions | P6 national exam practice</title>
+<title>Champions | Master National Examination</title>
+<meta property="og:title" content="Champions | Master National Examination">
+<meta property="og:site_name" content="Champions">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1B2A52">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -414,7 +416,7 @@ html{scroll-padding-top:calc(var(--hdr,56px) + 64px)}
 <header class="top">
   <div class="brand" onclick="logoClick()" title="Home and refresh">
     <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff"/><circle cx="32" cy="32" r="29" fill="none" stroke="#E7B500" stroke-width="3"/><path d="M17 54c1-8 7-11 15-11s14 3 15 11z" fill="#1B2A52"/><path d="M28 44l4 6 4-6z" fill="#fff"/><circle cx="32" cy="34" r="13" fill="#8a5a3c"/><circle cx="27.3" cy="35" r="1.6" fill="#1B2A52"/><circle cx="36.7" cy="35" r="1.6" fill="#1B2A52"/><path d="M27.5 39.5q4.5 3.8 9 0" stroke="#1B2A52" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M20.5 22.5v6.5q11.5 5.5 23 0v-6.5z" fill="#26397a"/><polygon points="32,11 54,19 32,27 10,19" fill="#1B2A52" stroke="#fff" stroke-width="1" stroke-linejoin="round"/><path d="M32 19l17 2.8v8" stroke="#E7B500" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="47.2" y="29.5" width="3.6" height="5.5" rx="1.4" fill="#E7B500"/><circle cx="32" cy="19" r="1.8" fill="#E7B500"/></svg>
-    <div><div class="t1">Champions · <em>Learn. Master. Succeed.</em></div><div class="t2" id="brandSub">SET Champions (P6)</div></div>
+    <div><div class="t1">Champions · <em>Learn. Master. Succeed.</em></div><div class="t2" id="brandSub">Master National Examination</div></div>
   </div>
   <div class="hspace"></div>
   <button class="hbtn" id="langBtn" onclick="toggleLang()" title="Kinyarwanda help">EN | RW</button>
@@ -8597,7 +8599,7 @@ PACKS.eng3={bank:BANK,words:WORDS,lessons:LESSONS,passages:PASS,figs:FIGS,master
 /* Each subject has its own topics, exam blueprint and texts. Content (questions, key words, lessons) comes from PACKS. */
 const SUBCFG={
  set:{id:'set',name:'SET Champions',short:'SET',full:'Science and Elementary Technology',upper:'SCIENCE AND ELEMENTARY TECHNOLOGY',code:'PSET',year:2025,ic:'🔬',
-  desc:'Practise <b>Science and Elementary Technology</b> for the P6 national exam, set the same way as the 2025 exam.',
+  desc:'Practise <b>Science and Elementary Technology</b> to master the national examination, set the same way as the 2025 exam.',
   rwdesc:"Witoze isomo rya Siyansi n'Ikoranabuhanga (SET) witegura ikizamini cya Leta.",
   fullD:'50 questions, 100 marks, set like the 2025 exam',
   fullNote:'This paper follows the 2025 national exam: one section, 50 questions, 100 marks, two hours, with the topics in the same order. Questions are mixed from the 2021, 2022, 2023, 2024 and 2025 papers plus new practice questions.',
@@ -8626,7 +8628,7 @@ const SUBCFG={
 ['health',2],['health',2],['health',2],['health',2],['health',2],
 ['phys',2],['phys',2],['phys',2],['phys',2],['phys',2],['phys',2]]},
  eng:{id:'eng',name:'English Champions',short:'English',full:'English',upper:'ENGLISH',code:'PE',year:2024,ic:'📖',
-  desc:'Practise <b>English</b> for the P6 national exam: reading, vocabulary, grammar and composition, set the same way as the 2024 exam.',
+  desc:'Practise <b>English</b> to master the national examination: reading, vocabulary, grammar and composition, set the same way as the 2024 exam.',
   rwdesc:"Witoze Icyongereza witegura ikizamini cya Leta: gusoma, amagambo, ikibonezamvugo no kwandika.",
   fullD:'Comprehension, vocabulary, language structure and a composition: 100 marks, set like the 2024 exam',
   fullNote:'This paper follows the 2024 national exam: Section A Comprehension (20 marks), Section B Vocabulary (25 marks), Section C Language structure (40 marks) and Section D Composition (15 marks), two hours. Questions come from the 2012 to 2024 papers plus new practice questions.',
@@ -8654,7 +8656,7 @@ const SUBCFG={
    this.blue.forEach(([tp,mk],i)=>{if(i===0)secs[qs.length]='SECTION B: VOCABULARY (25 marks)';if(i===5)secs[qs.length]='SECTION C: LANGUAGE STRUCTURE (40 marks)';const q=pickFrom(tp,mk,used);if(q)qs.push(q);});
    secs[qs.length]='SECTION D: COMPOSITION (15 marks). Choose and write ONE composition.';const w=pickFrom('write',15,used);if(w)qs.push(w);qs.secs=secs;return qs;}}
  ,math:{id:'math',name:'Math Champions',short:'Math',full:'Mathematics',upper:'MATHEMATICS',code:'PM',year:2023,ic:'➗',
-  desc:'Practise <b>Mathematics</b> for the P6 national exam: numbers, fractions, measurement, geometry and data, set the same way as the 2023 exam.',
+  desc:'Practise <b>Mathematics</b> to master the national examination: numbers, fractions, measurement, geometry and data, set the same way as the 2023 exam.',
   rwdesc:"Witoze Imibare witegura ikizamini cya Leta: imibare, ibice, ibipimo, geometri n'imibare y'ibarurishamibare.",
   fullD:'35 questions, 100 marks, set like the 2023 exam',
   fullNote:'This paper follows the 2023 national exam: one section, 35 questions, 100 marks, two hours. Short questions come first and the longer word problems come at the end. Questions come from the 2012 to 2023 papers plus new practice questions. Work without a calculator.',
@@ -8675,7 +8677,7 @@ const SUBCFG={
    ['dec',3],['frac',3],['alg',3],['ops',3],['meas',3],
    ['ratio',6],['meas',7],['ratio',7],['ratio',7],['data',7]]}
  ,kin:{id:'kin',name:'Kinyarwanda Champions',short:'Kinyarwanda',full:'Ikinyarwanda',upper:'IKINYARWANDA',code:'PK',year:2023,ic:'🇷🇼',
-  desc:'Practise <b>Kinyarwanda</b> for the P6 national exam: reading, grammar, proverbs, riddles and writing, set the same way as the 2023 exam.',
+  desc:'Practise <b>Kinyarwanda</b> to master the national examination: reading, grammar, proverbs, riddles and writing, set the same way as the 2023 exam.',
   rwdesc:"Witoze Ikinyarwanda witegura ikizamini cya Leta: kumva umwandiko, ikibonezamvugo, ubumenyi rusange bw'ururimi n'ihangamwandiko.",
   fullD:"Igice cya 1 (30), 2 (25), 3 (30) na 4 (15): 100 marks, set like the 2023 exam",
   fullNote:"This paper follows the 2023 national exam: Igice cya mbere Kumva no gusesengura umwandiko (amanota 30), Igice cya kabiri Ikibonezamvugo (amanota 25), Igice cya gatatu Ubumenyi rusange bw'ururimi (amanota 30) n'Igice cya kane Ihangamwandiko (amanota 15), amasaha abiri. Questions come from the 2012 to 2023 papers.",
@@ -8703,7 +8705,7 @@ const SUBCFG={
    this.blue.forEach(([tp,mk],i)=>{if(i===0)secs[qs.length]='IGICE CYA KABIRI: IKIBONEZAMVUGO (amanota 25)';if(i===7)secs[qs.length]="IGICE CYA GATATU: UBUMENYI RUSANGE BW'URURIMI (amanota 30)";const q=pickFrom(tp,mk,used);if(q)qs.push(q);});
    secs[qs.length]='IGICE CYA KANE: IHANGAMWANDIKO (amanota 15)';const w=pickFrom('ihanga',15,used);if(w)qs.push(w);qs.secs=secs;return qs;}}
  ,srs:{id:'srs',name:'Social and Religious Studies Champions',short:'SRS',full:'Social and Religious Studies',upper:'SOCIAL AND RELIGIOUS STUDIES',code:'PSRS',year:2025,ic:'🌍',faith:true,
-  desc:'Practise <b>Social and Religious Studies</b> for the P6 national exam: our country, health, rights, governance, economy, environment, history and religion, set the same way as the 2025 exam.',
+  desc:'Practise <b>Social and Religious Studies</b> to master the national examination: our country, health, rights, governance, economy, environment, history and religion, set the same way as the 2025 exam.',
   rwdesc:"Witoze Imbonezamubano n'Iyobokamana witegura ikizamini cya Leta.",
   fullD:'50 questions, 100 marks, set like the 2025 exam',
   fullNote:'This paper follows the 2025 national exam: one section, 50 questions, 100 marks, two hours, with the topics in the same order. Questions 41 to 50 are on religion: you answer either the Christian faith questions or the Islamic faith questions, not both. Questions come from the 2010 to 2025 papers and their marking guides plus new practice questions.',
@@ -8997,7 +8999,7 @@ function modal(html){const l=$('layer');l.innerHTML=`<div class="modal" onclick=
 function viewFile(url,pdf){const d=document.createElement('div');d.className='fview';d.id='fview';d.innerHTML=`<div class="fb2"><button class="btn gold" onclick="$('fview').remove()">← Back</button><span style="color:#fff;font-size:13px">${pdf?'':'Pinch to zoom. '}</span></div><div class="fbody">${pdf?'<iframe src="'+esc(url)+'"></iframe>':'<img src="'+esc(url)+'" alt="">'}</div>`;document.body.appendChild(d);}
 function closeModal(){$('layer').innerHTML='';if(typeof camStop==='function')camStop();}
 /* ============== HEADER ============== */
-function refreshHeader(){{const bs=$('brandSub');if(bs)bs.textContent=(SCREEN==='subjects'?'Champions':SJ().name+' ('+lvText(S.subj)+')');}document.body.classList.toggle('rwon',S.settings.lang==='rw');$('langBtn').className='hbtn'+(S.settings.lang==='rw'?' on':'');$('langBtn').textContent=S.settings.lang==='rw'?'EN + RW':'EN | RW';$('sndBtn').textContent=S.settings.sound?'🔊':'🔇';const p=P();$('whoBtn').innerHTML=p?`<span>${p.av}</span><span>${esc(p.name)}</span><span>⭐ ${fmtM(p.stars)}</span>`:'🎒 Students';if(typeof updSync==='function')updSync();}
+function refreshHeader(){{const bs=$('brandSub');if(bs)bs.textContent=(SCREEN==='subjects'?'Master National Examination':SJ().name+(lvText(S.subj)==='P6'||/S3/.test(SJ().name)?'':' ('+lvText(S.subj)+')'));}document.body.classList.toggle('rwon',S.settings.lang==='rw');$('langBtn').className='hbtn'+(S.settings.lang==='rw'?' on':'');$('langBtn').textContent=S.settings.lang==='rw'?'EN + RW':'EN | RW';$('sndBtn').textContent=S.settings.sound?'🔊':'🔇';const p=P();$('whoBtn').innerHTML=p?`<span>${p.av}</span><span>${esc(p.name)}</span><span>⭐ ${fmtM(p.stars)}</span>`:'🎒 Students';if(typeof updSync==='function')updSync();}
 function toggleLang(){S.settings.lang=S.settings.lang==='rw'?'en':'rw';save();refreshHeader();}
 function toggleSound(){S.settings.sound=!S.settings.sound;save();refreshHeader();}
 function openSettings(){const p=P();modal(`<h2>⚙️ Settings</h2>
@@ -9054,7 +9056,7 @@ function installCard(){if(!canInstall())return '';return `<div class="card nopri
 function sjReady(x){try{return !!(SUBCFG[x.id]&&PACKS[x.id]&&PACKS[x.id].bank&&PACKS[x.id].bank.length);}catch(e){return false;}}
 function sjCountLv(id){const v=lvInfo(P()).v,Q=PACKS[id].bank.concat(subjOf(id,'tqs').filter(q=>q.cls===P().cls&&!q.arch&&!q.draft)).filter(q=>v.includes(lvKey(q.lv)));const n=new Set(Q.map(q=>q.tp)).size;return Q.length+' questions · '+n+' topic'+(n===1?'':'s');}
 function sjCount(x){const k=PACKS[x.id];return k.bank.length+' questions · '+k.words.length+' key words · '+SUBCFG[x.id].topics.length+' topics';}
-function vSubjects0(){return `<div class="card hello" style="justify-content:center;text-align:center"><div><h1 style="color:#fff;margin:0 0 6px">${B('Welcome to Champions! 🎉','Murakaza neza! 🎉')}</h1><div>Choose The Subject to Master And Practice For Your National Exam</div><div class="rw">Hitamo isomo ushaka kwitoza.</div></div></div>
+function vSubjects0(){return `<div class="card hello" style="justify-content:center;text-align:center"><div><h1 style="color:#fff;margin:0 0 6px">${B('Welcome to Champions! 🎉','Murakaza neza! 🎉')}</h1><div style="font-size:21px;font-weight:800;color:var(--gold);margin-bottom:4px">Master National Examination</div><div>Choose the subject to master and practise</div><div class="rw">Hitamo isomo ushaka kwitoza.</div></div></div>
  ${natTabs()}<!--SJREST-->
  ${(false)?`<div class="notice" style="margin:10px 0">🧪 ${B('Chemistry and Biology are for Senior 3 (S3) students. If you are in S3, ask your parent/teacher to set your class to S3 and they will appear here.','Chimie na Biologie ni iby\'abanyeshuri ba S3. Niba uri muri S3, saba mwarimu washyire ishuri ryawe kuri S3.')}</div>`:''}
  <div class="sjgrid">${['P6','S3'].map(L=>{const SB=SUBJECTS.filter(x=>(x.lv||'P6')===L&&(!P()||!P().cls||subjAllowed(x.id)));return SB.length?`<h3 class="sjh">${P()&&P().cls?(L==='S3'?'Senior':'Primary')+' subjects ('+lvInfo(P()).v.filter(z=>z[0]===L[0]).join(', ')+')':L==='S3'?'Senior 3 (Secondary 3) subjects':'Primary 6 subjects'}</h3>`+SB.map(x=>{const ok=sjReady(x);return ok
@@ -12496,7 +12498,7 @@ function subjChecks(sel){return `<div class="row" style="gap:8px;flex-wrap:wrap"
 /* Demo lesson: the coach names the lesson they will teach in their demo video */
 function topicsOf(sj){const c=SUBCFG[sj];return c?c.topics.map(t=>t.en):[];}
 function demoFields(sj,tp){sj=sj||'math';return `<div class="card" style="background:#f0fdf4;border:2px solid #86efac;padding:12px 14px;margin:12px 0"><b>🎬 Your demo lesson</b>
- <p class="muted" style="font-size:14px;margin:4px 0 8px">Choose the lesson or topic you want to coach. You will record a short video of yourself teaching it, as if to P6 students.</p>
+ <p class="muted" style="font-size:14px;margin:4px 0 8px">Choose the lesson or topic you want to coach. You will record a short video of yourself teaching it, as if to your students.</p>
  <div class="frm" style="margin:0"><label class="lf"><span>Subject</span><select id="dsj" onchange="$('dtl').innerHTML=topicsOf(this.value).map(t=>'<option value=&quot;'+esc(t)+'&quot;>').join('')">${CSUBJ.map(([id,n])=>`<option value="${id}" ${id===sj?'selected':''}>${n}</option>`).join('')}</select></label>
  <label class="lf"><span>Lesson or topic</span><input type="text" id="dtp" list="dtl" maxlength="120" value="${esc(tp||'')}" placeholder="For example: Fractions word problems"><datalist id="dtl">${topicsOf(sj).map(t=>`<option value="${esc(t)}">`).join('')}</datalist></label></div></div>`;}
 function demoRead(){const sj=$('dsj')?$('dsj').value:'',tp=$('dtp')?$('dtp').value.trim():'';return{demo_subject:sj,demo_topic:tp};}
@@ -12506,7 +12508,7 @@ function demoPrompt(){const me=CO.me;if(!me)return;const v=!!me.video_path,cv=!!
  const done='<span class="tag tg3">✅ Received</span>';
  modal(`<div class="center"><div style="font-size:50px">🎬📄</div><h2 style="margin:4px 0">${v||cv?'One more thing to send':'Two things to send'}</h2><p class="muted" style="margin:0">Sheer Love Rwanda approves a coach only after receiving <b>both</b>, so that our students learn from the right people.</p></div>
  <div class="arow" style="align-items:flex-start"><div style="flex:1;min-width:220px"><b>1. Your demo lesson video</b>
-  <p style="margin:4px 0">Teach <b>${esc(me.demo_topic||'your chosen topic')}</b> (${esc(csubjName(me.demo_subject||''))}) as if your P6 students were in front of you.</p>
+  <p style="margin:4px 0">Teach <b>${esc(me.demo_topic||'your chosen topic')}</b> (${esc(csubjName(me.demo_subject||''))}) as if your students were in front of you.</p>
   <ul style="margin:0;font-size:14px"><li>3 to 5 minutes is enough.</li><li>Hold the phone sideways, in a quiet room with good light.</li><li>Explain the idea, show one worked example, then ask a question as you would in class.</li><li>MP4 from a phone works. Up to 50 MB.</li></ul></div>
   ${v?done:up('video','video/mp4,video/webm,video/quicktime,video/3gpp','⬆️ Upload video')}</div>
  <div class="arow" style="align-items:flex-start"><div style="flex:1;min-width:220px"><b>2. Your CV</b>
@@ -12517,7 +12519,7 @@ function demoPrompt(){const me=CO.me;if(!me)return;const v=!!me.video_path,cv=!!
  <div class="row" style="justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">Later</button></div>`);}
 function vCLogin(){const reg=CO.view==='register';if(!PRICES)priceLoad();
  return lgShell(reg?`<h1 class="center" style="margin-top:0">🎥 Become a Champions coach</h1>
-  <p class="center muted">Coach P6 students live on Google Meet. The Sheer Love Rwanda team reviews every coach before students can choose them.</p>
+  <p class="center muted">Coach students live on Google Meet. The Sheer Love Rwanda team reviews every coach before students can choose them.</p>
   ${fld('ku','Email','email','you@example.com','maxlength="80" autocomplete="email"')}
   ${pwfld('kp1','Password (at least 6 characters)','autocomplete="new-password" onkeydown="if(event.key===\'Enter\')coachRegister()"')}
   <p class="muted" style="font-size:13px">That is all for now. After you log in, add your name, phone, subjects, demo lesson, video and CV in <b>My profile</b>. SLR approves coaches only after receiving them.</p>
@@ -12565,7 +12567,7 @@ function fileRow(kind,label,path,accept,hint){/* hint may contain safe markup bu
 function vCoachProfile(){const me=CO.me;
  return `<div class="card"><h2 style="margin-top:0">📎 Demo video and CV</h2><p class="muted" style="margin-top:0">Only the Sheer Love Rwanda team can open these files.</p>
  ${fileRow('cv','📄 My CV (required)',me.cv_path,'application/pdf,image/jpeg,image/png','Education and teacher training, schools where you taught, classes and subjects, and one or two people we can call about your work. PDF, or a clear photo of each page. Up to 50 MB.')}
- ${fileRow('video','🎬 Demo teaching video (required)',me.video_path,'video/mp4,video/webm,video/quicktime,video/3gpp',me.demo_topic?'Teach: <b>'+esc(me.demo_topic)+'</b> ('+esc(csubjName(me.demo_subject))+'), 3 to 5 minutes, as if to P6 students. MP4 from a phone works. Up to 50 MB.':'3 to 5 minutes of you teaching the lesson you want to coach. MP4 from a phone works. Up to 50 MB.')}
+ ${fileRow('video','🎬 Demo teaching video (required)',me.video_path,'video/mp4,video/webm,video/quicktime,video/3gpp',me.demo_topic?'Teach: <b>'+esc(me.demo_topic)+'</b> ('+esc(csubjName(me.demo_subject))+'), 3 to 5 minutes, as if to your students. MP4 from a phone works. Up to 50 MB.':'3 to 5 minutes of you teaching the lesson you want to coach. MP4 from a phone works. Up to 50 MB.')}
  ${me.video_path&&me.cv_path?'':`<p style="margin:10px 0 0"><button class="btn small gold" onclick="demoPrompt()">📋 What I still need to send</button></p>`}</div>
  <div class="card"><h2 style="margin-top:0">👤 My profile</h2><p class="muted" style="margin-top:0">Students and teachers see your name, subjects and introduction.</p>
  <label class="lf"><span>Full name</span><input type="text" id="cpn" maxlength="50" value="${esc(me.name)}"></label>
@@ -12754,7 +12756,7 @@ function vTBecomeCoach(){const me=TU();if(!PRICES)priceLoad();if(!tCloudReady())
   ${c.demo_topic?`<p class="muted">Demo lesson: <b>${esc(c.demo_topic)}</b> (${esc(csubjName(c.demo_subject))})</p>`:''}
   ${c.video_path&&c.cv_path?'':'<p class="muted">SLR approves coaches only after receiving both the demo video and the CV.</p>'}<button class="btn gold" onclick="openMyCoach(${c.video_path&&c.cv_path?'false':'true'})">🎥 Open my coach portal</button></div>`;}
  return `<div class="card" style="border-top:6px solid #0f766e"><h2 style="margin-top:0">🎥 Become a coach</h2>
- <p>Coach P6 students live on Google Meet, with your same username and password. The Sheer Love Rwanda team reviews your demo lesson video and your CV before students can choose you, so both are required.</p>
+ <p>Coach students live on Google Meet, with your same username and password. The Sheer Love Rwanda team reviews your demo lesson video and your CV before students can choose you, so both are required.</p>
  <label class="lf"><span>Full name</span><input type="text" id="bcn" maxlength="50" value="${esc(me.name)}"></label>
  <label class="lf"><span>Phone number (only SLR sees it)</span><input type="tel" id="bcp" maxlength="20" placeholder="07..."></label>
  <p style="margin-bottom:6px"><b>Subjects you can coach</b></p>${subjChecks([S.subj])}
